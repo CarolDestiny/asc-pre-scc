@@ -1,4 +1,4 @@
-"""CPU scaled dot-product attention with an in-place score buffer."""
+"""CPU attention with in-place scores and causal key-tail pruning."""
 
 import numpy as np
 
@@ -27,27 +27,40 @@ def sdpa(q, k, v, *, attn_mask=None, is_causal=False, scale=None):
     factor = 1.0 / np.sqrt(q.shape[-1]) if scale is None else float(scale)
     if not np.isfinite(factor) or abs(factor) > 10:
         raise ValueError("scale must be finite and within [-10, 10]")
+    lq, lk = q.shape[-2], k.shape[-2]
+    kept_keys = min(lq, lk) if is_causal else lk
+    if kept_keys < lk:
+        # The last query is at lq - 1, so no query can attend to j >= lq.
+        k = k[..., :kept_keys, :]
+        v = v[..., :kept_keys, :]
+
     # Keep float64 intermediates for large, nearly tied logits. Only the
     # newly allocated score buffer is modified below, never the inputs.
     scores = np.matmul(q.astype(np.float64), np.swapaxes(k.astype(np.float64), -1, -2))
     scores *= factor
     if attn_mask is not None:
         mask = np.asarray(attn_mask)
-        if mask.dtype == np.bool_:
-            np.copyto(scores, -np.inf, where=np.broadcast_to(~mask, scores.shape))
-        elif np.issubdtype(mask.dtype, np.floating):
+        if mask.dtype != np.bool_:
+            if not np.issubdtype(mask.dtype, np.floating):
+                raise TypeError("mask must be Boolean or floating point")
             if np.any(np.isnan(mask) | np.isposinf(mask)):
                 raise ValueError("additive masks allow finite values or negative infinity")
             if np.any(np.abs(mask[np.isfinite(mask)]) > 1e4):
                 raise ValueError("finite additive mask values must be within [-10000, 10000]")
+        if kept_keys < lk:
+            # Validate against the original shape before clipping the mask.
+            np.broadcast_to(mask, (*scores.shape[:-1], lk))
+            if mask.ndim and mask.shape[-1] != 1:
+                mask = mask[..., :kept_keys]
+        if mask.dtype == np.bool_:
+            np.copyto(scores, -np.inf, where=np.broadcast_to(~mask, scores.shape))
+        else:
             # Cast to float64 inside the ufunc, as in the baseline, without
             # materializing a full copy of the broadcast mask.
             np.add(scores, np.broadcast_to(mask, scores.shape), out=scores,
                    dtype=np.float64, casting="unsafe")
-        else:
-            raise TypeError("mask must be Boolean or floating point")
     if is_causal:
-        blocked = np.arange(k.shape[-2])[None, :] > np.arange(q.shape[-2])[:, None]
+        blocked = np.arange(kept_keys)[None, :] > np.arange(lq)[:, None]
         np.copyto(scores, -np.inf, where=blocked)
     row_max = np.max(scores, axis=-1, keepdims=True)
     safe_max = np.where(np.isfinite(row_max), row_max, 0.0)
