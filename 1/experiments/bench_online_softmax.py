@@ -23,6 +23,12 @@ import numpy as np
 import online_softmax as online
 
 V04 = "7c003651bf05f6f3492a86a70814d0c932b1897c"
+RETAINED_ONLINE = "71cc609"
+PRESCALE_CASES = (
+    "shape_short64", "mask_none", "short_keys", "wide_features_small", "large_square1024",
+    "large_batch2_causal", "large_rect_additive_causal", "long_keys", "long_keys_additive",
+    "long_queries_causal", "long_square",
+)
 NAMES = ("shape_short64", "mask_none", "large_square1024", "large_batch2_causal",
          "large_rect_additive_causal")
 CASES = {case[0]: case for case in bench.CASES if case[0] in NAMES}
@@ -32,6 +38,13 @@ for case in (
     ("long_keys_additive", (1, 1, 256, 8192, 128, 64), "additive", False, 0),
     ("long_square", (1, 1, 2048, 2048, 64, 64), "none", False, 0),
     ("long_square_causal", (1, 1, 2048, 2048, 64, 64), "none", True, 0),
+):
+    CASES[case[0]] = case
+ONLINE_CASES = tuple(CASES)
+for case in (
+    ("short_keys", (1, 4, 512, 64, 64, 64), "none", False, 0),
+    ("wide_features_small", (1, 4, 16, 32, 256, 32), "none", False, 0),
+    ("long_queries_causal", (1, 1, 8192, 256, 64, 64), "none", True, 0),
 ):
     CASES[case[0]] = case
 
@@ -90,10 +103,34 @@ def check_dispatch(candidate):
     return 3
 
 
+def check_prescale_edges(fn):
+    checks = 0
+    for lq, lk in ((3, 7), (7, 3)):
+        q = np.full((1, 2, lq, 128), 10, dtype=np.float32)[..., ::2]
+        k = np.full((1, 2, lk, 128), 10, dtype=np.float32)[..., ::-2]
+        k[..., 1, 0] = np.nextafter(np.float32(10), np.float32(0))
+        v = np.zeros((1, 2, lk, 1), dtype=np.float32)
+        v[..., 0, :] = 10
+        v[..., 1, :] = -10
+        mask = np.full((lq, lk), -np.inf)
+        mask[:-1, :2] = (1e4 - 1e-5, 1e4)
+        saved = [a.copy() for a in (q, k, v, mask)]
+        for scale in (-10.0, -0.1, 0.0, 0.1, 1.0, 10.0):
+            opts = {"attn_mask": mask, "scale": scale}
+            expected = bench.small_reference(np, q, k, v, **opts)
+            actual = fn(q, k, v, **opts)
+            bench.check_output(np, actual, expected, (lq - 1,))
+            checks += 1
+        for original, after in zip(saved, (q, k, v, mask)):
+            np.testing.assert_array_equal(after, original)
+    return checks
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", action="append", choices=CASES)
     parser.add_argument("--integrated", action="store_true", help="benchmark candidate.sdpa with its size dispatch")
+    parser.add_argument("--prescale", action="store_true", help="compare candidate.sdpa against the retained online version")
     parser.add_argument("--key-block", type=int, default=online.KEY_BLOCK)
     parser.add_argument("--repeats", type=int, default=8)
     parser.add_argument("--seed", type=int, default=20261214)
@@ -112,12 +149,14 @@ def main():
     blas_threads = bench.openblas_thread_limit(np)
     if sys.platform == "win32" and (hardware.get("cpu_affinity") != [2] or blas_threads != 1):
         raise RuntimeError("did not verify one OpenBLAS thread and CPU 2 affinity")
-    source = subprocess.check_output(["git", "show", f"{V04}:1/candidate.py"], cwd=TASK.parent)
+    reference = RETAINED_ONLINE if args.prescale else V04
+    commit = subprocess.check_output(["git", "rev-parse", reference], cwd=TASK.parent, text=True).strip()
+    source = subprocess.check_output(["git", "show", f"{commit}:1/candidate.py"], cwd=TASK.parent)
     namespace = {}
-    exec(compile(source, "v04/1/candidate.py", "exec"), namespace)
+    exec(compile(source, f"{reference}/1/candidate.py", "exec"), namespace)
     candidate = None
     target = online.sdpa
-    if args.integrated:
+    if args.integrated or args.prescale:
         import candidate
         if args.key_block != candidate._KEY_BLOCK:
             parser.error("--integrated uses the candidate's fixed key block")
@@ -144,6 +183,13 @@ def main():
         report["online_threshold_bytes"] = candidate._ONLINE_THRESHOLD_BYTES
         report["score_workspace_budget_bytes"] = candidate._SCORE_WORKSPACE_BYTES
         report["sources_sha256"]["candidate.py"] = sha256(Path(candidate.__file__).read_bytes()).hexdigest()
+    if args.prescale:
+        report["mode"] = "full-sdpa-prescale-vs-retained-online"
+        del report["v04_commit"], report["v04_sha256"]
+        report["reference_commit"] = commit
+        report["reference_sha256"] = sha256(source).hexdigest()
+        report["trial_labels"] = {"baseline": reference, "candidate": "online path scales during FP64 operand conversion"}
+        report["speedup_definition"] = "same-run retained online median / online-only prescale median"
     with warnings.catch_warnings():
         warnings.simplefilter("error", RuntimeWarning)
         report["small_checks"] = {name: bench.check_small_inputs(np, fn) for name, (fn, _) in implementations.items()}
@@ -155,8 +201,15 @@ def main():
             with patch.object(candidate, "_ONLINE_THRESHOLD_BYTES", 0):
                 report["small_checks"]["forced_online"] = bench.check_small_inputs(np, target)
                 report["transition_and_mask_checks"] = check_online_transitions(target)
+            if args.prescale:
+                with patch.object(candidate, "_ONLINE_THRESHOLD_BYTES", 1 << 60):
+                    dense_checks = check_prescale_edges(target)
+                with patch.object(candidate, "_ONLINE_THRESHOLD_BYTES", 0), patch.object(candidate, "_KEY_BLOCK", 2):
+                    online_checks = check_prescale_edges(target)
+                report["prescale_edge_checks"] = {"dense": dense_checks, "online": online_checks}
         print(f"Correctness prechecks: {report['small_checks']}, online-specific: {report['transition_and_mask_checks']}", flush=True)
-        for name in dict.fromkeys(args.case or CASES):
+        names = args.case or (PRESCALE_CASES if args.prescale else ONLINE_CASES)
+        for name in dict.fromkeys(names):
             case = CASES[name]
             data = bench.run_case(np, case, implementations, seeds[:-1], seeds[-1], warmups)
             b, h, lq, lk, _, _ = case[1]
@@ -176,6 +229,8 @@ def main():
             data["score_workspace_bytes"] = b * h * q_block * k_block * 8
             data["effective_q_and_k_blocks"] = [q_block, k_block]
             data["v04_score_bytes"] = dense_bytes
+            if args.prescale:
+                data["prescaled_operand"] = ("q" if lq <= kept else "k") if path == "online" else None
             data["wins"] = sum(t["latency_ns"]["candidate"] < t["latency_ns"]["baseline"] for t in data["trials"])
             for side in implementations:
                 assert data["median_ns"][side] == median(t["latency_ns"][side] for t in data["trials"])

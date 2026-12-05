@@ -25,11 +25,18 @@ def _online_block_sizes(b, h, lq, kept_keys):
     return query_block, key_block
 
 
+def _scaled_qk(q, k, factor):
+    # Q and K have the same B, H and D. Fold scaling into the shorter cast.
+    if q.shape[-2] <= k.shape[-2]:
+        return np.multiply(q, factor, dtype=np.float64), k.astype(np.float64)
+    return q.astype(np.float64), np.multiply(k, factor, dtype=np.float64)
+
+
 def _online_sdpa(q, k, v, mask, factor, is_causal):
     b, h, lq, _ = q.shape
     kept_keys, dv = v.shape[-2:]
-    query = q.astype(np.float64)
-    key_t = k.astype(np.float64).swapaxes(-1, -2)
+    query, key = _scaled_qk(q, k, factor)
+    key_t = key.swapaxes(-1, -2)
     value = v.astype(np.float64)
     output = np.empty((b, h, lq, dv), dtype=np.float32)
     query_block, key_block = _online_block_sizes(b, h, lq, kept_keys)
@@ -50,7 +57,6 @@ def _online_sdpa(q, k, v, mask, factor, is_causal):
             kj = min(ki + key_block, last_key)
             scores = workspace[..., :rows, :kj - ki]
             np.matmul(q_panel, key_t[..., ki:kj], out=scores)
-            scores *= factor
             if mask is not None:
                 bias = mask[..., qi:qj, ki:kj]
                 if bias.dtype == np.bool_:
