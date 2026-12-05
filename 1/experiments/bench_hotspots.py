@@ -46,7 +46,26 @@ RANGES = {
         (105, 105, "pv"), (106, 106, "softmax_stats"), (108, 110, "finish"),
     ),
 }
-STAGES = tuple(sorted({name for ranges in RANGES.values() for _, _, name in ranges} |
+STREAM_SOURCE = "8eee40819241669446756274689f3160cdf41c76afa5ce0e2c72e3033b789c43"
+STREAM_RANGES = {
+    "sdpa": (
+        (131, 144, "input_check"), (145, 152, "setup"), (155, 170, "key_compaction"),
+        (173, 176, "setup"), (179, 179, "mask_apply"), (181, 181, "mask_check"), (182, 182, "mask_apply"),
+        (187, 187, "score_scale"), (189, 189, "mask_check"), (190, 204, "mask_apply"),
+        (205, 207, "softmax_stats"), (208, 208, "exp"), (209, 209, "softmax_stats"),
+        (211, 211, "finish"), (213, 213, "pv"), (214, 215, "finish"),
+    ),
+    "_online_sdpa": (
+        (45, 46, "setup"), (47, 49, "prepare_fp64"), (50, 58, "setup"),
+        (61, 66, "setup"), (68, 69, "setup"), (70, 70, "qk"),
+        (71, 81, "mask_apply"), (82, 82, "mask_stream"), (83, 87, "mask_apply"),
+        (89, 95, "softmax_stats"), (96, 96, "exp"), (97, 99, "softmax_stats"),
+        (100, 100, "exp"), (101, 102, "softmax_stats"), (103, 104, "online_merge"),
+        (105, 105, "pv"), (106, 106, "online_merge"), (108, 108, "softmax_stats"),
+        (109, 109, "pv"), (110, 110, "softmax_stats"), (112, 114, "mask_check"), (115, 117, "finish"),
+    ),
+}
+STAGES = tuple(sorted({name for mapping in (RANGES, STREAM_RANGES) for ranges in mapping.values() for _, _, name in ranges} |
                       {"qk", "prepare_fp64", "other"}))
 STAGE_INDEX = {name: i for i, name in enumerate(STAGES)}
 CONTROL = {case[0]: case[1:] for case in bench.CASES}
@@ -58,6 +77,7 @@ CASES = {
     "large_square1024": CONTROL["large_square1024"],
     "square2048": (SQUARE, "none", False, 0),
     "square2048_additive": (SQUARE, "additive", False, 0),
+    "square2048_additive_causal": (SQUARE, "additive", True, 0),
     "square2048_boolean_causal": (SQUARE, "boolean", True, 0),
     "square2048_shared25": (SQUARE, "shared25", False, 0),
     "shortq_longk128": ((1, 1, 256, 8192, 128, 64), "none", False, 0),
@@ -74,7 +94,7 @@ def wrap(block, stage):
     return [start, *block, end]
 
 
-def instrument_body(body, ranges, offset, dense=False):
+def instrument_body(body, ranges, offset, dense_qk=None):
     result, pending, pending_stage = [], [], None
     for node in body:
         stage = next((name for lo, hi, name in ranges
@@ -87,7 +107,7 @@ def instrument_body(body, ranges, offset, dense=False):
         pending, pending_stage = [], stage
         if stage is not None:
             pending.append(node)
-        elif dense and node.lineno == 174 + offset:
+        elif node.lineno == dense_qk:
             left = ast.parse("_hs_query = q.astype(np.float64)\n_hs_key_t = np.swapaxes(k.astype(np.float64), -1, -2)").body
             right = ast.parse("scores = np.matmul(_hs_query, _hs_key_t)\ndel _hs_query, _hs_key_t").body
             result.extend(wrap(left, "prepare_fp64"))
@@ -96,7 +116,7 @@ def instrument_body(body, ranges, offset, dense=False):
             for field in ("body", "orelse"):
                 nested = getattr(node, field, None)
                 if nested:
-                    setattr(node, field, instrument_body(nested, ranges, offset, dense))
+                    setattr(node, field, instrument_body(nested, ranges, offset, dense_qk))
             result.append(node)
     if pending:
         result.extend(wrap(pending, pending_stage))
@@ -105,13 +125,18 @@ def instrument_body(body, ranges, offset, dense=False):
 
 def load_instrumented(source):
     source = source.replace(b"\r\n", b"\n")
-    offset = SOURCE_LINE_OFFSETS.get(sha256(source).hexdigest())
-    if offset is None:
-        raise RuntimeError("source changed: verify the stage ranges before using this diagnostic")
+    digest = sha256(source).hexdigest()
+    if digest == STREAM_SOURCE:
+        ranges, offset, dense_qk = STREAM_RANGES, 0, 186
+    else:
+        offset = SOURCE_LINE_OFFSETS.get(digest)
+        if offset is None:
+            raise RuntimeError("source changed: verify the stage ranges before using this diagnostic")
+        ranges, dense_qk = RANGES, 174 + offset
     module = ast.parse(source)
     for node in module.body:
-        if isinstance(node, ast.FunctionDef) and node.name in RANGES:
-            node.body = instrument_body(node.body, RANGES[node.name], offset, node.name == "sdpa")
+        if isinstance(node, ast.FunctionDef) and node.name in ranges:
+            node.body = instrument_body(node.body, ranges[node.name], offset, dense_qk if node.name == "sdpa" else None)
     ledger = [0] * len(STAGES)
     namespace = {"_hs_clock": perf_counter_ns, "_hs_totals": ledger}
     exec(compile(ast.fix_missing_locations(module), "<candidate-hotspots>", "exec"), namespace)
@@ -195,6 +220,7 @@ def main():
     parser.add_argument("--seed", type=int, default=20261227)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--require-sleef", action="store_true")
+    parser.add_argument("--require-streaming-mask", action="store_true")
     args = parser.parse_args()
     if args.warmups < 2 or args.repeats < 4 or args.repeats % 2 or args.seed < 0 or args.output.exists():
         parser.error("use >= 2 warmups, even repeats >= 4, a nonnegative seed and a new output path")
@@ -216,15 +242,27 @@ def main():
             backend["binary_sha256"] = sha256(Path(_sleef_exp.__file__).with_suffix(".dll").read_bytes()).hexdigest()
     if args.require_sleef and not backend["native_loaded"]:
         raise RuntimeError("SLEEF backend is not loaded")
+    mask_backend = {"native_loaded": False, "binary_sha256": None}
+    if hasattr(candidate, "_streaming_mask"):
+        native_mask = candidate._streaming_mask
+        source_files.append(native_mask.__file__)
+        if native_mask._ADD is not None and native_mask._CHECK is not None:
+            mask_backend.update(native_loaded=True, binary_sha256=sha256(
+                Path(native_mask.__file__).with_suffix(".dll").read_bytes()).hexdigest())
+    if args.require_streaming_mask and not mask_backend["native_loaded"]:
+        raise RuntimeError("streaming-mask backend is not loaded")
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=TASK, text=True).strip()
     report = {"experiment": "candidate-hotspots-1t", "candidate_reference": revision, "hardware": host,
-              "exp_backend": backend,
+              "exp_backend": backend, "mask_backend": mask_backend,
               "utc_started": datetime.now(timezone.utc).isoformat(), "numpy": np.__version__, "openblas_threads": 1,
               "sources_sha256": {Path(p).relative_to(TASK).as_posix(): sha256(Path(p).read_bytes()).hexdigest()
-                                 for p in (__file__, candidate.__file__, bench.__file__)},
+                                 for p in source_files},
               "seed": args.seed, "warmups": args.warmups, "repeats": args.repeats,
               "scope": {"clock": "perf_counter_ns wall clock, candidate only", "exp": "score exp and online row rescale exp",
                         "softmax_stats": "max, subtract max, sum, update row max and denominator",
+                        "mask_stream": "fused additive bias validation and application",
+                        "mask_check": "standalone validation of fallback masks or skipped causal suffixes",
+                        "mask_apply": "unfused mask application and views outside the fused call",
                         "setup": "dispatch data, workspace allocation, online block views",
                         "key_compaction": "eligibility, count, indices and K/V gathers",
                         "other": "instrumented total less measured stages; includes timer bookkeeping and branch/loop overhead",

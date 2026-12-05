@@ -2,6 +2,7 @@
 
 import numpy as np
 from _sleef_exp import score_exp
+import _streaming_mask
 
 _ONLINE_THRESHOLD_BYTES = 16 << 20
 _KEY_BLOCK = 256
@@ -40,7 +41,7 @@ def _scaled_qk(q, k, factor):
     return q.astype(np.float64), np.multiply(k, factor, dtype=np.float64)
 
 
-def _online_sdpa(q, k, v, mask, factor, is_causal):
+def _online_sdpa(q, k, v, mask, factor, is_causal, streamed=False):
     b, h, lq, _ = q.shape
     kept_keys, dv = v.shape[-2:]
     query, key = _scaled_qk(q, k, factor)
@@ -77,6 +78,8 @@ def _online_sdpa(q, k, v, mask, factor, is_causal):
                     bias = mask[..., qi:qj, ki:kj]
                     if bias.dtype == np.bool_:
                         np.copyto(scores, -np.inf, where=~bias)
+                    elif streamed:
+                        _streaming_mask.add_bias(scores, bias)
                     else:
                         np.add(scores, bias, out=scores, dtype=np.float64, casting="unsafe")
                 if causal_overlap:
@@ -106,6 +109,9 @@ def _online_sdpa(q, k, v, mask, factor, is_causal):
                 np.matmul(scores, value[..., ki:kj, :], out=numerator)
             running_max = new_max
 
+        if streamed and last_key < mask.shape[-1]:
+            # Validate the suffix omitted by panel pruning and global causal cropping.
+            _streaming_mask.check_skipped(mask[..., qi:qj, last_key:])
         denominator[denominator == 0] = 1.0
         numerator /= denominator
         output[..., qi:qj, :] = numerator
@@ -164,12 +170,17 @@ def sdpa(q, k, v, *, attn_mask=None, is_causal=False, scale=None):
                 attn_mask = None
 
     if 8 * b * h * lq * kept_keys >= _ONLINE_THRESHOLD_BYTES:
-        mask = None
+        mask, streamed = None, False
         if attn_mask is not None:
-            mask = _validated_mask(attn_mask)
-            # Broadcast and validate against the original Lk before slicing.
-            mask = np.broadcast_to(mask, (b, h, lq, lk))[..., :kept_keys]
-        return _online_sdpa(q, k, v, mask, factor, is_causal)
+            mask = np.asarray(attn_mask)
+            streamed = _streaming_mask.supports(mask, lq, lk)
+            if streamed:
+                # Keep the full key axis so omitted causal keys are checked too.
+                mask = np.broadcast_to(mask, (b, h, lq, lk))
+            else:
+                mask = _validated_mask(mask)
+                mask = np.broadcast_to(mask, (b, h, lq, lk))[..., :kept_keys]
+        return _online_sdpa(q, k, v, mask, factor, is_causal, streamed)
 
     # Keep float64 scores to distinguish large, nearly tied logits.
     scores = np.matmul(q.astype(np.float64), np.swapaxes(k.astype(np.float64), -1, -2))
