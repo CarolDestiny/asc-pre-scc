@@ -24,6 +24,10 @@ import online_softmax as online
 
 V04 = "7c003651bf05f6f3492a86a70814d0c932b1897c"
 RETAINED_ONLINE = "71cc609"
+RETAINED_PRESCALE = "c133845"
+MASK_CASES = ("mask_none", "mask_additive", "large_square1024", "large_square1024_additive",
+              "long_keys", "long_keys_additive64", "long_square", "long_square_additive",
+              "large_rect_additive_causal")
 PRESCALE_CASES = (
     "shape_short64", "mask_none", "short_keys", "wide_features_small", "large_square1024",
     "large_batch2_causal", "large_rect_additive_causal", "long_keys", "long_keys_additive",
@@ -45,6 +49,10 @@ for case in (
     ("short_keys", (1, 4, 512, 64, 64, 64), "none", False, 0),
     ("wide_features_small", (1, 4, 16, 32, 256, 32), "none", False, 0),
     ("long_queries_causal", (1, 1, 8192, 256, 64, 64), "none", True, 0),
+    ("mask_additive", (1, 4, 256, 256, 64, 64), "additive", False, 0),
+    ("large_square1024_additive", (1, 4, 1024, 1024, 64, 64), "additive", False, 0),
+    ("long_keys_additive64", (1, 1, 256, 8192, 64, 64), "additive", False, 0),
+    ("long_square_additive", (1, 1, 2048, 2048, 64, 64), "additive", False, 0),
 ):
     CASES[case[0]] = case
 
@@ -126,11 +134,36 @@ def check_prescale_edges(fn):
     return checks
 
 
+def check_mask_bounds(previous, current):
+    checks = 0
+    for dtype in (np.float16, np.float32, np.float64):
+        for values in ([], [0], [-np.inf], [-10000, 10000, -np.inf],
+                       [-10016, -np.inf], [10016, -np.inf], [np.nan, -np.inf],
+                       [np.inf, -np.inf], [np.nan, 10016]):
+            mask = np.asarray(values, dtype=dtype)
+            for view in (mask, mask[::-1]):
+                try:
+                    previous(view)
+                except ValueError as expected:
+                    try:
+                        current(view)
+                    except ValueError as actual:
+                        assert str(actual) == str(expected)
+                    else:
+                        raise AssertionError(f"accepted invalid mask {view}")
+                else:
+                    assert current(view) is view
+                checks += 1
+    return checks
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", action="append", choices=CASES)
     parser.add_argument("--integrated", action="store_true", help="benchmark candidate.sdpa with its size dispatch")
-    parser.add_argument("--prescale", action="store_true", help="compare candidate.sdpa against the retained online version")
+    experiment = parser.add_mutually_exclusive_group()
+    experiment.add_argument("--prescale", action="store_true", help="compare candidate.sdpa against the retained online version")
+    experiment.add_argument("--mask-validation", action="store_true", help="compare candidate.sdpa against the retained prescale version")
     parser.add_argument("--key-block", type=int, default=online.KEY_BLOCK)
     parser.add_argument("--repeats", type=int, default=8)
     parser.add_argument("--seed", type=int, default=20261214)
@@ -149,14 +182,14 @@ def main():
     blas_threads = bench.openblas_thread_limit(np)
     if sys.platform == "win32" and (hardware.get("cpu_affinity") != [2] or blas_threads != 1):
         raise RuntimeError("did not verify one OpenBLAS thread and CPU 2 affinity")
-    reference = RETAINED_ONLINE if args.prescale else V04
+    reference = RETAINED_PRESCALE if args.mask_validation else RETAINED_ONLINE if args.prescale else V04
     commit = subprocess.check_output(["git", "rev-parse", reference], cwd=TASK.parent, text=True).strip()
     source = subprocess.check_output(["git", "show", f"{commit}:1/candidate.py"], cwd=TASK.parent)
     namespace = {}
     exec(compile(source, f"{reference}/1/candidate.py", "exec"), namespace)
     candidate = None
     target = online.sdpa
-    if args.integrated or args.prescale:
+    if args.integrated or args.prescale or args.mask_validation:
         import candidate
         if args.key_block != candidate._KEY_BLOCK:
             parser.error("--integrated uses the candidate's fixed key block")
@@ -190,6 +223,13 @@ def main():
         report["reference_sha256"] = sha256(source).hexdigest()
         report["trial_labels"] = {"baseline": reference, "candidate": "online path scales during FP64 operand conversion"}
         report["speedup_definition"] = "same-run retained online median / online-only prescale median"
+    if args.mask_validation:
+        report["mode"] = "full-sdpa-mask-validation-vs-retained-prescale"
+        del report["v04_commit"], report["v04_sha256"]
+        report["reference_commit"] = commit
+        report["reference_sha256"] = sha256(source).hexdigest()
+        report["trial_labels"] = {"baseline": reference, "candidate": "additive mask bounds reductions"}
+        report["speedup_definition"] = "same-run retained prescale median / updated mask validation median"
     with warnings.catch_warnings():
         warnings.simplefilter("error", RuntimeWarning)
         report["small_checks"] = {name: bench.check_small_inputs(np, fn) for name, (fn, _) in implementations.items()}
@@ -207,8 +247,11 @@ def main():
                 with patch.object(candidate, "_ONLINE_THRESHOLD_BYTES", 0), patch.object(candidate, "_KEY_BLOCK", 2):
                     online_checks = check_prescale_edges(target)
                 report["prescale_edge_checks"] = {"dense": dense_checks, "online": online_checks}
+        if args.mask_validation:
+            report["mask_bounds_checks"] = check_mask_bounds(namespace["_validated_mask"], candidate._validated_mask)
         print(f"Correctness prechecks: {report['small_checks']}, online-specific: {report['transition_and_mask_checks']}", flush=True)
-        names = args.case or (PRESCALE_CASES if args.prescale else ONLINE_CASES)
+        default_cases = MASK_CASES if args.mask_validation else PRESCALE_CASES if args.prescale else ONLINE_CASES
+        names = args.case or default_cases
         for name in dict.fromkeys(names):
             case = CASES[name]
             data = bench.run_case(np, case, implementations, seeds[:-1], seeds[-1], warmups)

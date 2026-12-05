@@ -12,9 +12,11 @@ def _validated_mask(attn_mask):
     if mask.dtype != np.bool_:
         if not np.issubdtype(mask.dtype, np.floating):
             raise TypeError("mask must be Boolean or floating point")
-        if np.any(np.isnan(mask) | np.isposinf(mask)):
+        upper = mask.max(initial=0)
+        if not np.isfinite(upper):
             raise ValueError("additive masks allow finite values or negative infinity")
-        if np.any(np.abs(mask[np.isfinite(mask)]) > 1e4):
+        # Exclude -inf from the lower bound without gathering the finite values.
+        if upper > 1e4 or mask.min(where=mask != -np.inf, initial=0) < -1e4:
             raise ValueError("finite additive mask values must be within [-10000, 10000]")
     return mask
 
