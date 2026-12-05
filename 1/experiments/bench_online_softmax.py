@@ -26,6 +26,12 @@ V04 = "7c003651bf05f6f3492a86a70814d0c932b1897c"
 RETAINED_ONLINE = "71cc609"
 RETAINED_PRESCALE = "c133845"
 RETAINED_MASK_VALIDATION = "8f31e4b"
+RETAINED_CAUSAL_BOOLEAN = "12f0bf7"
+CAUSAL_PRUNING_CASES = (
+    "long_square_causal", "long_square_boolean_causal", "odd_square_causal",
+    "cropped_rect_additive_causal", "shorter_keys_causal", "large_batch2_causal",
+    "long_queries_causal", "long_square", "mask_causal",
+)
 CAUSAL_BOOLEAN_CASES = (
     "mask_boolean_causal", "mask_causal", "mask_boolean", "large_batch2_boolean_causal",
     "large_batch2_causal", "long_square_boolean_causal", "long_square_causal",
@@ -65,6 +71,9 @@ for case in (
     ("large_batch2_boolean_causal", (2, 4, 1024, 1024, 64, 64), "boolean", True, 0),
     ("long_square_boolean_causal", (1, 1, 2048, 2048, 64, 64), "boolean", True, 0),
     ("long_rect_boolean_causal", (1, 4, 1024, 2049, 64, 64), "boolean", True, 0),
+    ("odd_square_causal", (1, 1, 1537, 1537, 64, 64), "none", True, 0),
+    ("cropped_rect_additive_causal", (1, 1, 1536, 2049, 64, 64), "additive", True, 0),
+    ("shorter_keys_causal", (1, 1, 2304, 1536, 64, 64), "none", True, 0),
 ):
     CASES[case[0]] = case
 
@@ -202,6 +211,45 @@ def check_causal_boolean(candidate, previous):
     return checks
 
 
+def check_causal_pruning(candidate, previous):
+    # Exercise the dispatch boundaries without allocating large tensors.
+    for b, h, lq, kept, causal, expected in (
+        (1, 1, 2048, 2048, True, 1024),
+        (1, 1, 1537, 1537, True, 769),
+        (1, 1, 2304, 1536, True, 768),
+        (1, 1, 1024, 1024, True, 512),
+        (1, 1, 1024, 1023, True, 1024),
+        (2, 4, 1024, 1024, True, 256),
+        (1, 1, 2048, 2048, False, 2048),
+    ):
+        assert candidate._online_block_sizes(b, h, lq, kept, causal) == (expected, 256)
+    # Force the online path and give the clipped tail mask a nontrivial stride.
+    lq, lk = 1025, 1031
+    q, k, v = bench.generate_inputs(np, 39, (1, 1, lq, lk, 3, 2), stride=2)
+    mask = np.zeros((lq, 2 * lk), dtype=np.float64)[:, ::2]
+    mask[0] = -np.inf
+    opts = {"attn_mask": mask, "is_causal": True, "scale": -0.1}
+    expected = previous(q, k, v, **opts)
+    with patch.object(candidate, "_ONLINE_THRESHOLD_BYTES", 0):
+        bench.check_output(np, candidate.sdpa(q, k, v, **opts), expected, (0,))
+        mask[0, -1] = np.inf
+        try:
+            candidate.sdpa(q, k, v, **opts)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("accepted +inf in the cropped mask tail")
+    return 9
+
+
+def planned_scores(b, h, lq, kept, query_block, is_causal):
+    total = 0
+    for start in range(0, lq, query_block):
+        stop = min(lq, start + query_block)
+        total += (stop - start) * (min(kept, stop) if is_causal else kept)
+    return b * h * total
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", action="append", choices=CASES)
@@ -210,6 +258,7 @@ def main():
     experiment.add_argument("--prescale", action="store_true", help="compare candidate.sdpa against the retained online version")
     experiment.add_argument("--mask-validation", action="store_true", help="compare candidate.sdpa against the retained prescale version")
     experiment.add_argument("--causal-boolean", action="store_true", help="compare shared-mask fusion against 8f31e4b")
+    experiment.add_argument("--causal-pruning", action="store_true", help="compare query-panel pruning against 12f0bf7")
     parser.add_argument("--key-block", type=int, default=online.KEY_BLOCK)
     parser.add_argument("--repeats", type=int, default=8)
     parser.add_argument("--seed", type=int, default=20261214)
@@ -228,7 +277,9 @@ def main():
     blas_threads = bench.openblas_thread_limit(np)
     if sys.platform == "win32" and (hardware.get("cpu_affinity") != [2] or blas_threads != 1):
         raise RuntimeError("did not verify one OpenBLAS thread and CPU 2 affinity")
-    if args.causal_boolean:
+    if args.causal_pruning:
+        reference = RETAINED_CAUSAL_BOOLEAN
+    elif args.causal_boolean:
         reference = RETAINED_MASK_VALIDATION
     else:
         reference = RETAINED_PRESCALE if args.mask_validation else RETAINED_ONLINE if args.prescale else V04
@@ -238,7 +289,7 @@ def main():
     exec(compile(source, f"{reference}/1/candidate.py", "exec"), namespace)
     candidate = None
     target = online.sdpa
-    if args.integrated or args.prescale or args.mask_validation or args.causal_boolean:
+    if args.integrated or args.prescale or args.mask_validation or args.causal_boolean or args.causal_pruning:
         import candidate
         if args.key_block != candidate._KEY_BLOCK:
             parser.error("--integrated uses the candidate's fixed key block")
@@ -286,6 +337,13 @@ def main():
         report["reference_sha256"] = sha256(source).hexdigest()
         report["trial_labels"] = {"baseline": reference, "candidate": "shared causal and boolean mask fusion"}
         report["speedup_definition"] = "same-run retained median / fused-mask median"
+    if args.causal_pruning:
+        report["mode"] = "full-sdpa-causal-query-pruning-vs-retained"
+        del report["v04_commit"], report["v04_sha256"]
+        report["reference_commit"] = commit
+        report["reference_sha256"] = sha256(source).hexdigest()
+        report["trial_labels"] = {"baseline": reference, "candidate": "split unpruned long causal query panels"}
+        report["speedup_definition"] = "same-run retained median / causal query pruning median"
     with warnings.catch_warnings():
         warnings.simplefilter("error", RuntimeWarning)
         report["small_checks"] = {name: bench.check_small_inputs(np, fn) for name, (fn, _) in implementations.items()}
@@ -306,7 +364,10 @@ def main():
         if args.mask_validation:
             report["mask_bounds_checks"] = check_mask_bounds(namespace["_validated_mask"], candidate._validated_mask)
         print(f"Correctness prechecks: {report['small_checks']}, online-specific: {report['transition_and_mask_checks']}", flush=True)
-        if args.causal_boolean:
+        if args.causal_pruning:
+            report["causal_pruning_checks"] = check_causal_pruning(candidate, namespace["sdpa"])
+            default_cases = CAUSAL_PRUNING_CASES
+        elif args.causal_boolean:
             report["causal_boolean_checks"] = check_causal_boolean(candidate, namespace["sdpa"])
             default_cases = CAUSAL_BOOLEAN_CASES
         else:
@@ -323,7 +384,7 @@ def main():
                 q_block = min(lq, max(1, online.SCORE_WORKSPACE_BYTES // (8 * b * h * k_block)))
                 path = "online"
             elif dense_bytes >= candidate._ONLINE_THRESHOLD_BYTES:
-                q_block, k_block = candidate._online_block_sizes(b, h, lq, kept)
+                q_block, k_block = candidate._online_block_sizes(b, h, lq, kept, case[3])
                 path = "online"
             else:
                 q_block, k_block = lq, kept
@@ -332,6 +393,13 @@ def main():
             data["score_workspace_bytes"] = b * h * q_block * k_block * 8
             data["effective_q_and_k_blocks"] = [q_block, k_block]
             data["v04_score_bytes"] = dense_bytes
+            if args.causal_pruning:
+                old_q, old_k = namespace["_online_block_sizes"](b, h, lq, kept) if path == "online" else (lq, kept)
+                data["reference_q_and_k_blocks"] = [old_q, old_k]
+                data["planned_score_positions"] = {
+                    "reference": planned_scores(b, h, lq, kept, old_q, case[3] and path == "online"),
+                    "candidate": planned_scores(b, h, lq, kept, q_block, case[3] and path == "online"),
+                }
             if args.prescale:
                 data["prescaled_operand"] = ("q" if lq <= kept else "k") if path == "online" else None
             data["wins"] = sum(t["latency_ns"]["candidate"] < t["latency_ns"]["baseline"] for t in data["trials"])

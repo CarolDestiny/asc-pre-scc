@@ -21,9 +21,13 @@ def _validated_mask(attn_mask):
     return mask
 
 
-def _online_block_sizes(b, h, lq, kept_keys):
+def _online_block_sizes(b, h, lq, kept_keys, is_causal=False):
     key_block = min(_KEY_BLOCK, kept_keys, max(1, _SCORE_WORKSPACE_BYTES // (8 * b * h)))
     query_block = min(lq, max(1, _SCORE_WORKSPACE_BYTES // (8 * b * h * key_block)))
+    if is_causal and 1024 <= kept_keys <= query_block:
+        # The first panel currently reaches every retained key. Split the
+        # causal prefix in half without touching layouts that already prune it.
+        query_block = (kept_keys + 1) // 2
     return query_block, key_block
 
 
@@ -41,7 +45,7 @@ def _online_sdpa(q, k, v, mask, factor, is_causal):
     key_t = key.swapaxes(-1, -2)
     value = v.astype(np.float64)
     output = np.empty((b, h, lq, dv), dtype=np.float32)
-    query_block, key_block = _online_block_sizes(b, h, lq, kept_keys)
+    query_block, key_block = _online_block_sizes(b, h, lq, kept_keys, is_causal)
     workspace = np.empty((b, h, query_block, key_block), dtype=np.float64)
     numerator_buffer = np.empty((b, h, query_block, dv), dtype=np.float64)
     contribution_buffer = np.empty_like(numerator_buffer) if kept_keys > key_block else None
