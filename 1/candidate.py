@@ -5,6 +5,7 @@ import numpy as np
 _ONLINE_THRESHOLD_BYTES = 16 << 20
 _KEY_BLOCK = 256
 _SCORE_WORKSPACE_BYTES = 4 << 20
+_KEY_PRUNE_MIN_BLOCKED_PERCENT = 20
 
 
 def _validated_mask(attn_mask):
@@ -142,6 +143,25 @@ def sdpa(q, k, v, *, attn_mask=None, is_causal=False, scale=None):
         v = v[..., :kept_keys, :]
 
     b, h = q.shape[:2]
+    # Try key compaction only on sufficiently large, noncausal calls. Require
+    # true broadcasting, rather than scanning per-query masks for equality.
+    if attn_mask is not None and not is_causal and lq >= 64 and lk >= 256 and lq * lk >= 65536:
+        attn_mask = np.asarray(attn_mask)
+        if (attn_mask.dtype == np.bool_ and 1 <= attn_mask.ndim <= 4 and attn_mask.shape[-1] == lk
+                and all(size == 1 or (size == extent and stride == 0)
+                        for size, stride, extent in zip(reversed(attn_mask.shape[:-1]),
+                                                        reversed(attn_mask.strides[:-1]), (lq, h, b)))):
+            key_mask = attn_mask[(0,) * (attn_mask.ndim - 1)]
+            kept = np.count_nonzero(key_mask)
+            if kept == 0:
+                return np.zeros((b, h, lq, v.shape[-1]), dtype=np.float32)
+            if 100 * (lk - kept) >= _KEY_PRUNE_MIN_BLOCKED_PERCENT * lk:
+                indices = np.flatnonzero(key_mask)
+                k = k[..., indices, :]
+                v = v[..., indices, :]
+                lk = kept_keys = kept
+                attn_mask = None
+
     if 8 * b * h * lq * kept_keys >= _ONLINE_THRESHOLD_BYTES:
         mask = None
         if attn_mask is not None:
