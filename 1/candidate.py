@@ -1,6 +1,7 @@
 """CPU attention with dense and blockwise online Softmax paths."""
 
 import numpy as np
+from _sleef_exp import score_exp
 
 _ONLINE_THRESHOLD_BYTES = 16 << 20
 _KEY_BLOCK = 256
@@ -89,7 +90,7 @@ def _online_sdpa(q, k, v, mask, factor, is_causal):
             # subtraction base to avoid -inf - (-inf) for these rows.
             safe_max = np.where(np.isfinite(new_max), new_max, 0.0)
             scores -= safe_max
-            np.exp(scores, out=scores)
+            score_exp(scores)
             block_sum = scores.sum(axis=-1, keepdims=True)
             if ki:
                 running_max -= safe_max
