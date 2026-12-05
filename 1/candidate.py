@@ -34,8 +34,7 @@ def sdpa(q, k, v, *, attn_mask=None, is_causal=False, scale=None):
         k = k[..., :kept_keys, :]
         v = v[..., :kept_keys, :]
 
-    # Keep float64 intermediates for large, nearly tied logits. Only the
-    # newly allocated score buffer is modified below, never the inputs.
+    # Keep float64 scores to distinguish large, nearly tied logits.
     scores = np.matmul(q.astype(np.float64), np.swapaxes(k.astype(np.float64), -1, -2))
     scores *= factor
     if attn_mask is not None:
@@ -67,7 +66,9 @@ def sdpa(q, k, v, *, attn_mask=None, is_causal=False, scale=None):
     scores -= safe_max
     np.exp(scores, out=scores)
     denominator = np.sum(scores, axis=-1, keepdims=True)
-    # Fully masked rows are already zero after exp; dividing by 1 keeps them so.
+    # Fully masked rows contract to zero; dividing by 1 preserves that zero.
     denominator[denominator == 0] = 1.0
-    scores /= denominator
-    return np.matmul(scores, v).astype(np.float32, copy=False)
+    # Each row shares one denominator. Normalize Dv outputs, not Lk weights.
+    output = np.matmul(scores, v)
+    output /= denominator
+    return output.astype(np.float32, copy=False)
