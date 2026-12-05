@@ -1,6 +1,93 @@
-"""CPU attention with in-place scores and causal key-tail pruning."""
+"""CPU attention with dense and blockwise online Softmax paths."""
 
 import numpy as np
+
+_ONLINE_THRESHOLD_BYTES = 16 << 20
+_KEY_BLOCK = 256
+_SCORE_WORKSPACE_BYTES = 4 << 20
+
+
+def _validated_mask(attn_mask):
+    mask = np.asarray(attn_mask)
+    if mask.dtype != np.bool_:
+        if not np.issubdtype(mask.dtype, np.floating):
+            raise TypeError("mask must be Boolean or floating point")
+        if np.any(np.isnan(mask) | np.isposinf(mask)):
+            raise ValueError("additive masks allow finite values or negative infinity")
+        if np.any(np.abs(mask[np.isfinite(mask)]) > 1e4):
+            raise ValueError("finite additive mask values must be within [-10000, 10000]")
+    return mask
+
+
+def _online_block_sizes(b, h, lq, kept_keys):
+    key_block = min(_KEY_BLOCK, kept_keys, max(1, _SCORE_WORKSPACE_BYTES // (8 * b * h)))
+    query_block = min(lq, max(1, _SCORE_WORKSPACE_BYTES // (8 * b * h * key_block)))
+    return query_block, key_block
+
+
+def _online_sdpa(q, k, v, mask, factor, is_causal):
+    b, h, lq, _ = q.shape
+    kept_keys, dv = v.shape[-2:]
+    query = q.astype(np.float64)
+    key_t = k.astype(np.float64).swapaxes(-1, -2)
+    value = v.astype(np.float64)
+    output = np.empty((b, h, lq, dv), dtype=np.float32)
+    query_block, key_block = _online_block_sizes(b, h, lq, kept_keys)
+    workspace = np.empty((b, h, query_block, key_block), dtype=np.float64)
+    numerator_buffer = np.empty((b, h, query_block, dv), dtype=np.float64)
+    contribution_buffer = np.empty_like(numerator_buffer) if kept_keys > key_block else None
+    if is_causal:
+        positions = np.arange(max(lq, kept_keys))
+
+    for qi in range(0, lq, query_block):
+        qj = min(qi + query_block, lq)
+        rows = qj - qi
+        q_panel = query[..., qi:qj, :]
+        numerator = numerator_buffer[..., :rows, :]
+        # No row in this query panel can see keys at or beyond qj.
+        last_key = min(kept_keys, qj) if is_causal else kept_keys
+        for ki in range(0, last_key, key_block):
+            kj = min(ki + key_block, last_key)
+            scores = workspace[..., :rows, :kj - ki]
+            np.matmul(q_panel, key_t[..., ki:kj], out=scores)
+            scores *= factor
+            if mask is not None:
+                bias = mask[..., qi:qj, ki:kj]
+                if bias.dtype == np.bool_:
+                    np.copyto(scores, -np.inf, where=~bias)
+                else:
+                    np.add(scores, bias, out=scores, dtype=np.float64, casting="unsafe")
+            if is_causal and kj > qi + 1:
+                blocked = positions[None, ki:kj] > positions[qi:qj, None]
+                np.copyto(scores, -np.inf, where=blocked)
+
+            new_max = scores.max(axis=-1, keepdims=True)
+            if ki:
+                np.maximum(running_max, new_max, out=new_max)
+            # An empty prefix keeps max=-inf and both sums zero. Use a finite
+            # subtraction base to avoid -inf - (-inf) for these rows.
+            safe_max = np.where(np.isfinite(new_max), new_max, 0.0)
+            scores -= safe_max
+            np.exp(scores, out=scores)
+            block_sum = scores.sum(axis=-1, keepdims=True)
+            if ki:
+                running_max -= safe_max
+                np.exp(running_max, out=running_max)
+                denominator *= running_max
+                denominator += block_sum
+                numerator *= running_max
+                contribution = contribution_buffer[..., :rows, :]
+                np.matmul(scores, value[..., ki:kj, :], out=contribution)
+                numerator += contribution
+            else:
+                denominator = block_sum
+                np.matmul(scores, value[..., ki:kj, :], out=numerator)
+            running_max = new_max
+
+        denominator[denominator == 0] = 1.0
+        numerator /= denominator
+        output[..., qi:qj, :] = numerator
+    return output
 
 
 def sdpa(q, k, v, *, attn_mask=None, is_causal=False, scale=None):
@@ -34,18 +121,20 @@ def sdpa(q, k, v, *, attn_mask=None, is_causal=False, scale=None):
         k = k[..., :kept_keys, :]
         v = v[..., :kept_keys, :]
 
+    b, h = q.shape[:2]
+    if 8 * b * h * lq * kept_keys >= _ONLINE_THRESHOLD_BYTES:
+        mask = None
+        if attn_mask is not None:
+            mask = _validated_mask(attn_mask)
+            # Broadcast and validate against the original Lk before slicing.
+            mask = np.broadcast_to(mask, (b, h, lq, lk))[..., :kept_keys]
+        return _online_sdpa(q, k, v, mask, factor, is_causal)
+
     # Keep float64 scores to distinguish large, nearly tied logits.
     scores = np.matmul(q.astype(np.float64), np.swapaxes(k.astype(np.float64), -1, -2))
     scores *= factor
     if attn_mask is not None:
-        mask = np.asarray(attn_mask)
-        if mask.dtype != np.bool_:
-            if not np.issubdtype(mask.dtype, np.floating):
-                raise TypeError("mask must be Boolean or floating point")
-            if np.any(np.isnan(mask) | np.isposinf(mask)):
-                raise ValueError("additive masks allow finite values or negative infinity")
-            if np.any(np.abs(mask[np.isfinite(mask)]) > 1e4):
-                raise ValueError("finite additive mask values must be within [-10000, 10000]")
+        mask = _validated_mask(attn_mask)
         if kept_keys < lk:
             # Validate against the original shape before clipping the mask.
             np.broadcast_to(mask, (*scores.shape[:-1], lk))
