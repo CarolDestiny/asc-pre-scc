@@ -47,6 +47,8 @@ def _online_sdpa(q, k, v, mask, factor, is_causal):
     contribution_buffer = np.empty_like(numerator_buffer) if kept_keys > key_block else None
     if is_causal:
         positions = np.arange(max(lq, kept_keys))
+    shared_boolean = (is_causal and mask is not None and mask.dtype == np.bool_
+                      and mask.strides[:2] == (0, 0))
 
     for qi in range(0, lq, query_block):
         qj = min(qi + query_block, lq)
@@ -59,15 +61,21 @@ def _online_sdpa(q, k, v, mask, factor, is_causal):
             kj = min(ki + key_block, last_key)
             scores = workspace[..., :rows, :kj - ki]
             np.matmul(q_panel, key_t[..., ki:kj], out=scores)
-            if mask is not None:
-                bias = mask[..., qi:qj, ki:kj]
-                if bias.dtype == np.bool_:
-                    np.copyto(scores, -np.inf, where=~bias)
-                else:
-                    np.add(scores, bias, out=scores, dtype=np.float64, casting="unsafe")
-            if is_causal and kj > qi + 1:
+            causal_overlap = is_causal and kj > qi + 1
+            if shared_boolean and causal_overlap:
                 blocked = positions[None, ki:kj] > positions[qi:qj, None]
+                blocked |= ~mask[0, 0, qi:qj, ki:kj]
                 np.copyto(scores, -np.inf, where=blocked)
+            else:
+                if mask is not None:
+                    bias = mask[..., qi:qj, ki:kj]
+                    if bias.dtype == np.bool_:
+                        np.copyto(scores, -np.inf, where=~bias)
+                    else:
+                        np.add(scores, bias, out=scores, dtype=np.float64, casting="unsafe")
+                if causal_overlap:
+                    blocked = positions[None, ki:kj] > positions[qi:qj, None]
+                    np.copyto(scores, -np.inf, where=blocked)
 
             new_max = scores.max(axis=-1, keepdims=True)
             if ki:

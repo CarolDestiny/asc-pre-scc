@@ -1,0 +1,1804 @@
+{
+  "mode": "full-sdpa-shared-causal-boolean-vs-retained",
+  "utc_started": "2026-12-05T09:57:37.177110+00:00",
+  "hardware": {
+    "cpus": [
+      {
+        "Name": "Intel(R) Core(TM) i9-14900HX",
+        "NumberOfCores": 24,
+        "NumberOfLogicalProcessors": 24
+      }
+    ],
+    "ram_bytes": 33959055360,
+    "power_plan": "电源方案 GUID: 6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo)",
+    "power_source": "ac",
+    "cpu_affinity": [
+      2
+    ]
+  },
+  "numpy": "2.5.5",
+  "blas_threads": 1,
+  "sources_sha256": {
+    "experiments\\bench_online_softmax.py": "83f712a543fdb90192e85baec2d5f775e735878053eb2809c5cfe3fd203cf67c",
+    "experiments\\online_softmax.py": "00c2a78815278a26b71ee14035426d7fac8fc4f926802cfedb5207e5a42af989",
+    "bench_sdpa.py": "ff1c05080f1a6d16bcb02821399206fa96ca7f27b4cef72aa5124cd645da2558",
+    "candidate.py": "5574e8d99e43c6d245300b5b520324a03b1811b4ab2be6ee6514c640192ceccb"
+  },
+  "trial_labels": {
+    "baseline": "8f31e4b",
+    "candidate": "shared causal and boolean mask fusion"
+  },
+  "speedup_definition": "same-run retained median / fused-mask median",
+  "key_block": 256,
+  "score_workspace_budget_bytes": 4194304,
+  "warmups": 2,
+  "repeats": 16,
+  "seed": 20261218,
+  "cases": [
+    {
+      "case": "mask_boolean_causal",
+      "shape": {
+        "B": 1,
+        "H": 4,
+        "Lq": 256,
+        "Lk": 256,
+        "D": 64,
+        "Dv": 64
+      },
+      "dtype": "float32",
+      "scale": null,
+      "explicit_mask": "boolean",
+      "is_causal": true,
+      "mask_seed": null,
+      "allowed_pair_fraction": 0.334625244140625,
+      "fully_masked_query_indices": [
+        0
+      ],
+      "qkv_zero_probability": 0,
+      "qkv_feature_stride": 1,
+      "baseline_score_bytes": 2097152,
+      "estimated_working_bytes": 289406976,
+      "checked_every_output": true,
+      "warmup_seeds": [
+        1780569769,
+        4146782604
+      ],
+      "trials": [
+        {
+          "seed": 3751160731,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 3234900,
+            "candidate": 3126700
+          }
+        },
+        {
+          "seed": 154034227,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 3621500,
+            "baseline": 3538500
+          }
+        },
+        {
+          "seed": 547332652,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 3269500,
+            "candidate": 3175600
+          }
+        },
+        {
+          "seed": 1689941198,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 3337000,
+            "baseline": 3247300
+          }
+        },
+        {
+          "seed": 779301416,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 3621500,
+            "candidate": 3677500
+          }
+        },
+        {
+          "seed": 1393013872,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 3385800,
+            "baseline": 3189100
+          }
+        },
+        {
+          "seed": 682041353,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 3372700,
+            "candidate": 3083400
+          }
+        },
+        {
+          "seed": 397640974,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 3874000,
+            "baseline": 3695300
+          }
+        },
+        {
+          "seed": 110400137,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 3902200,
+            "candidate": 3370300
+          }
+        },
+        {
+          "seed": 225318314,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 3618300,
+            "baseline": 3387100
+          }
+        },
+        {
+          "seed": 4183550884,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 3253500,
+            "candidate": 3282000
+          }
+        },
+        {
+          "seed": 1642033159,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 3266600,
+            "baseline": 3366800
+          }
+        },
+        {
+          "seed": 739779848,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 3302800,
+            "candidate": 3111500
+          }
+        },
+        {
+          "seed": 2265988328,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 3364600,
+            "baseline": 3199700
+          }
+        },
+        {
+          "seed": 878342804,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 3808600,
+            "candidate": 3179800
+          }
+        },
+        {
+          "seed": 1579909628,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 3440600,
+            "baseline": 3138800
+          }
+        }
+      ],
+      "median_ns": {
+        "baseline": 3334800.0,
+        "candidate": 3350800.0
+      },
+      "speedup": 0.9952250208905336,
+      "candidate_path": "dense",
+      "score_workspace_bytes": 2097152,
+      "effective_q_and_k_blocks": [
+        256,
+        256
+      ],
+      "v04_score_bytes": 2097152,
+      "wins": 7
+    },
+    {
+      "case": "mask_causal",
+      "shape": {
+        "B": 1,
+        "H": 4,
+        "Lq": 256,
+        "Lk": 256,
+        "D": 64,
+        "Dv": 64
+      },
+      "dtype": "float32",
+      "scale": null,
+      "explicit_mask": "none",
+      "is_causal": true,
+      "mask_seed": null,
+      "allowed_pair_fraction": 0.501953125,
+      "fully_masked_query_indices": [],
+      "qkv_zero_probability": 0,
+      "qkv_feature_stride": 1,
+      "baseline_score_bytes": 2097152,
+      "estimated_working_bytes": 289406976,
+      "checked_every_output": true,
+      "warmup_seeds": [
+        1780569769,
+        4146782604
+      ],
+      "trials": [
+        {
+          "seed": 3751160731,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 2647200,
+            "candidate": 2553400
+          }
+        },
+        {
+          "seed": 154034227,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 2815400,
+            "baseline": 2431000
+          }
+        },
+        {
+          "seed": 547332652,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 2487300,
+            "candidate": 2345100
+          }
+        },
+        {
+          "seed": 1689941198,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 2645400,
+            "baseline": 2378500
+          }
+        },
+        {
+          "seed": 779301416,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 2535500,
+            "candidate": 2595200
+          }
+        },
+        {
+          "seed": 1393013872,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 2511300,
+            "baseline": 2405500
+          }
+        },
+        {
+          "seed": 682041353,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 2612200,
+            "candidate": 2442900
+          }
+        },
+        {
+          "seed": 397640974,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 2577500,
+            "baseline": 2465000
+          }
+        },
+        {
+          "seed": 110400137,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 2609600,
+            "candidate": 2448200
+          }
+        },
+        {
+          "seed": 225318314,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 2565000,
+            "baseline": 2504000
+          }
+        },
+        {
+          "seed": 4183550884,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 2485400,
+            "candidate": 2385700
+          }
+        },
+        {
+          "seed": 1642033159,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 2491500,
+            "baseline": 2375400
+          }
+        },
+        {
+          "seed": 739779848,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 2549200,
+            "candidate": 2508800
+          }
+        },
+        {
+          "seed": 2265988328,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 2527300,
+            "baseline": 2379200
+          }
+        },
+        {
+          "seed": 878342804,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 2622000,
+            "candidate": 2416400
+          }
+        },
+        {
+          "seed": 1579909628,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 2598000,
+            "baseline": 2476200
+          }
+        }
+      ],
+      "median_ns": {
+        "baseline": 2486350.0,
+        "candidate": 2519300.0
+      },
+      "speedup": 0.9869209701107451,
+      "candidate_path": "dense",
+      "score_workspace_bytes": 2097152,
+      "effective_q_and_k_blocks": [
+        256,
+        256
+      ],
+      "v04_score_bytes": 2097152,
+      "wins": 7
+    },
+    {
+      "case": "mask_boolean",
+      "shape": {
+        "B": 1,
+        "H": 4,
+        "Lq": 256,
+        "Lk": 256,
+        "D": 64,
+        "Dv": 64
+      },
+      "dtype": "float32",
+      "scale": null,
+      "explicit_mask": "boolean",
+      "is_causal": false,
+      "mask_seed": null,
+      "allowed_pair_fraction": 0.6640625,
+      "fully_masked_query_indices": [
+        0
+      ],
+      "qkv_zero_probability": 0,
+      "qkv_feature_stride": 1,
+      "baseline_score_bytes": 2097152,
+      "estimated_working_bytes": 289406976,
+      "checked_every_output": true,
+      "warmup_seeds": [
+        1780569769,
+        4146782604
+      ],
+      "trials": [
+        {
+          "seed": 3751160731,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 3505700,
+            "candidate": 3251300
+          }
+        },
+        {
+          "seed": 154034227,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 3260600,
+            "baseline": 4061800
+          }
+        },
+        {
+          "seed": 547332652,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 3316100,
+            "candidate": 3423100
+          }
+        },
+        {
+          "seed": 1689941198,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 3419100,
+            "baseline": 3158300
+          }
+        },
+        {
+          "seed": 779301416,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 3535800,
+            "candidate": 3259600
+          }
+        },
+        {
+          "seed": 1393013872,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 3434400,
+            "baseline": 3161700
+          }
+        },
+        {
+          "seed": 682041353,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 3375300,
+            "candidate": 3166200
+          }
+        },
+        {
+          "seed": 397640974,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 3283700,
+            "baseline": 3228300
+          }
+        },
+        {
+          "seed": 110400137,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 3266200,
+            "candidate": 3166600
+          }
+        },
+        {
+          "seed": 225318314,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 3449200,
+            "baseline": 3606200
+          }
+        },
+        {
+          "seed": 4183550884,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 3307200,
+            "candidate": 3363500
+          }
+        },
+        {
+          "seed": 1642033159,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 3371500,
+            "baseline": 3222900
+          }
+        },
+        {
+          "seed": 739779848,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 3364100,
+            "candidate": 3370000
+          }
+        },
+        {
+          "seed": 2265988328,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 3361300,
+            "baseline": 3364500
+          }
+        },
+        {
+          "seed": 878342804,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 3317000,
+            "candidate": 3639000
+          }
+        },
+        {
+          "seed": 1579909628,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 3891400,
+            "baseline": 3227600
+          }
+        }
+      ],
+      "median_ns": {
+        "baseline": 3316550.0,
+        "candidate": 3366750.0
+      },
+      "speedup": 0.9850894779832182,
+      "candidate_path": "dense",
+      "score_workspace_bytes": 2097152,
+      "effective_q_and_k_blocks": [
+        256,
+        256
+      ],
+      "v04_score_bytes": 2097152,
+      "wins": 7
+    },
+    {
+      "case": "large_batch2_boolean_causal",
+      "shape": {
+        "B": 2,
+        "H": 4,
+        "Lq": 1024,
+        "Lk": 1024,
+        "D": 64,
+        "Dv": 64
+      },
+      "dtype": "float32",
+      "scale": null,
+      "explicit_mask": "boolean",
+      "is_causal": true,
+      "mask_seed": null,
+      "allowed_pair_fraction": 0.33365821838378906,
+      "fully_masked_query_indices": [
+        0
+      ],
+      "qkv_zero_probability": 0,
+      "qkv_feature_stride": 1,
+      "baseline_score_bytes": 67108864,
+      "estimated_working_bytes": 671088640,
+      "checked_every_output": true,
+      "warmup_seeds": [
+        1780569769,
+        4146782604
+      ],
+      "trials": [
+        {
+          "seed": 3751160731,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 60216000,
+            "candidate": 56927500
+          }
+        },
+        {
+          "seed": 154034227,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 56189900,
+            "baseline": 59741200
+          }
+        },
+        {
+          "seed": 547332652,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 73691500,
+            "candidate": 59594300
+          }
+        },
+        {
+          "seed": 1689941198,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 64529000,
+            "baseline": 64775100
+          }
+        },
+        {
+          "seed": 779301416,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 60736500,
+            "candidate": 56560100
+          }
+        },
+        {
+          "seed": 1393013872,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 57793700,
+            "baseline": 61164200
+          }
+        },
+        {
+          "seed": 682041353,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 61227800,
+            "candidate": 57729600
+          }
+        },
+        {
+          "seed": 397640974,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 58369600,
+            "baseline": 60929100
+          }
+        },
+        {
+          "seed": 110400137,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 61117600,
+            "candidate": 56462500
+          }
+        },
+        {
+          "seed": 225318314,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 57717400,
+            "baseline": 60063900
+          }
+        },
+        {
+          "seed": 4183550884,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 61841100,
+            "candidate": 57869700
+          }
+        },
+        {
+          "seed": 1642033159,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 59374400,
+            "baseline": 60647400
+          }
+        },
+        {
+          "seed": 739779848,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 61397000,
+            "candidate": 57093800
+          }
+        },
+        {
+          "seed": 2265988328,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 57385100,
+            "baseline": 61355300
+          }
+        },
+        {
+          "seed": 878342804,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 59934700,
+            "candidate": 56759400
+          }
+        },
+        {
+          "seed": 1579909628,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 59630500,
+            "baseline": 61791500
+          }
+        }
+      ],
+      "median_ns": {
+        "baseline": 61140900.0,
+        "candidate": 57723500.0
+      },
+      "speedup": 1.059202924285603,
+      "candidate_path": "online",
+      "score_workspace_bytes": 4194304,
+      "effective_q_and_k_blocks": [
+        256,
+        256
+      ],
+      "v04_score_bytes": 67108864,
+      "wins": 16
+    },
+    {
+      "case": "large_batch2_causal",
+      "shape": {
+        "B": 2,
+        "H": 4,
+        "Lq": 1024,
+        "Lk": 1024,
+        "D": 64,
+        "Dv": 64
+      },
+      "dtype": "float32",
+      "scale": null,
+      "explicit_mask": "none",
+      "is_causal": true,
+      "mask_seed": null,
+      "allowed_pair_fraction": 0.50048828125,
+      "fully_masked_query_indices": [],
+      "qkv_zero_probability": 0,
+      "qkv_feature_stride": 1,
+      "baseline_score_bytes": 67108864,
+      "estimated_working_bytes": 671088640,
+      "checked_every_output": true,
+      "warmup_seeds": [
+        1780569769,
+        4146782604
+      ],
+      "trials": [
+        {
+          "seed": 3751160731,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 46295100,
+            "candidate": 46816900
+          }
+        },
+        {
+          "seed": 154034227,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 46502000,
+            "baseline": 46468700
+          }
+        },
+        {
+          "seed": 547332652,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 47760400,
+            "candidate": 46218800
+          }
+        },
+        {
+          "seed": 1689941198,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 46412100,
+            "baseline": 46396600
+          }
+        },
+        {
+          "seed": 779301416,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 46204900,
+            "candidate": 46573800
+          }
+        },
+        {
+          "seed": 1393013872,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 46124900,
+            "baseline": 46741100
+          }
+        },
+        {
+          "seed": 682041353,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 45984700,
+            "candidate": 45788900
+          }
+        },
+        {
+          "seed": 397640974,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 46661400,
+            "baseline": 46549900
+          }
+        },
+        {
+          "seed": 110400137,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 45621700,
+            "candidate": 45466100
+          }
+        },
+        {
+          "seed": 225318314,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 46164500,
+            "baseline": 46014500
+          }
+        },
+        {
+          "seed": 4183550884,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 46907700,
+            "candidate": 46141200
+          }
+        },
+        {
+          "seed": 1642033159,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 46590900,
+            "baseline": 46287200
+          }
+        },
+        {
+          "seed": 739779848,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 46570300,
+            "candidate": 47606500
+          }
+        },
+        {
+          "seed": 2265988328,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 46517100,
+            "baseline": 46396400
+          }
+        },
+        {
+          "seed": 878342804,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 45858900,
+            "candidate": 46500100
+          }
+        },
+        {
+          "seed": 1579909628,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 46145300,
+            "baseline": 46880800
+          }
+        }
+      ],
+      "median_ns": {
+        "baseline": 46396500.0,
+        "candidate": 46456100.0
+      },
+      "speedup": 0.998717068372076,
+      "candidate_path": "online",
+      "score_workspace_bytes": 4194304,
+      "effective_q_and_k_blocks": [
+        256,
+        256
+      ],
+      "v04_score_bytes": 67108864,
+      "wins": 6
+    },
+    {
+      "case": "long_square_boolean_causal",
+      "shape": {
+        "B": 1,
+        "H": 1,
+        "Lq": 2048,
+        "Lk": 2048,
+        "D": 64,
+        "Dv": 64
+      },
+      "dtype": "float32",
+      "scale": null,
+      "explicit_mask": "boolean",
+      "is_causal": true,
+      "mask_seed": null,
+      "allowed_pair_fraction": 0.33349609375,
+      "fully_masked_query_indices": [
+        0
+      ],
+      "qkv_zero_probability": 0,
+      "qkv_feature_stride": 1,
+      "baseline_score_bytes": 33554432,
+      "estimated_working_bytes": 687865856,
+      "checked_every_output": true,
+      "warmup_seeds": [
+        1780569769,
+        4146782604
+      ],
+      "trials": [
+        {
+          "seed": 3751160731,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 46455300,
+            "candidate": 40971000
+          }
+        },
+        {
+          "seed": 154034227,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 40447100,
+            "baseline": 47192600
+          }
+        },
+        {
+          "seed": 547332652,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 46869100,
+            "candidate": 39707100
+          }
+        },
+        {
+          "seed": 1689941198,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 39579700,
+            "baseline": 46339700
+          }
+        },
+        {
+          "seed": 779301416,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 46680400,
+            "candidate": 39882900
+          }
+        },
+        {
+          "seed": 1393013872,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 39493900,
+            "baseline": 48502700
+          }
+        },
+        {
+          "seed": 682041353,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 47139400,
+            "candidate": 40008100
+          }
+        },
+        {
+          "seed": 397640974,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 40197000,
+            "baseline": 46454300
+          }
+        },
+        {
+          "seed": 110400137,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 47139800,
+            "candidate": 39875800
+          }
+        },
+        {
+          "seed": 225318314,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 39760300,
+            "baseline": 46903400
+          }
+        },
+        {
+          "seed": 4183550884,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 46611000,
+            "candidate": 40215800
+          }
+        },
+        {
+          "seed": 1642033159,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 40422600,
+            "baseline": 47061300
+          }
+        },
+        {
+          "seed": 739779848,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 45978100,
+            "candidate": 41224300
+          }
+        },
+        {
+          "seed": 2265988328,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 39489900,
+            "baseline": 46765300
+          }
+        },
+        {
+          "seed": 878342804,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 47574600,
+            "candidate": 39914500
+          }
+        },
+        {
+          "seed": 1579909628,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 40725000,
+            "baseline": 46544900
+          }
+        }
+      ],
+      "median_ns": {
+        "baseline": 46817200.0,
+        "candidate": 39961300.0
+      },
+      "speedup": 1.1715634876743248,
+      "candidate_path": "online",
+      "score_workspace_bytes": 4194304,
+      "effective_q_and_k_blocks": [
+        2048,
+        256
+      ],
+      "v04_score_bytes": 33554432,
+      "wins": 16
+    },
+    {
+      "case": "long_square_causal",
+      "shape": {
+        "B": 1,
+        "H": 1,
+        "Lq": 2048,
+        "Lk": 2048,
+        "D": 64,
+        "Dv": 64
+      },
+      "dtype": "float32",
+      "scale": null,
+      "explicit_mask": "none",
+      "is_causal": true,
+      "mask_seed": null,
+      "allowed_pair_fraction": 0.500244140625,
+      "fully_masked_query_indices": [],
+      "qkv_zero_probability": 0,
+      "qkv_feature_stride": 1,
+      "baseline_score_bytes": 33554432,
+      "estimated_working_bytes": 687865856,
+      "checked_every_output": true,
+      "warmup_seeds": [
+        1780569769,
+        4146782604
+      ],
+      "trials": [
+        {
+          "seed": 3751160731,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 34450200,
+            "candidate": 35016800
+          }
+        },
+        {
+          "seed": 154034227,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 35128100,
+            "baseline": 34578900
+          }
+        },
+        {
+          "seed": 547332652,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 34137300,
+            "candidate": 33799800
+          }
+        },
+        {
+          "seed": 1689941198,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 35281500,
+            "baseline": 38555200
+          }
+        },
+        {
+          "seed": 779301416,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 35537900,
+            "candidate": 34924900
+          }
+        },
+        {
+          "seed": 1393013872,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 35386400,
+            "baseline": 35330700
+          }
+        },
+        {
+          "seed": 682041353,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 34380400,
+            "candidate": 33948000
+          }
+        },
+        {
+          "seed": 397640974,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 33990600,
+            "baseline": 33865300
+          }
+        },
+        {
+          "seed": 110400137,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 35350500,
+            "candidate": 34565200
+          }
+        },
+        {
+          "seed": 225318314,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 34565100,
+            "baseline": 35635800
+          }
+        },
+        {
+          "seed": 4183550884,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 34212700,
+            "candidate": 34208600
+          }
+        },
+        {
+          "seed": 1642033159,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 35361500,
+            "baseline": 34835600
+          }
+        },
+        {
+          "seed": 739779848,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 35994700,
+            "candidate": 34712400
+          }
+        },
+        {
+          "seed": 2265988328,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 33810200,
+            "baseline": 34021600
+          }
+        },
+        {
+          "seed": 878342804,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 34265100,
+            "candidate": 34683100
+          }
+        },
+        {
+          "seed": 1579909628,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 34521200,
+            "baseline": 34902000
+          }
+        }
+      ],
+      "median_ns": {
+        "baseline": 34707250.0,
+        "candidate": 34624150.0
+      },
+      "speedup": 1.0024000589184139,
+      "candidate_path": "online",
+      "score_workspace_bytes": 4194304,
+      "effective_q_and_k_blocks": [
+        2048,
+        256
+      ],
+      "v04_score_bytes": 33554432,
+      "wins": 10
+    },
+    {
+      "case": "long_rect_boolean_causal",
+      "shape": {
+        "B": 1,
+        "H": 4,
+        "Lq": 1024,
+        "Lk": 2049,
+        "D": 64,
+        "Dv": 64
+      },
+      "dtype": "float32",
+      "scale": null,
+      "explicit_mask": "boolean",
+      "is_causal": true,
+      "mask_seed": null,
+      "allowed_pair_fraction": 0.1667476894216691,
+      "fully_masked_query_indices": [
+        0
+      ],
+      "qkv_zero_probability": 0,
+      "qkv_feature_stride": 1,
+      "baseline_score_bytes": 67141632,
+      "estimated_working_bytes": 721633280,
+      "checked_every_output": true,
+      "warmup_seeds": [
+        1780569769,
+        4146782604
+      ],
+      "trials": [
+        {
+          "seed": 3751160731,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 35649300,
+            "candidate": 32218500
+          }
+        },
+        {
+          "seed": 154034227,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 32739600,
+            "baseline": 36380300
+          }
+        },
+        {
+          "seed": 547332652,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 36199300,
+            "candidate": 32377700
+          }
+        },
+        {
+          "seed": 1689941198,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 32533300,
+            "baseline": 36208900
+          }
+        },
+        {
+          "seed": 779301416,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 36157400,
+            "candidate": 32353800
+          }
+        },
+        {
+          "seed": 1393013872,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 33188200,
+            "baseline": 37127100
+          }
+        },
+        {
+          "seed": 682041353,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 35669100,
+            "candidate": 32899800
+          }
+        },
+        {
+          "seed": 397640974,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 32442500,
+            "baseline": 36025700
+          }
+        },
+        {
+          "seed": 110400137,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 36096600,
+            "candidate": 32569300
+          }
+        },
+        {
+          "seed": 225318314,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 32638700,
+            "baseline": 35465600
+          }
+        },
+        {
+          "seed": 4183550884,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 35570200,
+            "candidate": 32824000
+          }
+        },
+        {
+          "seed": 1642033159,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 32548600,
+            "baseline": 36429800
+          }
+        },
+        {
+          "seed": 739779848,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 36065700,
+            "candidate": 32680300
+          }
+        },
+        {
+          "seed": 2265988328,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 33344900,
+            "baseline": 36045500
+          }
+        },
+        {
+          "seed": 878342804,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "latency_ns": {
+            "baseline": 36333300,
+            "candidate": 32281700
+          }
+        },
+        {
+          "seed": 1579909628,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "latency_ns": {
+            "candidate": 32191700,
+            "baseline": 36120700
+          }
+        }
+      ],
+      "median_ns": {
+        "baseline": 36108650.0,
+        "candidate": 32558950.0
+      },
+      "speedup": 1.1090237860864678,
+      "candidate_path": "online",
+      "score_workspace_bytes": 4194304,
+      "effective_q_and_k_blocks": [
+        512,
+        256
+      ],
+      "v04_score_bytes": 33554432,
+      "wins": 16
+    }
+  ],
+  "online_threshold_bytes": 16777216,
+  "reference_commit": "8f31e4b256f6f7927755e6f020e97f7f984e8d87",
+  "reference_sha256": "9fed3d9ddd0a37b7d6010b5d4247e694f741b0ffd88191eccf6eda68590b2150",
+  "small_checks": {
+    "baseline": 11,
+    "candidate": 11,
+    "forced_online": 11
+  },
+  "dispatch_checks": 3,
+  "transition_and_mask_checks": 8,
+  "causal_boolean_checks": 32
+}

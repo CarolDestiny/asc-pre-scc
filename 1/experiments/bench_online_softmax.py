@@ -25,6 +25,12 @@ import online_softmax as online
 V04 = "7c003651bf05f6f3492a86a70814d0c932b1897c"
 RETAINED_ONLINE = "71cc609"
 RETAINED_PRESCALE = "c133845"
+RETAINED_MASK_VALIDATION = "8f31e4b"
+CAUSAL_BOOLEAN_CASES = (
+    "mask_boolean_causal", "mask_causal", "mask_boolean", "large_batch2_boolean_causal",
+    "large_batch2_causal", "long_square_boolean_causal", "long_square_causal",
+    "long_rect_boolean_causal",
+)
 MASK_CASES = ("mask_none", "mask_additive", "large_square1024", "large_square1024_additive",
               "long_keys", "long_keys_additive64", "long_square", "long_square_additive",
               "large_rect_additive_causal")
@@ -53,6 +59,12 @@ for case in (
     ("large_square1024_additive", (1, 4, 1024, 1024, 64, 64), "additive", False, 0),
     ("long_keys_additive64", (1, 1, 256, 8192, 64, 64), "additive", False, 0),
     ("long_square_additive", (1, 1, 2048, 2048, 64, 64), "additive", False, 0),
+    ("mask_boolean_causal", (1, 4, 256, 256, 64, 64), "boolean", True, 0),
+    ("mask_causal", (1, 4, 256, 256, 64, 64), "none", True, 0),
+    ("mask_boolean", (1, 4, 256, 256, 64, 64), "boolean", False, 0),
+    ("large_batch2_boolean_causal", (2, 4, 1024, 1024, 64, 64), "boolean", True, 0),
+    ("long_square_boolean_causal", (1, 1, 2048, 2048, 64, 64), "boolean", True, 0),
+    ("long_rect_boolean_causal", (1, 4, 1024, 2049, 64, 64), "boolean", True, 0),
 ):
     CASES[case[0]] = case
 
@@ -157,6 +169,39 @@ def check_mask_bounds(previous, current):
     return checks
 
 
+def check_causal_boolean(candidate, previous):
+    checks = 0
+    for lq, lk in ((7, 11), (11, 7)):
+        q, k, v = bench.generate_inputs(np, 23, (2, 3, lq, lk, 5, 3), stride=2)
+        i, j = np.arange(lq)[:, None], np.arange(lk)[None, :]
+        shared = ((i + j) % 3 != 0)[::-1, ::-1]
+        shared[0] = False
+        per_head = np.broadcast_to(shared, (1, 3, lq, lk)).copy()
+        per_head[:, 1, 1:, :] = False
+        per_batch = np.broadcast_to(shared, (2, 1, lq, lk)).copy()
+        per_batch[1, :, 1:, :] = True
+        masks = (shared, shared[None, None], shared[0, 0], shared[:1], shared[:, :1],
+                 np.broadcast_to(shared, (2, 3, lq, lk)), per_head, per_batch)
+        for mask in masks:
+            saved = tuple(array.copy() for array in (q, k, v, mask))
+            opts = {"attn_mask": mask, "is_causal": True}
+            expected = bench.small_reference(np, q, k, v, **opts)
+            for threshold in (0, 1 << 60):
+                # Force multiple query and key blocks as well as the dense path.
+                with patch.object(candidate, "_ONLINE_THRESHOLD_BYTES", threshold), patch.object(
+                    candidate, "_KEY_BLOCK", 3
+                ), patch.object(candidate, "_SCORE_WORKSPACE_BYTES", 8 * 2 * 3 * 4 * 3):
+                    got = candidate.sdpa(q, k, v, **opts)
+                bench.check_output(np, got, expected, (0,))
+                np.testing.assert_array_equal(got[np.all(expected == 0, axis=-1)], 0)
+                checks += 1
+            # Verify the exact mask semantics independently of float64 summation order.
+            bench.check_output(np, previous(q, k, v, **opts), expected, (0,))
+            for actual, original in zip((q, k, v, mask), saved):
+                np.testing.assert_array_equal(actual, original)
+    return checks
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", action="append", choices=CASES)
@@ -164,6 +209,7 @@ def main():
     experiment = parser.add_mutually_exclusive_group()
     experiment.add_argument("--prescale", action="store_true", help="compare candidate.sdpa against the retained online version")
     experiment.add_argument("--mask-validation", action="store_true", help="compare candidate.sdpa against the retained prescale version")
+    experiment.add_argument("--causal-boolean", action="store_true", help="compare shared-mask fusion against 8f31e4b")
     parser.add_argument("--key-block", type=int, default=online.KEY_BLOCK)
     parser.add_argument("--repeats", type=int, default=8)
     parser.add_argument("--seed", type=int, default=20261214)
@@ -182,14 +228,17 @@ def main():
     blas_threads = bench.openblas_thread_limit(np)
     if sys.platform == "win32" and (hardware.get("cpu_affinity") != [2] or blas_threads != 1):
         raise RuntimeError("did not verify one OpenBLAS thread and CPU 2 affinity")
-    reference = RETAINED_PRESCALE if args.mask_validation else RETAINED_ONLINE if args.prescale else V04
+    if args.causal_boolean:
+        reference = RETAINED_MASK_VALIDATION
+    else:
+        reference = RETAINED_PRESCALE if args.mask_validation else RETAINED_ONLINE if args.prescale else V04
     commit = subprocess.check_output(["git", "rev-parse", reference], cwd=TASK.parent, text=True).strip()
     source = subprocess.check_output(["git", "show", f"{commit}:1/candidate.py"], cwd=TASK.parent)
     namespace = {}
     exec(compile(source, f"{reference}/1/candidate.py", "exec"), namespace)
     candidate = None
     target = online.sdpa
-    if args.integrated or args.prescale or args.mask_validation:
+    if args.integrated or args.prescale or args.mask_validation or args.causal_boolean:
         import candidate
         if args.key_block != candidate._KEY_BLOCK:
             parser.error("--integrated uses the candidate's fixed key block")
@@ -230,6 +279,13 @@ def main():
         report["reference_sha256"] = sha256(source).hexdigest()
         report["trial_labels"] = {"baseline": reference, "candidate": "additive mask bounds reductions"}
         report["speedup_definition"] = "same-run retained prescale median / updated mask validation median"
+    if args.causal_boolean:
+        report["mode"] = "full-sdpa-shared-causal-boolean-vs-retained"
+        del report["v04_commit"], report["v04_sha256"]
+        report["reference_commit"] = commit
+        report["reference_sha256"] = sha256(source).hexdigest()
+        report["trial_labels"] = {"baseline": reference, "candidate": "shared causal and boolean mask fusion"}
+        report["speedup_definition"] = "same-run retained median / fused-mask median"
     with warnings.catch_warnings():
         warnings.simplefilter("error", RuntimeWarning)
         report["small_checks"] = {name: bench.check_small_inputs(np, fn) for name, (fn, _) in implementations.items()}
@@ -250,7 +306,11 @@ def main():
         if args.mask_validation:
             report["mask_bounds_checks"] = check_mask_bounds(namespace["_validated_mask"], candidate._validated_mask)
         print(f"Correctness prechecks: {report['small_checks']}, online-specific: {report['transition_and_mask_checks']}", flush=True)
-        default_cases = MASK_CASES if args.mask_validation else PRESCALE_CASES if args.prescale else ONLINE_CASES
+        if args.causal_boolean:
+            report["causal_boolean_checks"] = check_causal_boolean(candidate, namespace["sdpa"])
+            default_cases = CAUSAL_BOOLEAN_CASES
+        else:
+            default_cases = MASK_CASES if args.mask_validation else PRESCALE_CASES if args.prescale else ONLINE_CASES
         names = args.case or default_cases
         for name in dict.fromkeys(names):
             case = CASES[name]
