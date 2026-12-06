@@ -1,0 +1,362 @@
+{
+  "mode": "single-head-full-qk-short",
+  "utc_started": "2026-12-05T09:00:57.125892+00:00",
+  "host": {
+    "cpus": [
+      {
+        "Name": "Intel(R) Core(TM) i9-14900HX",
+        "NumberOfCores": 24,
+        "NumberOfLogicalProcessors": 24
+      }
+    ],
+    "ram_bytes": 33959055360,
+    "power_plan": "电源方案 GUID: 6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo)",
+    "power_source": "ac",
+    "cpu_affinity": [
+      2
+    ]
+  },
+  "numpy": "2.5.5",
+  "python": "3.12.14 (main, Aug 14 2026, 15:40:22) [MSC v.1944 64 bit (AMD64)]",
+  "blas_threads": 1,
+  "timing": "From shared raw FP32 Q/K through new C-contiguous FP64 output on each call; no input/output preparation before timing, no scaling, masks, Softmax or V",
+  "v04": {
+    "commit": "7c003651bf05f6f3492a86a70814d0c932b1897c",
+    "sha256": "62c449ac0e2a05781286071aabbd7a30032447a85aafbf974c27ebe5068710f3",
+    "expression": "scores = np.matmul(q.astype(np.float64), np.swapaxes(k.astype(np.float64), -1, -2))"
+  },
+  "v09": {
+    "source": "1/experiments/v09/qk64_w2.cpp",
+    "sha256": "c583fb458df6ba3885be4f780c119136efe3c44a9f0c68eeaf05d42728d1cdcf",
+    "sha256_lf": "4577464c32b57fbf77c6a47eff7eb49f4458e706105f31455bc0cd452c2eb9eb",
+    "preparation": "existing confirm.py prepared(x,w): FP64 pack/zero-padding then copy into a 64-byte-aligned panel; w=6/8; output aligned, not pre-touched"
+  },
+  "seed": 20261213,
+  "warmup_pairs": 2,
+  "pairs": 8,
+  "speedup_definition": "median(v04)/median(v09) for the same pairs",
+  "cases": [
+    {
+      "shape": {
+        "B": 1,
+        "H": 1,
+        "Lq": 256,
+        "Lk": 256,
+        "D": 64
+      },
+      "modeled_winograd_score_fraction": 0.0,
+      "all_scores_checked_every_pair": true,
+      "inputs_unchanged": true,
+      "max_abs_score_delta": 0.0,
+      "median_ns": {
+        "v04": 238650.0,
+        "v09": 374800.0
+      },
+      "speedup_vs_v04": 0.6367395944503735,
+      "v09_wins": 0,
+      "trials": [
+        {
+          "order": [
+            "v04",
+            "v09"
+          ],
+          "elapsed_ns": {
+            "v04": 241900,
+            "v09": 306100
+          }
+        },
+        {
+          "order": [
+            "v09",
+            "v04"
+          ],
+          "elapsed_ns": {
+            "v09": 553200,
+            "v04": 235400
+          }
+        },
+        {
+          "order": [
+            "v04",
+            "v09"
+          ],
+          "elapsed_ns": {
+            "v04": 248100,
+            "v09": 311500
+          }
+        },
+        {
+          "order": [
+            "v09",
+            "v04"
+          ],
+          "elapsed_ns": {
+            "v09": 423800,
+            "v04": 196400
+          }
+        },
+        {
+          "order": [
+            "v04",
+            "v09"
+          ],
+          "elapsed_ns": {
+            "v04": 303200,
+            "v09": 310900
+          }
+        },
+        {
+          "order": [
+            "v09",
+            "v04"
+          ],
+          "elapsed_ns": {
+            "v09": 450200,
+            "v04": 213300
+          }
+        },
+        {
+          "order": [
+            "v04",
+            "v09"
+          ],
+          "elapsed_ns": {
+            "v04": 286700,
+            "v09": 340200
+          }
+        },
+        {
+          "order": [
+            "v09",
+            "v04"
+          ],
+          "elapsed_ns": {
+            "v09": 409400,
+            "v04": 194800
+          }
+        }
+      ]
+    },
+    {
+      "shape": {
+        "B": 1,
+        "H": 1,
+        "Lq": 1024,
+        "Lk": 1024,
+        "D": 64
+      },
+      "modeled_winograd_score_fraction": 0.84375,
+      "all_scores_checked_every_pair": true,
+      "inputs_unchanged": true,
+      "max_abs_score_delta": 3.637978807091713e-12,
+      "median_ns": {
+        "v04": 3153350.0,
+        "v09": 3705650.0
+      },
+      "speedup_vs_v04": 0.8509573219273272,
+      "v09_wins": 0,
+      "trials": [
+        {
+          "order": [
+            "v09",
+            "v04"
+          ],
+          "elapsed_ns": {
+            "v09": 3352300,
+            "v04": 3053000
+          }
+        },
+        {
+          "order": [
+            "v04",
+            "v09"
+          ],
+          "elapsed_ns": {
+            "v04": 3064000,
+            "v09": 3174400
+          }
+        },
+        {
+          "order": [
+            "v09",
+            "v04"
+          ],
+          "elapsed_ns": {
+            "v09": 4016000,
+            "v04": 2957900
+          }
+        },
+        {
+          "order": [
+            "v04",
+            "v09"
+          ],
+          "elapsed_ns": {
+            "v04": 3048400,
+            "v09": 3855600
+          }
+        },
+        {
+          "order": [
+            "v09",
+            "v04"
+          ],
+          "elapsed_ns": {
+            "v09": 3562500,
+            "v04": 3500500
+          }
+        },
+        {
+          "order": [
+            "v04",
+            "v09"
+          ],
+          "elapsed_ns": {
+            "v04": 3392400,
+            "v09": 3848800
+          }
+        },
+        {
+          "order": [
+            "v09",
+            "v04"
+          ],
+          "elapsed_ns": {
+            "v09": 3465400,
+            "v04": 3242700
+          }
+        },
+        {
+          "order": [
+            "v04",
+            "v09"
+          ],
+          "elapsed_ns": {
+            "v04": 3971600,
+            "v09": 4134000
+          }
+        }
+      ]
+    },
+    {
+      "shape": {
+        "B": 1,
+        "H": 1,
+        "Lq": 2048,
+        "Lk": 2048,
+        "D": 64
+      },
+      "modeled_winograd_score_fraction": 0.84375,
+      "all_scores_checked_every_pair": true,
+      "inputs_unchanged": true,
+      "max_abs_score_delta": 3.780087354243733e-12,
+      "median_ns": {
+        "v04": 13865150.0,
+        "v09": 13898100.0
+      },
+      "speedup_vs_v04": 0.9976291723329088,
+      "v09_wins": 3,
+      "trials": [
+        {
+          "order": [
+            "v09",
+            "v04"
+          ],
+          "elapsed_ns": {
+            "v09": 13843900,
+            "v04": 13771100
+          }
+        },
+        {
+          "order": [
+            "v04",
+            "v09"
+          ],
+          "elapsed_ns": {
+            "v04": 14165100,
+            "v09": 17641200
+          }
+        },
+        {
+          "order": [
+            "v09",
+            "v04"
+          ],
+          "elapsed_ns": {
+            "v09": 13505500,
+            "v04": 14691100
+          }
+        },
+        {
+          "order": [
+            "v04",
+            "v09"
+          ],
+          "elapsed_ns": {
+            "v04": 13882400,
+            "v09": 14288200
+          }
+        },
+        {
+          "order": [
+            "v09",
+            "v04"
+          ],
+          "elapsed_ns": {
+            "v09": 13500900,
+            "v04": 14471000
+          }
+        },
+        {
+          "order": [
+            "v04",
+            "v09"
+          ],
+          "elapsed_ns": {
+            "v04": 13087100,
+            "v09": 14618300
+          }
+        },
+        {
+          "order": [
+            "v09",
+            "v04"
+          ],
+          "elapsed_ns": {
+            "v09": 13952300,
+            "v04": 13820800
+          }
+        },
+        {
+          "order": [
+            "v04",
+            "v09"
+          ],
+          "elapsed_ns": {
+            "v04": 13847900,
+            "v09": 13705000
+          }
+        }
+      ]
+    }
+  ],
+  "build": {
+    "build_ns": 745765800,
+    "flags": [
+      "-O3",
+      "-mavx2",
+      "-mfma",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-shared"
+    ],
+    "compiler": "clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)",
+    "source_sha256": {
+      "global.cpp": "1d838536f1f39fd0eb312003366f306788a7371f9713c15eb718053e392a11d8",
+      "qk64_w2.cpp": "c583fb458df6ba3885be4f780c119136efe3c44a9f0c68eeaf05d42728d1cdcf"
+    },
+    "dll_sha256": "10db4a94106034cfad0d5faf4396d042da598444075e27506447ceb18dab9b10"
+  }
+}
