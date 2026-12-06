@@ -5,12 +5,14 @@ import ctypes
 import hashlib
 import importlib
 import inspect
+from itertools import permutations
 import json
 import math
 import os
 import platform
 import statistics
 import subprocess
+import sys
 import warnings
 from datetime import datetime, timezone
 from pathlib import Path
@@ -153,7 +155,19 @@ def load_implementation(target):
     module, name = target.split(":", 1)
     fn = getattr(importlib.import_module(module), name)
     path = Path(inspect.getfile(fn))
-    return fn, {"target": target, "file": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+    record = {"target": target, "file": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+    if target == "candidate:sdpa":
+        record["requested_kernel"] = os.environ.get("SDPA_KERNEL", "numpy")
+        if record["requested_kernel"] == "numpy":
+            retained = path.with_name("_numpy_sdpa.py")
+            if retained.is_file():
+                record[retained.name + "_sha256"] = hashlib.sha256(retained.read_bytes()).hexdigest()
+        else:
+            for filename in ("fused.cpp", "fused_avx2.dll"):
+                native_file = path.with_name(filename)
+                if native_file.is_file():
+                    record[filename + "_sha256"] = hashlib.sha256(native_file.read_bytes()).hexdigest()
+    return fn, record
 
 
 def generate_inputs(np, seed, shape, zero_fraction=0, stride=1):
@@ -240,7 +254,16 @@ def check_small_inputs(np, fn):
     k[0, 0, 1, 0] = np.nextafter(np.float32(10), np.float32(0))
     k[0, 0, 2] = -10
     v = np.array([[[[-10, 10], [10, -10], [3, 5]]]], dtype=np.float32)
+    # Only a few visible keys across three tiles. Row 512 sees its first key
+    # in the last tile; row 513 mixes all three with a rising logit maximum.
+    tiled = generate_inputs(np, 4, (1, 1, 514, 517, 1, 3))
+    tiled[0].fill(1)
+    tiled[1][0, 0, [0, 256, 513], 0] = [1000, 1001, 1002]
+    tiled_mask = np.zeros((514, 517), dtype=bool)
+    tiled_mask[512, 512:] = True
+    tiled_mask[513, [0, 256, 513, 516]] = True
     cases = (
+        (tiled, {"attn_mask": tiled_mask, "is_causal": True}, np.arange(512)),
         (generate_inputs(np, 1, (1, 1, 5, 5, 32, 32)), {}, ()),
         (rect, {}, ()),
         (rect, {"is_causal": True}, ()),
@@ -293,15 +316,29 @@ def run_case(np, case, implementations, seeds, mask_seed, warmups):
     mask = generate_mask(np, *shape[2:4], kind, mask_seed)
     allowed = allowed_positions(np, shape, mask, causal)
     zero_rows = np.flatnonzero(~allowed.any(axis=-1))
-    keys = tuple(implementations)
+    orders = tuple(permutations(implementations))
     trials = []
+    paths = set()
+    mode = os.environ.get("SDPA_KERNEL", "numpy")
+
+    def record_dispatch(frame, event, result):
+        if event != "return" or frame.f_globals.get("__name__") != "candidate":
+            return
+        name = frame.f_code.co_name
+        if name == "_stream_head" or (name == "sdpa" and mode == "numpy" and result is not None):
+            paths.add("numpy")
+        elif name == "_compress_repeated_rows":
+            paths.add("compressed_head" if result else "qk12_shared_round")
+        elif name == "_native_stream_head" and mode != "qk12_repeat":
+            paths.add(mode)
+
     stride = 2 if name == "stress_strided128" else 1
     for index, seed in enumerate(seeds):
         arrays = generate_inputs(np, seed, shape, zero_fraction, stride)
         supplied = (*arrays, mask) if mask is not None else arrays
         saved = tuple(array.copy() for array in supplied)
         measured = index >= warmups
-        order = keys if (index - warmups) % 2 == 0 else keys[::-1]
+        order = orders[(index - warmups) % len(orders)]
         times, outputs = {}, {}
         for key in order:
             fn = implementations[key][0]
@@ -309,6 +346,13 @@ def run_case(np, case, implementations, seeds, mask_seed, warmups):
                 start = perf_counter_ns()
                 result = fn(*arrays, attn_mask=mask, is_causal=causal)
                 times[key] = perf_counter_ns() - start
+            elif index == 0 and key == "candidate" and fn.__module__ == "candidate":
+                old_profiler = sys.getprofile()
+                try:
+                    sys.setprofile(record_dispatch)
+                    result = fn(*arrays, attn_mask=mask, is_causal=causal)
+                finally:
+                    sys.setprofile(old_profiler)
             else:
                 result = fn(*arrays, attn_mask=mask, is_causal=causal)
             outputs[key] = result
@@ -326,7 +370,7 @@ def run_case(np, case, implementations, seeds, mask_seed, warmups):
             if zero_fraction:
                 trial["qkv_zero_fractions"] = [1 - np.count_nonzero(a) / a.size for a in arrays]
             trials.append(trial)
-    medians = {key: statistics.median(t["latency_ns"][key] for t in trials) for key in keys}
+    medians = {key: statistics.median(t["latency_ns"][key] for t in trials) for key in implementations}
     speedup = medians["baseline"] / medians["candidate"] if "candidate" in medians else None
     return {
         "case": name, "shape": dict(zip(DIMENSIONS, shape)), "dtype": "float32", "scale": None,
@@ -334,7 +378,7 @@ def run_case(np, case, implementations, seeds, mask_seed, warmups):
         "allowed_pair_fraction": float(allowed.mean()), "fully_masked_query_indices": zero_rows.tolist(),
         "qkv_zero_probability": zero_fraction, "qkv_feature_stride": stride,
         "baseline_score_bytes": score_bytes(shape), "estimated_working_bytes": memory_estimate(case),
-        "checked_every_output": True,
+        "checked_every_output": True, "candidate_paths_first_warmup": sorted(paths),
         "warmup_seeds": seeds[:warmups], "trials": trials, "median_ns": medians, "speedup": speedup,
     }
 
@@ -342,6 +386,7 @@ def run_case(np, case, implementations, seeds, mask_seed, warmups):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--implementation", help="optional candidate as module:function; omit for baseline-only")
+    parser.add_argument("--previous", help="also time a previous module:function on each candidate input")
     parser.add_argument("--output", type=Path, help="write JSON to a new file")
     parser.add_argument("--suite", choices=("core", "stress", "all"), help="select a suite; default core unless --case is used")
     parser.add_argument("--case", action="append", metavar="NAME", help="select an exact case name; repeat to select multiple")
@@ -393,6 +438,10 @@ def main():
     if blas_threads is not None and blas_threads != args.threads:
         parser.error(f"requested {args.threads} threads, OpenBLAS reports {blas_threads}")
     targets = {"baseline": "baseline:sdpa"}
+    if args.previous:
+        if not args.implementation:
+            parser.error("--previous requires --implementation")
+        targets["previous"] = args.previous
     if args.implementation:
         targets["candidate"] = args.implementation
     implementations = {key: load_implementation(target) for key, target in targets.items()}
@@ -401,7 +450,7 @@ def main():
     print(f"Thread limit requested: {args.threads}; OpenBLAS reports: {blas_threads}", flush=True)
     report = {
         "schema_version": 3, "suite": suite, "selected_cases": [case[0] for case in selected],
-        "mode": "paired" if args.implementation else "baseline-only",
+        "mode": "three-way" if args.previous else "paired" if args.implementation else "baseline-only",
         "utc_started": datetime.now(timezone.utc).isoformat(), "device_label": args.device_label,
         "environment": args.environment, "resource_notes": args.resource_notes,
         "power_mode_declared": args.power_mode, "power_source_declared": args.power_source,
@@ -433,6 +482,10 @@ def main():
                 parser.error(f"{case[0]} estimates {estimate/2**30:.2f} GiB ({hint})")
             print(f"Running {case[0]} (score {score_bytes(case[1])/2**20:.0f} MiB; estimate {estimate/2**30:.2f} GiB)", flush=True)
             result = run_case(np, case, implementations, seeds, mask_seed, args.warmups)
+            if args.previous:
+                times = result["median_ns"]
+                result["previous_over_candidate"] = times["previous"] / times["candidate"]
+                result["baseline_over_previous"] = times["baseline"] / times["previous"]
             result["available_physical_bytes_before_case"] = available
             report["cases"].append(result)
             if result["speedup"] is None:

@@ -1,0 +1,447 @@
+{
+  "raw_file": "pe20-square-phases-locked.json",
+  "raw_sha256": "246bcb265767f626b3839aeba7463a8b93eeaf89f69f531a02c3899fee08eca4",
+  "lock": "All formal records from one invocation via sdpa_pe20_bench_lock.py. Aborted unlocked run excluded.",
+  "sizes": [
+    2048,
+    4096,
+    8192,
+    16384,
+    20480
+  ],
+  "seeds": [
+    9040,
+    9041
+  ],
+  "formal_calls": 1080,
+  "correct": "Full FP64 reference per shape and seed. Every output matches the FP64-checked CV control bitwise. Input digests checked before and after each case.",
+  "large_square": {
+    "config": [
+      29,
+      0,
+      0
+    ],
+    "n_trace": 24,
+    "control_wall_ms": 173.8874,
+    "trace_wall_ms": 170.326,
+    "period_pct_by_seed": {
+      "9040": 14.20596203202021,
+      "9041": 14.343680686367104
+    },
+    "phases": {
+      "validate": {
+        "ms": 0.44025000000000003,
+        "pct_of_full_call": 0.26561631387782897
+      },
+      "query": {
+        "ms": 169.76575,
+        "pct_of_full_call": 99.64628854849603
+      },
+      "first_row": {
+        "ms": 0.0017,
+        "pct_of_full_call": 0.001028037366380194
+      },
+      "period_scan": {
+        "ms": 24.39275,
+        "pct_of_full_call": 14.315587642038773
+      },
+      "selected_keys": {
+        "ms": 0.0426,
+        "pct_of_full_call": 0.024745884082438985
+      },
+      "kv_allocate": {
+        "ms": 0.027049999999999998,
+        "pct_of_full_call": 0.015690447989666186
+      },
+      "pack_boundaries": {
+        "ms": 0.0012499999999999998,
+        "pct_of_full_call": 0.0007140170255559427
+      },
+      "pair_prefix_plan": {
+        "ms": 0.10545,
+        "pct_of_full_call": 0.0615580115398456
+      },
+      "compute_boundaries": {
+        "ms": 0.0012,
+        "pct_of_full_call": 0.0006985355090314673
+      },
+      "pack_dispatch": {
+        "ms": 2.6441999999999997,
+        "pct_of_full_call": 1.559017007660518
+      },
+      "compute_dispatch": {
+        "ms": 140.3175,
+        "pct_of_full_call": 82.39819368639678
+      }
+    },
+    "note": "query includes nested stages. phase percentages use paired trace full-call denominators. kv_allocate times new[]; first writes to pages occur in pack_dispatch."
+  },
+  "rotation": {
+    "records": 144,
+    "tiles_per_ms_physical": {
+      "0": 3271.4881617744986,
+      "1": 3354.389917616617,
+      "2": 3265.2711462174
+    },
+    "tiles_per_ms_logical": {
+      "0": 3642.177398977398,
+      "1": 3294.7657062166227,
+      "2": 3195.0878089149683
+    },
+    "latest_overall_physical": {
+      "2": 34,
+      "0": 38,
+      "-1": 64,
+      "1": 8
+    },
+    "latest_overall_logical": {
+      "2": 67,
+      "-1": 64,
+      "1": 8,
+      "0": 5
+    },
+    "latest_E_physical": {
+      "2": 46,
+      "0": 64,
+      "1": 34
+    },
+    "latest_E_logical": {
+      "2": 123,
+      "1": 15,
+      "0": 6
+    },
+    "labels": "-1 means a P core; physical E clusters 0,1,2 are CPU 8-11,12-15,16-19; logical cluster IDs refer to unrotated compute slices"
+  },
+  "weights": {
+    "2048": {
+      "default_weight": 40,
+      "control_ms": 2.7532,
+      "by_weight": {
+        "25": {
+          "wall_ms": 2.60155,
+          "paired_stock_speedup": 1.0299313695453725,
+          "paired_same_dll_default_over_weight": 1.0588972551519016,
+          "faster_than_same_dll_default": 8,
+          "same_dll_ratio_per_seed": {
+            "9040": 0.993437455674612,
+            "9041": 1.0850325073728855
+          }
+        },
+        "29": {
+          "wall_ms": 2.6444,
+          "paired_stock_speedup": 1.0088810050746977,
+          "paired_same_dll_default_over_weight": 1.007511194406795,
+          "faster_than_same_dll_default": 6,
+          "same_dll_ratio_per_seed": {
+            "9040": 0.9840732032197512,
+            "9041": 1.0584467398372637
+          }
+        },
+        "33": {
+          "wall_ms": 2.7304,
+          "paired_stock_speedup": 0.9839773455546309,
+          "paired_same_dll_default_over_weight": 1.0546913820420545,
+          "faster_than_same_dll_default": 7,
+          "same_dll_ratio_per_seed": {
+            "9040": 0.9210520252652977,
+            "9041": 1.105239179421086
+          }
+        },
+        "36": {
+          "wall_ms": 2.6204,
+          "paired_stock_speedup": 0.991537833475403,
+          "paired_same_dll_default_over_weight": 1.0776280081730367,
+          "faster_than_same_dll_default": 8,
+          "same_dll_ratio_per_seed": {
+            "9040": 1.0202012125621613,
+            "9041": 1.118441967684392
+          }
+        },
+        "40": {
+          "wall_ms": 2.77595,
+          "paired_stock_speedup": 0.9540419008879159,
+          "paired_same_dll_default_over_weight": 1.0,
+          "faster_than_same_dll_default": 0,
+          "same_dll_ratio_per_seed": {
+            "9040": 1.0,
+            "9041": 1.0
+          }
+        },
+        "45": {
+          "wall_ms": 2.69365,
+          "paired_stock_speedup": 0.9782761961634492,
+          "paired_same_dll_default_over_weight": 0.9879710903846983,
+          "faster_than_same_dll_default": 6,
+          "same_dll_ratio_per_seed": {
+            "9040": 1.010273848569839,
+            "9041": 0.9879710903846983
+          }
+        }
+      }
+    },
+    "4096": {
+      "default_weight": 40,
+      "control_ms": 6.754899999999999,
+      "by_weight": {
+        "25": {
+          "wall_ms": 6.42835,
+          "paired_stock_speedup": 1.0610165173024069,
+          "paired_same_dll_default_over_weight": 1.0689432264037797,
+          "faster_than_same_dll_default": 12,
+          "same_dll_ratio_per_seed": {
+            "9040": 1.0728129866953222,
+            "9041": 1.0675094259667943
+          }
+        },
+        "29": {
+          "wall_ms": 6.3356,
+          "paired_stock_speedup": 1.074913674074661,
+          "paired_same_dll_default_over_weight": 1.1013054382589105,
+          "faster_than_same_dll_default": 11,
+          "same_dll_ratio_per_seed": {
+            "9040": 1.111276669816963,
+            "9041": 1.083111404246715
+          }
+        },
+        "33": {
+          "wall_ms": 6.4387,
+          "paired_stock_speedup": 1.0485274204977277,
+          "paired_same_dll_default_over_weight": 1.0595849537187054,
+          "faster_than_same_dll_default": 10,
+          "same_dll_ratio_per_seed": {
+            "9040": 1.0857603381841172,
+            "9041": 1.0335668682867838
+          }
+        },
+        "36": {
+          "wall_ms": 6.75215,
+          "paired_stock_speedup": 1.0009845650895066,
+          "paired_same_dll_default_over_weight": 1.0137073464476427,
+          "faster_than_same_dll_default": 7,
+          "same_dll_ratio_per_seed": {
+            "9040": 1.0323082097228586,
+            "9041": 0.9888201407364691
+          }
+        },
+        "40": {
+          "wall_ms": 6.8267500000000005,
+          "paired_stock_speedup": 0.9798690758800122,
+          "paired_same_dll_default_over_weight": 1.0,
+          "faster_than_same_dll_default": 0,
+          "same_dll_ratio_per_seed": {
+            "9040": 1.0,
+            "9041": 1.0
+          }
+        },
+        "45": {
+          "wall_ms": 7.16335,
+          "paired_stock_speedup": 0.9501925036467724,
+          "paired_same_dll_default_over_weight": 0.9502670833743976,
+          "faster_than_same_dll_default": 2,
+          "same_dll_ratio_per_seed": {
+            "9040": 0.9653582534249667,
+            "9041": 0.9497696601510888
+          }
+        }
+      }
+    },
+    "8192": {
+      "default_weight": 40,
+      "control_ms": 24.1434,
+      "by_weight": {
+        "25": {
+          "wall_ms": 26.19885,
+          "paired_stock_speedup": 0.9343957715492424,
+          "paired_same_dll_default_over_weight": 0.9112620099251948,
+          "faster_than_same_dll_default": 2,
+          "same_dll_ratio_per_seed": {
+            "9040": 0.8901317416418274,
+            "9041": 0.9323748323439497
+          }
+        },
+        "29": {
+          "wall_ms": 25.36655,
+          "paired_stock_speedup": 0.9608805039263542,
+          "paired_same_dll_default_over_weight": 0.9452143188803183,
+          "faster_than_same_dll_default": 2,
+          "same_dll_ratio_per_seed": {
+            "9040": 0.9212641712354381,
+            "9041": 0.9561241026609419
+          }
+        },
+        "33": {
+          "wall_ms": 24.0748,
+          "paired_stock_speedup": 0.9987458555459808,
+          "paired_same_dll_default_over_weight": 0.9962691267265508,
+          "faster_than_same_dll_default": 5,
+          "same_dll_ratio_per_seed": {
+            "9040": 0.9661207251359196,
+            "9041": 1.010127739302332
+          }
+        },
+        "36": {
+          "wall_ms": 23.82945,
+          "paired_stock_speedup": 1.0103176258003979,
+          "paired_same_dll_default_over_weight": 1.0076260719624086,
+          "faster_than_same_dll_default": 8,
+          "same_dll_ratio_per_seed": {
+            "9040": 0.994002935607462,
+            "9041": 1.0162587061311004
+          }
+        },
+        "40": {
+          "wall_ms": 23.99305,
+          "paired_stock_speedup": 1.0056429736838335,
+          "paired_same_dll_default_over_weight": 1.0,
+          "faster_than_same_dll_default": 0,
+          "same_dll_ratio_per_seed": {
+            "9040": 1.0,
+            "9041": 1.0
+          }
+        },
+        "45": {
+          "wall_ms": 25.09955,
+          "paired_stock_speedup": 0.9494366819407238,
+          "paired_same_dll_default_over_weight": 0.9378272158789358,
+          "faster_than_same_dll_default": 2,
+          "same_dll_ratio_per_seed": {
+            "9040": 0.9237140843614544,
+            "9041": 0.9595429501847728
+          }
+        }
+      }
+    },
+    "16384": {
+      "default_weight": 40,
+      "control_ms": 113.73670000000001,
+      "by_weight": {
+        "25": {
+          "wall_ms": 110.66755,
+          "paired_stock_speedup": 1.0265209731400222,
+          "paired_same_dll_default_over_weight": 1.0177540985776474,
+          "faster_than_same_dll_default": 7,
+          "same_dll_ratio_per_seed": {
+            "9040": 1.0393857363442045,
+            "9041": 0.9825810359924751
+          }
+        },
+        "29": {
+          "wall_ms": 108.1147,
+          "paired_stock_speedup": 1.0496332837386007,
+          "paired_same_dll_default_over_weight": 1.0416171773478315,
+          "faster_than_same_dll_default": 11,
+          "same_dll_ratio_per_seed": {
+            "9040": 1.0392982861561446,
+            "9041": 1.0478160032101114
+          }
+        },
+        "33": {
+          "wall_ms": 104.43955,
+          "paired_stock_speedup": 1.08315665176158,
+          "paired_same_dll_default_over_weight": 1.0662304021226112,
+          "faster_than_same_dll_default": 9,
+          "same_dll_ratio_per_seed": {
+            "9040": 1.0769158773000034,
+            "9041": 1.0647456426329907
+          }
+        },
+        "36": {
+          "wall_ms": 107.4807,
+          "paired_stock_speedup": 1.0272050849279384,
+          "paired_same_dll_default_over_weight": 1.0310284525479108,
+          "faster_than_same_dll_default": 11,
+          "same_dll_ratio_per_seed": {
+            "9040": 1.0404409743888958,
+            "9041": 1.0219138280315414
+          }
+        },
+        "40": {
+          "wall_ms": 112.50605,
+          "paired_stock_speedup": 1.004765638298866,
+          "paired_same_dll_default_over_weight": 1.0,
+          "faster_than_same_dll_default": 0,
+          "same_dll_ratio_per_seed": {
+            "9040": 1.0,
+            "9041": 1.0
+          }
+        },
+        "45": {
+          "wall_ms": 116.4811,
+          "paired_stock_speedup": 0.9667160688412373,
+          "paired_same_dll_default_over_weight": 0.9580220672780946,
+          "faster_than_same_dll_default": 1,
+          "same_dll_ratio_per_seed": {
+            "9040": 0.9942254252179269,
+            "9041": 0.9545104407800947
+          }
+        }
+      }
+    },
+    "20480": {
+      "default_weight": 29,
+      "control_ms": 171.38575,
+      "by_weight": {
+        "25": {
+          "wall_ms": 171.8206,
+          "paired_stock_speedup": 0.9800852491962839,
+          "paired_same_dll_default_over_weight": 0.967481358477974,
+          "faster_than_same_dll_default": 2,
+          "same_dll_ratio_per_seed": {
+            "9040": 0.9679864272519292,
+            "9041": 0.9626914909843454
+          }
+        },
+        "29": {
+          "wall_ms": 165.47514999999999,
+          "paired_stock_speedup": 1.0308717602480981,
+          "paired_same_dll_default_over_weight": 1.0,
+          "faster_than_same_dll_default": 0,
+          "same_dll_ratio_per_seed": {
+            "9040": 1.0,
+            "9041": 1.0
+          }
+        },
+        "33": {
+          "wall_ms": 176.79135,
+          "paired_stock_speedup": 0.9618485000884888,
+          "paired_same_dll_default_over_weight": 0.9607172912402415,
+          "faster_than_same_dll_default": 1,
+          "same_dll_ratio_per_seed": {
+            "9040": 0.9682375830956518,
+            "9041": 0.9468818119976927
+          }
+        },
+        "36": {
+          "wall_ms": 179.46085,
+          "paired_stock_speedup": 0.9472716248217354,
+          "paired_same_dll_default_over_weight": 0.9266919373824664,
+          "faster_than_same_dll_default": 1,
+          "same_dll_ratio_per_seed": {
+            "9040": 0.9356391895188488,
+            "9041": 0.9225209213396914
+          }
+        },
+        "40": {
+          "wall_ms": 185.25254999999999,
+          "paired_stock_speedup": 0.9209243694029479,
+          "paired_same_dll_default_over_weight": 0.8968737692141455,
+          "faster_than_same_dll_default": 0,
+          "same_dll_ratio_per_seed": {
+            "9040": 0.876451745122895,
+            "9041": 0.8968737692141455
+          }
+        },
+        "45": {
+          "wall_ms": 193.34735,
+          "paired_stock_speedup": 0.8727316365067526,
+          "paired_same_dll_default_over_weight": 0.8755641297070391,
+          "faster_than_same_dll_default": 0,
+          "same_dll_ratio_per_seed": {
+            "9040": 0.8783505956752335,
+            "9041": 0.8748726318978237
+          }
+        }
+      }
+    }
+  }
+}

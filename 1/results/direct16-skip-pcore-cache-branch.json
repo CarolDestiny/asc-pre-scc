@@ -1,0 +1,30 @@
+{
+  "tool": "VTune runsa HW sampling; DLL-filtered estimates",
+  "cpu": 2,
+  "seconds_requested": 18,
+  "kernel": "direct16_skip",
+  "workload": "CPU 2, calls 4000, native median 16.617 ms",
+  "shape": [
+    1,
+    1,
+    2048,
+    2048,
+    64,
+    64
+  ],
+  "mask": "boolean + causal",
+  "dll_sha256": "147beb35772accbe2829212f10cf450e83254faa1446fe1acdc42193b918c992",
+  "events": {
+    "INST_RETIRED.ANY": 265190397785,
+    "CPU_CLK_UNHALTED.THREAD": 79244118866,
+    "CPU_CLK_UNHALTED.REF_TSC": 39780059670,
+    "MEM_INST_RETIRED.ALL_LOADS": 86814260442,
+    "MEM_LOAD_RETIRED.L1_HIT": 82196246588,
+    "MEM_LOAD_RETIRED.L1_MISS": 1931628974,
+    "MEMORY_ACTIVITY.STALLS_L1D_MISS": 480001440,
+    "BR_INST_RETIRED.ALL_BRANCHES": 20294856624,
+    "BR_MISP_RETIRED.ALL_BRANCHES": 85601926,
+    "EXE_ACTIVITY.BOUND_ON_LOADS": 2328003492,
+    "UOPS_DISPATCHED.PORT_6": 26960040440
+  }
+}

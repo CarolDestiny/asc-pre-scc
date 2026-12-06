@@ -1,0 +1,40 @@
+{
+  "dll_sha256": "3e90c35ac3189c7f5ca2edbcfde0550a9ffc57e2c87cf4500c949d651de27c61",
+  "workers": [
+    2
+  ],
+  "seed": 31001,
+  "rounds": 0,
+  "cases": [
+    {
+      "length": 512,
+      "max_abs_error": {
+        "2q16k": 4.766762273789027e-07,
+        "4q8k": 4.766762273789027e-07
+      },
+      "different_float32_elements": 0,
+      "input_sha256": [
+        "09cf572beca5c513d1f7c317021914573c8f422b1034bfabdc873df9f8b3a0d3",
+        "e82460b6ebb15d153fac464d87e6a8ab682372038ea95ec1151f09b8a241cf4f",
+        "8d70eecb3368cd0fd807a2e8ec19a6d04144dbdc36adb481ffcf151e20c41066",
+        "cb6ee14bacab2c4454c810a685c85fc401c6b04113fa5a6f3044b8df3a9f2896"
+      ],
+      "ns": []
+    },
+    {
+      "length": 2048,
+      "max_abs_error": {
+        "2q16k": 4.7683010961918626e-07,
+        "4q8k": 4.7683010961918626e-07
+      },
+      "different_float32_elements": 0,
+      "input_sha256": [
+        "c54f08690bce9bd00e43ab25f1a048d3ae9a9602f41261afedf9b7cf4c366c75",
+        "ad0056a62a8f56b2c95ae7268878dd0f6ec5d4b528e56ef6824c5c00fca198d3",
+        "75fb2ff72e7204f71e1c4528a4309007f28fd1975c73be9c1de9770dcf18237b",
+        "2897ea0c0ef169c69ca7a24573385bb781b5ae516f9c22386a062a48fc54e835"
+      ],
+      "ns": []
+    }
+  ]
+}

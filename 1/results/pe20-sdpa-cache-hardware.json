@@ -1,0 +1,701 @@
+{
+  "shape": [
+    1,
+    1,
+    20480,
+    20480,
+    64,
+    64
+  ],
+  "seed": 9040,
+  "mask": "boolean periodic plus causal",
+  "route": "original query split using CV exports in fused_tiles.dll; repeated, resident input, including validation and packing",
+  "tool": "Intel VTune runsa event-based sampling driver; core counts are sampling estimates; uncore is package-level",
+  "topology": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    2,
+    2,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    4,
+    4,
+    0,
+    0,
+    5,
+    5,
+    0,
+    0,
+    6,
+    6,
+    0,
+    0,
+    7,
+    7,
+    0,
+    0,
+    8,
+    8,
+    0,
+    1,
+    9,
+    8,
+    1,
+    1,
+    10,
+    8,
+    2,
+    1,
+    11,
+    8,
+    3,
+    1,
+    12,
+    9,
+    0,
+    1,
+    13,
+    9,
+    1,
+    1,
+    14,
+    9,
+    2,
+    1,
+    15,
+    9,
+    3,
+    1,
+    16,
+    10,
+    0,
+    1,
+    17,
+    10,
+    1,
+    1,
+    18,
+    10,
+    2,
+    1,
+    19,
+    10,
+    3,
+    1
+  ],
+  "line_bytes": 64,
+  "sha256": {
+    "fused_tiles.dll": "c8eec8634c8590ed446a46f153ab7d98050c0f14826614a7eba219cfb7f1e108",
+    "candidate.py": "ac74b96e1394a4759a46e00ac33d9e368a3e4390788c272f2c8d94505eb0a9a5",
+    "profile_pe_cache.py": "fe17d08ce2e37545590b2f675c272f0dc1ce36c6baa908859a3f86e6ee5259b4"
+  },
+  "runs": {
+    "cache": {
+      "start_utc": "07:09:39 06/12/2026 UTC",
+      "elapsed_s": 12.004,
+      "mean_active_cores": 13.89,
+      "complete_calls_approx": 67,
+      "median_complete_call_ms": 176.3919,
+      "core_events": {
+        "P-Core": {
+          "CPU_CLK_UNHALTED.THREAD": {
+            "count": 232622348933,
+            "samples": 116311,
+            "sample_after": 2000003
+          },
+          "CPU_CLK_UNHALTED.REF_TSC": {
+            "count": 143392215088,
+            "samples": 71696,
+            "sample_after": 2000003
+          },
+          "L1D.REPLACEMENT": {
+            "count": 36518695528,
+            "samples": 182588,
+            "sample_after": 100003
+          },
+          "L2_LINES_IN.ALL": {
+            "count": 34580437382,
+            "samples": 172897,
+            "sample_after": 100003
+          },
+          "L2_LINES_OUT.NON_SILENT": {
+            "count": 1848027720,
+            "samples": 4620,
+            "sample_after": 200003
+          },
+          "L2_REQUEST.ALL": {
+            "count": 58896883440,
+            "samples": 147240,
+            "sample_after": 200003
+          },
+          "L2_REQUEST.MISS": {
+            "count": 35352130274,
+            "samples": 88379,
+            "sample_after": 200003
+          }
+        },
+        "E-Core": {
+          "CPU_CLK_UNHALTED.THREAD": {
+            "count": 352682529023,
+            "samples": 176341,
+            "sample_after": 2000003
+          },
+          "CPU_CLK_UNHALTED.REF_TSC": {
+            "count": 262346393519,
+            "samples": 131173,
+            "sample_after": 2000003
+          },
+          "L2_REQUEST.ALL": {
+            "count": 32939494085,
+            "samples": 164695,
+            "sample_after": 200003
+          },
+          "L2_REQUEST.MISS": {
+            "count": 5531882977,
+            "samples": 27659,
+            "sample_after": 200003
+          }
+        }
+      },
+      "uncore_package_counts": {},
+      "P_line_equivalent_GBs": {
+        "L1D.REPLACEMENT": 194.7014756574475,
+        "L2_LINES_IN.ALL": 184.36754352282574,
+        "L2_LINES_OUT.NON_SILENT": 9.852863552149284
+      },
+      "L2_request_miss_fraction": {
+        "P-Core": 0.6002377071447976,
+        "E-Core": 0.16794073894168007
+      }
+    },
+    "llc": {
+      "start_utc": "07:10:17 06/12/2026 UTC",
+      "elapsed_s": 12.002,
+      "mean_active_cores": 14.325,
+      "complete_calls_approx": 65,
+      "median_complete_call_ms": 180.444,
+      "core_events": {
+        "P-Core": {
+          "CPU_CLK_UNHALTED.REF_TSC": {
+            "count": 145606218409,
+            "samples": 72803,
+            "sample_after": 2000003
+          }
+        },
+        "E-Core": {
+          "CPU_CLK_UNHALTED.REF_TSC": {
+            "count": 268820403230,
+            "samples": 134410,
+            "sample_after": 2000003
+          }
+        }
+      },
+      "uncore_package_counts": {}
+    },
+    "dram": {
+      "start_utc": "07:10:48 06/12/2026 UTC",
+      "elapsed_s": 12.002,
+      "mean_active_cores": 14.487,
+      "complete_calls_approx": 63,
+      "median_complete_call_ms": 182.6419,
+      "core_events": {
+        "P-Core": {
+          "CPU_CLK_UNHALTED.REF_TSC": {
+            "count": 147190220785,
+            "samples": 73595,
+            "sample_after": 2000003
+          }
+        },
+        "E-Core": {
+          "CPU_CLK_UNHALTED.REF_TSC": {
+            "count": 271468407202,
+            "samples": 135734,
+            "sample_after": 2000003
+          }
+        }
+      },
+      "uncore_package_counts": {
+        "UNC_MC0_RDCAS_COUNT_FREERUN": 950543037,
+        "UNC_MC1_RDCAS_COUNT_FREERUN": 951693509,
+        "UNC_MC0_WRCAS_COUNT_FREERUN": 65683265,
+        "UNC_MC1_WRCAS_COUNT_FREERUN": 65614036
+      },
+      "dram_GBs": {
+        "read": 10.143570983502748,
+        "write": 0.7001355827362106
+      }
+    },
+    "idle": {
+      "start_utc": "07:11:19 06/12/2026 UTC",
+      "elapsed_s": 12.003,
+      "mean_active_cores": 0.0,
+      "complete_calls_approx": 0,
+      "median_complete_call_ms": null,
+      "core_events": {
+        "P-Core": {
+          "CPU_CLK_UNHALTED.REF_TSC": {
+            "count": 82000123,
+            "samples": 41,
+            "sample_after": 2000003
+          }
+        },
+        "E-Core": {
+          "CPU_CLK_UNHALTED.REF_TSC": {
+            "count": 0,
+            "samples": 0,
+            "sample_after": 2000003
+          }
+        }
+      },
+      "uncore_package_counts": {
+        "UNC_MC0_RDCAS_COUNT_FREERUN": 292355739,
+        "UNC_MC1_RDCAS_COUNT_FREERUN": 292291311,
+        "UNC_MC0_WRCAS_COUNT_FREERUN": 10796738,
+        "UNC_MC1_WRCAS_COUNT_FREERUN": 10805665
+      },
+      "dram_GBs": {
+        "read": 3.1173382654336415,
+        "write": 0.11518401999500125
+      }
+    },
+    "ref": {
+      "start_utc": "07:13:41 06/12/2026 UTC",
+      "elapsed_s": 12.013,
+      "mean_active_cores": 13.932,
+      "complete_calls_approx": 66,
+      "median_complete_call_ms": 177.25685,
+      "core_events": {
+        "P-Core": {
+          "CPU_CLK_UNHALTED.REF_TSC": {
+            "count": 143700215550,
+            "samples": 71850,
+            "sample_after": 2000003
+          },
+          "LONGEST_LAT_CACHE.REFERENCE": {
+            "count": 34149324449,
+            "samples": 341483,
+            "sample_after": 100003
+          },
+          "LONGEST_LAT_CACHE.MISS": {
+            "count": 787923637,
+            "samples": 7879,
+            "sample_after": 100003
+          }
+        },
+        "E-Core": {
+          "CPU_CLK_UNHALTED.REF_TSC": {
+            "count": 266400399600,
+            "samples": 133200,
+            "sample_after": 2000003
+          },
+          "LONGEST_LAT_CACHE.REFERENCE": {
+            "count": 4786071790,
+            "samples": 23930,
+            "sample_after": 200003
+          },
+          "LONGEST_LAT_CACHE.MISS": {
+            "count": 308404626,
+            "samples": 1542,
+            "sample_after": 200003
+          }
+        }
+      },
+      "uncore_package_counts": {},
+      "LLC_ref_miss_fraction": {
+        "P-Core": 0.023072890890615344,
+        "E-Core": 0.06443794400334309
+      },
+      "LLC_hit_request_line_equivalent_GBs": {
+        "P-Core": 177.73492482876884,
+        "E-Core": 23.855048572046947
+      },
+      "cpu_rows": [
+        {
+          "Logical Core": "cpu_19",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "23856035784",
+          "Hardware Event Count:LONGEST_LAT_CACHE.REFERENCE": "445606684",
+          "Hardware Event Count:LONGEST_LAT_CACHE.MISS": "32800492"
+        },
+        {
+          "Logical Core": "cpu_18",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "23814035721",
+          "Hardware Event Count:LONGEST_LAT_CACHE.REFERENCE": "452806792",
+          "Hardware Event Count:LONGEST_LAT_CACHE.MISS": "30000450"
+        },
+        {
+          "Logical Core": "cpu_17",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "23760035640",
+          "Hardware Event Count:LONGEST_LAT_CACHE.REFERENCE": "465006975",
+          "Hardware Event Count:LONGEST_LAT_CACHE.MISS": "27200408"
+        },
+        {
+          "Logical Core": "cpu_16",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "23592035388",
+          "Hardware Event Count:LONGEST_LAT_CACHE.REFERENCE": "494007410",
+          "Hardware Event Count:LONGEST_LAT_CACHE.MISS": "29000435"
+        },
+        {
+          "Logical Core": "cpu_12",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "22828034242",
+          "Hardware Event Count:LONGEST_LAT_CACHE.REFERENCE": "459006885",
+          "Hardware Event Count:LONGEST_LAT_CACHE.MISS": "29000435"
+        },
+        {
+          "Logical Core": "cpu_13",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "22768034152",
+          "Hardware Event Count:LONGEST_LAT_CACHE.REFERENCE": "441406621",
+          "Hardware Event Count:LONGEST_LAT_CACHE.MISS": "28800432"
+        },
+        {
+          "Logical Core": "cpu_15",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "22764034146",
+          "Hardware Event Count:LONGEST_LAT_CACHE.REFERENCE": "427606414",
+          "Hardware Event Count:LONGEST_LAT_CACHE.MISS": "28000420"
+        },
+        {
+          "Logical Core": "cpu_14",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "22762034143",
+          "Hardware Event Count:LONGEST_LAT_CACHE.REFERENCE": "431006465",
+          "Hardware Event Count:LONGEST_LAT_CACHE.MISS": "28200423"
+        },
+        {
+          "Logical Core": "cpu_8",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "20196030294",
+          "Hardware Event Count:LONGEST_LAT_CACHE.REFERENCE": "394005910",
+          "Hardware Event Count:LONGEST_LAT_CACHE.MISS": "23600354"
+        },
+        {
+          "Logical Core": "cpu_4",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "20144030216",
+          "Hardware Event Count:LONGEST_LAT_CACHE.REFERENCE": "3847515422",
+          "Hardware Event Count:LONGEST_LAT_CACHE.MISS": "385511565"
+        },
+        {
+          "Logical Core": "cpu_9",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "20040030060",
+          "Hardware Event Count:LONGEST_LAT_CACHE.REFERENCE": "263603954",
+          "Hardware Event Count:LONGEST_LAT_CACHE.MISS": "17200258"
+        },
+        {
+          "Logical Core": "cpu_11",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "20014030021",
+          "Hardware Event Count:LONGEST_LAT_CACHE.REFERENCE": "257003855",
+          "Hardware Event Count:LONGEST_LAT_CACHE.MISS": "17200258"
+        },
+        {
+          "Logical Core": "cpu_10",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "20006030009",
+          "Hardware Event Count:LONGEST_LAT_CACHE.REFERENCE": "255003825",
+          "Hardware Event Count:LONGEST_LAT_CACHE.MISS": "17400261"
+        },
+        {
+          "Logical Core": "cpu_1",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "18272027408",
+          "Hardware Event Count:LONGEST_LAT_CACHE.REFERENCE": "4445433359",
+          "Hardware Event Count:LONGEST_LAT_CACHE.MISS": "29200876"
+        },
+        {
+          "Logical Core": "cpu_5",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "18192027288",
+          "Hardware Event Count:LONGEST_LAT_CACHE.REFERENCE": "4516335486",
+          "Hardware Event Count:LONGEST_LAT_CACHE.MISS": "93102793"
+        },
+        {
+          "Logical Core": "cpu_3",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "17946026919",
+          "Hardware Event Count:LONGEST_LAT_CACHE.REFERENCE": "4474534232",
+          "Hardware Event Count:LONGEST_LAT_CACHE.MISS": "95902877"
+        },
+        {
+          "Logical Core": "cpu_2",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "17846026769",
+          "Hardware Event Count:LONGEST_LAT_CACHE.REFERENCE": "4461433839",
+          "Hardware Event Count:LONGEST_LAT_CACHE.MISS": "37901137"
+        },
+        {
+          "Logical Core": "cpu_0",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "17220025830",
+          "Hardware Event Count:LONGEST_LAT_CACHE.REFERENCE": "3485504562",
+          "Hardware Event Count:LONGEST_LAT_CACHE.MISS": "23400702"
+        },
+        {
+          "Logical Core": "cpu_7",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "17060025590",
+          "Hardware Event Count:LONGEST_LAT_CACHE.REFERENCE": "4466233983",
+          "Hardware Event Count:LONGEST_LAT_CACHE.MISS": "85602568"
+        },
+        {
+          "Logical Core": "cpu_6",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "17020025530",
+          "Hardware Event Count:LONGEST_LAT_CACHE.REFERENCE": "4452333566",
+          "Hardware Event Count:LONGEST_LAT_CACHE.MISS": "37301119"
+        }
+      ]
+    },
+    "cache2": {
+      "start_utc": "07:14:14 06/12/2026 UTC",
+      "elapsed_s": 12.016,
+      "mean_active_cores": 13.991,
+      "complete_calls_approx": 63,
+      "median_complete_call_ms": 186.4307,
+      "core_events": {
+        "P-Core": {
+          "CPU_CLK_UNHALTED.REF_TSC": {
+            "count": 144574216861,
+            "samples": 72287,
+            "sample_after": 2000003
+          },
+          "L1D.REPLACEMENT": {
+            "count": 34196625868,
+            "samples": 170978,
+            "sample_after": 100003
+          },
+          "L2_LINES_IN.ALL": {
+            "count": 32384171496,
+            "samples": 161916,
+            "sample_after": 100003
+          },
+          "L2_LINES_OUT.NON_SILENT": {
+            "count": 1765626484,
+            "samples": 4414,
+            "sample_after": 200003
+          },
+          "L2_REQUEST.ALL": {
+            "count": 55098426464,
+            "samples": 137744,
+            "sample_after": 200003
+          },
+          "L2_REQUEST.MISS": {
+            "count": 33120896806,
+            "samples": 82801,
+            "sample_after": 200003
+          }
+        },
+        "E-Core": {
+          "CPU_CLK_UNHALTED.REF_TSC": {
+            "count": 266902400353,
+            "samples": 133451,
+            "sample_after": 2000003
+          },
+          "L2_REQUEST.ALL": {
+            "count": 30829262432,
+            "samples": 154144,
+            "sample_after": 200003
+          },
+          "L2_REQUEST.MISS": {
+            "count": 5126676899,
+            "samples": 25633,
+            "sample_after": 200003
+          }
+        }
+      },
+      "uncore_package_counts": {},
+      "P_line_equivalent_GBs": {
+        "L1D.REPLACEMENT": 182.13915242609855,
+        "L2_LINES_IN.ALL": 172.48560051131824,
+        "L2_LINES_OUT.NON_SILENT": 9.404135733688415
+      },
+      "L2_request_miss_fraction": {
+        "P-Core": 0.6011223719363457,
+        "E-Core": 0.16629255760847
+      },
+      "cpu_rows": [
+        {
+          "Logical Core": "cpu_19",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "23856035784",
+          "Hardware Event Count:L1D.REPLACEMENT": "0",
+          "Hardware Event Count:L2_LINES_IN.ALL": "0",
+          "Hardware Event Count:L2_LINES_OUT.NON_SILENT": "0",
+          "Hardware Event Count:L2_REQUEST.ALL": "2699440491",
+          "Hardware Event Count:L2_REQUEST.MISS": "479807197"
+        },
+        {
+          "Logical Core": "cpu_17",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "23842035763",
+          "Hardware Event Count:L1D.REPLACEMENT": "0",
+          "Hardware Event Count:L2_LINES_IN.ALL": "0",
+          "Hardware Event Count:L2_LINES_OUT.NON_SILENT": "0",
+          "Hardware Event Count:L2_REQUEST.ALL": "2765041475",
+          "Hardware Event Count:L2_REQUEST.MISS": "503807557"
+        },
+        {
+          "Logical Core": "cpu_18",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "23796035694",
+          "Hardware Event Count:L1D.REPLACEMENT": "0",
+          "Hardware Event Count:L2_LINES_IN.ALL": "0",
+          "Hardware Event Count:L2_LINES_OUT.NON_SILENT": "0",
+          "Hardware Event Count:L2_REQUEST.ALL": "2730040950",
+          "Hardware Event Count:L2_REQUEST.MISS": "487407311"
+        },
+        {
+          "Logical Core": "cpu_16",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "23634035451",
+          "Hardware Event Count:L1D.REPLACEMENT": "0",
+          "Hardware Event Count:L2_LINES_IN.ALL": "0",
+          "Hardware Event Count:L2_LINES_OUT.NON_SILENT": "0",
+          "Hardware Event Count:L2_REQUEST.ALL": "2767641514",
+          "Hardware Event Count:L2_REQUEST.MISS": "531007965"
+        },
+        {
+          "Logical Core": "cpu_12",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "22820034230",
+          "Hardware Event Count:L1D.REPLACEMENT": "0",
+          "Hardware Event Count:L2_LINES_IN.ALL": "0",
+          "Hardware Event Count:L2_LINES_OUT.NON_SILENT": "0",
+          "Hardware Event Count:L2_REQUEST.ALL": "2647039705",
+          "Hardware Event Count:L2_REQUEST.MISS": "482607239"
+        },
+        {
+          "Logical Core": "cpu_15",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "22772034158",
+          "Hardware Event Count:L1D.REPLACEMENT": "0",
+          "Hardware Event Count:L2_LINES_IN.ALL": "0",
+          "Hardware Event Count:L2_LINES_OUT.NON_SILENT": "0",
+          "Hardware Event Count:L2_REQUEST.ALL": "2598838982",
+          "Hardware Event Count:L2_REQUEST.MISS": "460806912"
+        },
+        {
+          "Logical Core": "cpu_14",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "22754034131",
+          "Hardware Event Count:L1D.REPLACEMENT": "0",
+          "Hardware Event Count:L2_LINES_IN.ALL": "0",
+          "Hardware Event Count:L2_LINES_OUT.NON_SILENT": "0",
+          "Hardware Event Count:L2_REQUEST.ALL": "2626439396",
+          "Hardware Event Count:L2_REQUEST.MISS": "467007005"
+        },
+        {
+          "Logical Core": "cpu_13",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "22744034116",
+          "Hardware Event Count:L1D.REPLACEMENT": "0",
+          "Hardware Event Count:L2_LINES_IN.ALL": "0",
+          "Hardware Event Count:L2_LINES_OUT.NON_SILENT": "0",
+          "Hardware Event Count:L2_REQUEST.ALL": "2610839162",
+          "Hardware Event Count:L2_REQUEST.MISS": "472807092"
+        },
+        {
+          "Logical Core": "cpu_5",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "21030031545",
+          "Hardware Event Count:L1D.REPLACEMENT": "4924347726",
+          "Hardware Event Count:L2_LINES_IN.ALL": "4602338066",
+          "Hardware Event Count:L2_LINES_OUT.NON_SILENT": "467207008",
+          "Hardware Event Count:L2_REQUEST.ALL": "8009720144",
+          "Hardware Event Count:L2_REQUEST.MISS": "4923673854"
+        },
+        {
+          "Logical Core": "cpu_8",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "20474030711",
+          "Hardware Event Count:L1D.REPLACEMENT": "0",
+          "Hardware Event Count:L2_LINES_IN.ALL": "0",
+          "Hardware Event Count:L2_LINES_OUT.NON_SILENT": "0",
+          "Hardware Event Count:L2_REQUEST.ALL": "2457036855",
+          "Hardware Event Count:L2_REQUEST.MISS": "414406216"
+        },
+        {
+          "Logical Core": "cpu_9",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "20106030159",
+          "Hardware Event Count:L1D.REPLACEMENT": "0",
+          "Hardware Event Count:L2_LINES_IN.ALL": "0",
+          "Hardware Event Count:L2_LINES_OUT.NON_SILENT": "0",
+          "Hardware Event Count:L2_REQUEST.ALL": "2323434851",
+          "Hardware Event Count:L2_REQUEST.MISS": "284404266"
+        },
+        {
+          "Logical Core": "cpu_11",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "20062030093",
+          "Hardware Event Count:L1D.REPLACEMENT": "0",
+          "Hardware Event Count:L2_LINES_IN.ALL": "0",
+          "Hardware Event Count:L2_LINES_OUT.NON_SILENT": "0",
+          "Hardware Event Count:L2_REQUEST.ALL": "2304434566",
+          "Hardware Event Count:L2_REQUEST.MISS": "272204083"
+        },
+        {
+          "Logical Core": "cpu_10",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "20042030063",
+          "Hardware Event Count:L1D.REPLACEMENT": "0",
+          "Hardware Event Count:L2_LINES_IN.ALL": "0",
+          "Hardware Event Count:L2_LINES_OUT.NON_SILENT": "0",
+          "Hardware Event Count:L2_REQUEST.ALL": "2299034485",
+          "Hardware Event Count:L2_REQUEST.MISS": "270404056"
+        },
+        {
+          "Logical Core": "cpu_1",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "18372027558",
+          "Hardware Event Count:L1D.REPLACEMENT": "4168725058",
+          "Hardware Event Count:L2_LINES_IN.ALL": "4207926234",
+          "Hardware Event Count:L2_LINES_OUT.NON_SILENT": "88401326",
+          "Hardware Event Count:L2_REQUEST.ALL": "6744901172",
+          "Hardware Event Count:L2_REQUEST.MISS": "4274064110"
+        },
+        {
+          "Logical Core": "cpu_3",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "18086027129",
+          "Hardware Event Count:L1D.REPLACEMENT": "4187925634",
+          "Hardware Event Count:L2_LINES_IN.ALL": "4232326966",
+          "Hardware Event Count:L2_LINES_OUT.NON_SILENT": "367605514",
+          "Hardware Event Count:L2_REQUEST.ALL": "6828102420",
+          "Hardware Event Count:L2_REQUEST.MISS": "4302864542"
+        },
+        {
+          "Logical Core": "cpu_2",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "17948026922",
+          "Hardware Event Count:L1D.REPLACEMENT": "4184125520",
+          "Hardware Event Count:L2_LINES_IN.ALL": "4224126720",
+          "Hardware Event Count:L2_LINES_OUT.NON_SILENT": "108401626",
+          "Hardware Event Count:L2_REQUEST.ALL": "6805302078",
+          "Hardware Event Count:L2_REQUEST.MISS": "4280464206"
+        },
+        {
+          "Logical Core": "cpu_0",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "17406026109",
+          "Hardware Event Count:L1D.REPLACEMENT": "4164724938",
+          "Hardware Event Count:L2_LINES_IN.ALL": "3336900104",
+          "Hardware Event Count:L2_LINES_OUT.NON_SILENT": "77601164",
+          "Hardware Event Count:L2_REQUEST.ALL": "6497297458",
+          "Hardware Event Count:L2_REQUEST.MISS": "3348450226"
+        },
+        {
+          "Logical Core": "cpu_4",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "17404026106",
+          "Hardware Event Count:L1D.REPLACEMENT": "4220726618",
+          "Hardware Event Count:L2_LINES_IN.ALL": "3360900824",
+          "Hardware Event Count:L2_LINES_OUT.NON_SILENT": "251203768",
+          "Hardware Event Count:L2_REQUEST.ALL": "6634499516",
+          "Hardware Event Count:L2_REQUEST.MISS": "3398450976"
+        },
+        {
+          "Logical Core": "cpu_7",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "17198025797",
+          "Hardware Event Count:L1D.REPLACEMENT": "4182525472",
+          "Hardware Event Count:L2_LINES_IN.ALL": "4219926594",
+          "Hardware Event Count:L2_LINES_OUT.NON_SILENT": "293604404",
+          "Hardware Event Count:L2_REQUEST.ALL": "6813302198",
+          "Hardware Event Count:L2_REQUEST.MISS": "4301664524"
+        },
+        {
+          "Logical Core": "cpu_6",
+          "Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC": "17130025695",
+          "Hardware Event Count:L1D.REPLACEMENT": "4163524902",
+          "Hardware Event Count:L2_LINES_IN.ALL": "4199725988",
+          "Hardware Event Count:L2_LINES_OUT.NON_SILENT": "111601674",
+          "Hardware Event Count:L2_REQUEST.ALL": "6765301478",
+          "Hardware Event Count:L2_REQUEST.MISS": "4291264368"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Independent ~12s windows; subgroup line traffic cannot be summed as actual whole-chip bus rates. L1D.REPLACEMENT is a line-equivalent proxy. L2 fills do not identify their source. NON_SILENT is fill-triggered modified L2 eviction.",
+    "LLC hit request equivalent = (LLC references - LLC misses)*64; the reference event definitions differ by core type; not a measured data bus transfer or store bandwidth. Requested OCR events emitted only reference-clock samples and are unavailable, not zero.",
+    "No E-core line fill or separate L1D writeback column available; E-core L2_REQUEST is requests, not line bytes. DRAM counts include background, plus separate idle comparison. Calls counted using VTune start time printed at one-second precision."
+  ]
+}

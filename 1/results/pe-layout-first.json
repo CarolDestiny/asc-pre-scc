@@ -1,0 +1,521 @@
+{
+  "shape": [
+    1,
+    1,
+    2048,
+    2048,
+    64,
+    64
+  ],
+  "mask": "periodic boolean + causal",
+  "topology": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      0,
+      0
+    ],
+    [
+      3,
+      3,
+      0,
+      0
+    ],
+    [
+      4,
+      4,
+      0,
+      0
+    ],
+    [
+      5,
+      5,
+      0,
+      0
+    ],
+    [
+      6,
+      6,
+      0,
+      0
+    ],
+    [
+      7,
+      7,
+      0,
+      0
+    ],
+    [
+      8,
+      8,
+      0,
+      1
+    ],
+    [
+      9,
+      8,
+      1,
+      1
+    ],
+    [
+      10,
+      8,
+      2,
+      1
+    ],
+    [
+      11,
+      8,
+      3,
+      1
+    ],
+    [
+      12,
+      9,
+      0,
+      1
+    ],
+    [
+      13,
+      9,
+      1,
+      1
+    ],
+    [
+      14,
+      9,
+      2,
+      1
+    ],
+    [
+      15,
+      9,
+      3,
+      1
+    ],
+    [
+      16,
+      10,
+      0,
+      1
+    ],
+    [
+      17,
+      10,
+      1,
+      1
+    ],
+    [
+      18,
+      10,
+      2,
+      1
+    ],
+    [
+      19,
+      10,
+      3,
+      1
+    ],
+    [
+      20,
+      11,
+      0,
+      1
+    ],
+    [
+      21,
+      11,
+      1,
+      1
+    ],
+    [
+      22,
+      11,
+      2,
+      1
+    ],
+    [
+      23,
+      11,
+      3,
+      1
+    ]
+  ],
+  "configs": [
+    [
+      "P1",
+      [
+        0
+      ],
+      "interleaved"
+    ],
+    [
+      "E4",
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      "interleaved"
+    ],
+    [
+      "P-only",
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "interleaved"
+    ],
+    [
+      "all-interleaved",
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "interleaved"
+    ],
+    [
+      "all-contiguous",
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "contiguous"
+    ]
+  ],
+  "verified_bitwise": true,
+  "warmups": 3,
+  "trials": [
+    {
+      "seed": 5103,
+      "order": [
+        "P-only",
+        "E4",
+        "P1",
+        "all-contiguous",
+        "all-interleaved"
+      ],
+      "ns": {
+        "P-only": 2365500,
+        "E4": 7719700,
+        "P1": 8032500,
+        "all-contiguous": 3314400,
+        "all-interleaved": 3407200
+      }
+    },
+    {
+      "seed": 5104,
+      "order": [
+        "all-contiguous",
+        "P1",
+        "E4",
+        "P-only",
+        "all-interleaved"
+      ],
+      "ns": {
+        "all-contiguous": 2964100,
+        "P1": 8238900,
+        "E4": 7856900,
+        "P-only": 2301100,
+        "all-interleaved": 3264800
+      }
+    },
+    {
+      "seed": 5105,
+      "order": [
+        "all-contiguous",
+        "all-interleaved",
+        "P-only",
+        "E4",
+        "P1"
+      ],
+      "ns": {
+        "all-contiguous": 3020800,
+        "all-interleaved": 3187000,
+        "P-only": 2459900,
+        "E4": 7874700,
+        "P1": 7773900
+      }
+    },
+    {
+      "seed": 5106,
+      "order": [
+        "E4",
+        "P-only",
+        "all-interleaved",
+        "all-contiguous",
+        "P1"
+      ],
+      "ns": {
+        "E4": 7804200,
+        "P-only": 2449400,
+        "all-interleaved": 3279900,
+        "all-contiguous": 3154300,
+        "P1": 8118400
+      }
+    },
+    {
+      "seed": 5107,
+      "order": [
+        "E4",
+        "P1",
+        "all-contiguous",
+        "all-interleaved",
+        "P-only"
+      ],
+      "ns": {
+        "E4": 7737900,
+        "P1": 7980000,
+        "all-contiguous": 3144200,
+        "all-interleaved": 2908700,
+        "P-only": 2239000
+      }
+    },
+    {
+      "seed": 5108,
+      "order": [
+        "all-interleaved",
+        "all-contiguous",
+        "P1",
+        "E4",
+        "P-only"
+      ],
+      "ns": {
+        "all-interleaved": 3166700,
+        "all-contiguous": 3304200,
+        "P1": 8256900,
+        "E4": 7769000,
+        "P-only": 2342100
+      }
+    },
+    {
+      "seed": 5109,
+      "order": [
+        "all-interleaved",
+        "P-only",
+        "E4",
+        "P1",
+        "all-contiguous"
+      ],
+      "ns": {
+        "all-interleaved": 3252500,
+        "P-only": 2349900,
+        "E4": 8506700,
+        "P1": 7933600,
+        "all-contiguous": 3254200
+      }
+    },
+    {
+      "seed": 5110,
+      "order": [
+        "P1",
+        "E4",
+        "P-only",
+        "all-interleaved",
+        "all-contiguous"
+      ],
+      "ns": {
+        "P1": 7939900,
+        "E4": 7749200,
+        "P-only": 2371800,
+        "all-interleaved": 3285500,
+        "all-contiguous": 3653100
+      }
+    },
+    {
+      "seed": 5111,
+      "order": [
+        "P1",
+        "all-contiguous",
+        "all-interleaved",
+        "P-only",
+        "E4"
+      ],
+      "ns": {
+        "P1": 7903200,
+        "all-contiguous": 2910000,
+        "all-interleaved": 3217500,
+        "P-only": 2458900,
+        "E4": 7778000
+      }
+    },
+    {
+      "seed": 5112,
+      "order": [
+        "P-only",
+        "all-interleaved",
+        "all-contiguous",
+        "P1",
+        "E4"
+      ],
+      "ns": {
+        "P-only": 2426000,
+        "all-interleaved": 3007100,
+        "all-contiguous": 3745000,
+        "P1": 8068200,
+        "E4": 8005600
+      }
+    },
+    {
+      "seed": 5113,
+      "order": [
+        "P-only",
+        "E4",
+        "P1",
+        "all-contiguous",
+        "all-interleaved"
+      ],
+      "ns": {
+        "P-only": 10271900,
+        "E4": 7923400,
+        "P1": 7934600,
+        "all-contiguous": 3295800,
+        "all-interleaved": 2957000
+      }
+    },
+    {
+      "seed": 5114,
+      "order": [
+        "all-contiguous",
+        "P1",
+        "E4",
+        "P-only",
+        "all-interleaved"
+      ],
+      "ns": {
+        "all-contiguous": 3162100,
+        "P1": 7959100,
+        "E4": 8112300,
+        "P-only": 2411300,
+        "all-interleaved": 3275900
+      }
+    },
+    {
+      "seed": 5115,
+      "order": [
+        "all-contiguous",
+        "all-interleaved",
+        "P-only",
+        "E4",
+        "P1"
+      ],
+      "ns": {
+        "all-contiguous": 2895200,
+        "all-interleaved": 2921100,
+        "P-only": 2377400,
+        "E4": 7895100,
+        "P1": 7967000
+      }
+    },
+    {
+      "seed": 5116,
+      "order": [
+        "E4",
+        "P-only",
+        "all-interleaved",
+        "all-contiguous",
+        "P1"
+      ],
+      "ns": {
+        "E4": 7848100,
+        "P-only": 2430900,
+        "all-interleaved": 3073600,
+        "all-contiguous": 3420600,
+        "P1": 8026000
+      }
+    },
+    {
+      "seed": 5117,
+      "order": [
+        "E4",
+        "P1",
+        "all-contiguous",
+        "all-interleaved",
+        "P-only"
+      ],
+      "ns": {
+        "E4": 8069100,
+        "P1": 7868300,
+        "all-contiguous": 3268600,
+        "all-interleaved": 3164700,
+        "P-only": 2437200
+      }
+    }
+  ],
+  "median_ms": {
+    "P1": 7.967,
+    "E4": 7.8569,
+    "P-only": 2.4113,
+    "all-interleaved": 3.187,
+    "all-contiguous": 3.2542
+  },
+  "sha256": {
+    "candidate.py": "c27c83f32db45b1f919d5f594f9c121676f6b831c2c8b5407adea005d6924496",
+    "fused_pe.dll": "5517beaaff9bcaca2989b490c6fc80e53db6247f49950bca3a22d37b44656ba2",
+    "probe_pe_layout.py": "08a605816202043a79a78f9b21201e7ca1f32871c6b4bb1cb6a2cbc4287b5092"
+  }
+}

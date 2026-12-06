@@ -5,3 +5,6 @@ __pycache__/
 *.py[cod]
 /1/_sleef_exp.dll
 /1/_streaming_mask.dll
+/1/fused_avx2.dll
+/1/fused_pe.dll
+/1/fused_tiles.dll
