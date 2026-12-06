@@ -1,0 +1,67 @@
+{
+  "tool": "Intel VTune hardware event-based sampling (runsa), DLL-filtered event count estimates",
+  "cpu": 2,
+  "efficiency_class": 1,
+  "seconds_requested": 15,
+  "repeats_workload": 4800,
+  "workload_median_ms": 17.095,
+  "shape": [
+    1,
+    1,
+    2048,
+    2048,
+    64,
+    64
+  ],
+  "mask": "boolean + causal",
+  "kernel": "direct16_skip",
+  "dll_sha256": "147beb35772accbe2829212f10cf450e83254faa1446fe1acdc42193b918c992",
+  "events": {
+    "CPU_CLK_UNHALTED.THREAD": 67112100668,
+    "CPU_CLK_UNHALTED.REF_TSC": 34332051498,
+    "UOPS_DISPATCHED.PORT_0": 54200081300,
+    "UOPS_DISPATCHED.PORT_1": 53892080838,
+    "UOPS_DISPATCHED.PORT_2_3_10": 74876112314,
+    "UOPS_DISPATCHED.PORT_4_9": 8392012588,
+    "UOPS_DISPATCHED.PORT_5_11": 27584041376,
+    "UOPS_DISPATCHED.PORT_6": 22648033972,
+    "UOPS_DISPATCHED.PORT_7_8": 8552012828
+  },
+  "port_groups": {
+    "0": {
+      "uops_per_cycle": 0.8076051972821552,
+      "nominal_slots": 1,
+      "mean_slot_utilization": 0.8076051972821552
+    },
+    "1": {
+      "uops_per_cycle": 0.8030158540946477,
+      "nominal_slots": 1,
+      "mean_slot_utilization": 0.8030158540946477
+    },
+    "2_3_10": {
+      "uops_per_cycle": 1.1156872094409345,
+      "nominal_slots": 3,
+      "mean_slot_utilization": 0.3718957364803115
+    },
+    "4_9": {
+      "uops_per_cycle": 0.12504470139468352,
+      "nominal_slots": 2,
+      "mean_slot_utilization": 0.06252235069734176
+    },
+    "5_11": {
+      "uops_per_cycle": 0.4110144236500179,
+      "nominal_slots": 2,
+      "mean_slot_utilization": 0.20550721182500895
+    },
+    "6": {
+      "uops_per_cycle": 0.3374657289307426,
+      "nominal_slots": 1,
+      "mean_slot_utilization": 0.3374657289307426
+    },
+    "7_8": {
+      "uops_per_cycle": 0.12742877577780426,
+      "nominal_slots": 2,
+      "mean_slot_utilization": 0.06371438788890213
+    }
+  }
+}

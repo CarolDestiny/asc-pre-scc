@@ -1,0 +1,2292 @@
+{
+  "dll_sha256": "292a67907f3f0eb9cfcca4c8027d5794109b7a064c2a94f62c5ee279698ead50",
+  "workload": "CPU 2, direct16_8chain / direct16_skip, 2048 boolean + causal, D=Dv=64",
+  "attribution": "Signed sampled slot gap = 2*core cycles - port0 - port1. Includes negative local estimates; DLL totals verified identical to original report.",
+  "identified_blocks": {
+    "0x3bca7d600": "full QK 2x16x64 inner loop",
+    "0x3bca7dabd": "Softmax range reduction / preparation",
+    "0x3bca7d83f": "score mask, scale, row maximum",
+    "0x3bca7dc12": "includes 96-FMA Horner body",
+    "0x3bca7d9ff": "online maximum correction",
+    "0x3bca7e060": "V conversion and FMA loop",
+    "0x3bca7e340": "partial QK group loop",
+    "0x3bca7e9bf": "final division and float32 conversion"
+  },
+  "modules": {
+    "base4.dll": {
+      "blocks": {
+        "0x3bca7a700": {
+          "CPU_CLK_UNHALTED.THREAD": 11278016917,
+          "CPU_CLK_UNHALTED.REF_TSC": 5970008955,
+          "UOPS_DISPATCHED.PORT_0": 10828016242,
+          "UOPS_DISPATCHED.PORT_1": 11066016599,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 68000102
+        },
+        "0x3bca7d600": {
+          "CPU_CLK_UNHALTED.THREAD": 8198012297,
+          "CPU_CLK_UNHALTED.REF_TSC": 4424006636,
+          "UOPS_DISPATCHED.PORT_0": 6408009612,
+          "UOPS_DISPATCHED.PORT_1": 6362009543,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 254000381
+        },
+        "0x3bca7a3f9": {
+          "CPU_CLK_UNHALTED.THREAD": 5074007611,
+          "CPU_CLK_UNHALTED.REF_TSC": 2610003915,
+          "UOPS_DISPATCHED.PORT_0": 3566005349,
+          "UOPS_DISPATCHED.PORT_1": 3424005136,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 668001002
+        },
+        "0x3bca7a090": {
+          "CPU_CLK_UNHALTED.THREAD": 1762002643,
+          "CPU_CLK_UNHALTED.REF_TSC": 958001437,
+          "UOPS_DISPATCHED.PORT_0": 1402002103,
+          "UOPS_DISPATCHED.PORT_1": 1356002034,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 16000024
+        },
+        "0x3bca7a39d": {
+          "CPU_CLK_UNHALTED.THREAD": 1142001713,
+          "CPU_CLK_UNHALTED.REF_TSC": 578000867,
+          "UOPS_DISPATCHED.PORT_0": 226000339,
+          "UOPS_DISPATCHED.PORT_1": 304000456,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 212000318
+        },
+        "0x3bca7ed04": {
+          "CPU_CLK_UNHALTED.THREAD": 572000858,
+          "CPU_CLK_UNHALTED.REF_TSC": 316000474,
+          "UOPS_DISPATCHED.PORT_0": 310000465,
+          "UOPS_DISPATCHED.PORT_1": 306000459,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 150000225
+        },
+        "0x3bca7a7d4": {
+          "CPU_CLK_UNHALTED.THREAD": 330000495,
+          "CPU_CLK_UNHALTED.REF_TSC": 176000264,
+          "UOPS_DISPATCHED.PORT_0": 90000135,
+          "UOPS_DISPATCHED.PORT_1": 92000138,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 70000105
+        },
+        "0x3bca7a744": {
+          "CPU_CLK_UNHALTED.THREAD": 310000465,
+          "CPU_CLK_UNHALTED.REF_TSC": 170000255,
+          "UOPS_DISPATCHED.PORT_0": 300000450,
+          "UOPS_DISPATCHED.PORT_1": 316000474,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ed2e": {
+          "CPU_CLK_UNHALTED.THREAD": 234000351,
+          "CPU_CLK_UNHALTED.REF_TSC": 136000204,
+          "UOPS_DISPATCHED.PORT_0": 244000366,
+          "UOPS_DISPATCHED.PORT_1": 168000252,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 10000015
+        },
+        "0x3bca7ed4c": {
+          "CPU_CLK_UNHALTED.THREAD": 232000348,
+          "CPU_CLK_UNHALTED.REF_TSC": 112000168,
+          "UOPS_DISPATCHED.PORT_0": 116000174,
+          "UOPS_DISPATCHED.PORT_1": 110000165,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 6000009
+        },
+        "0x3bca7ecdd": {
+          "CPU_CLK_UNHALTED.THREAD": 186000279,
+          "CPU_CLK_UNHALTED.REF_TSC": 78000117,
+          "UOPS_DISPATCHED.PORT_0": 126000189,
+          "UOPS_DISPATCHED.PORT_1": 130000195,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7a6de": {
+          "CPU_CLK_UNHALTED.THREAD": 180000270,
+          "CPU_CLK_UNHALTED.REF_TSC": 84000126,
+          "UOPS_DISPATCHED.PORT_0": 150000225,
+          "UOPS_DISPATCHED.PORT_1": 198000297,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ed6e": {
+          "CPU_CLK_UNHALTED.THREAD": 160000240,
+          "CPU_CLK_UNHALTED.REF_TSC": 60000090,
+          "UOPS_DISPATCHED.PORT_0": 112000168,
+          "UOPS_DISPATCHED.PORT_1": 60000090,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 6000009
+        },
+        "0x3bca7e340": {
+          "CPU_CLK_UNHALTED.THREAD": 146000219,
+          "CPU_CLK_UNHALTED.REF_TSC": 78000117,
+          "UOPS_DISPATCHED.PORT_0": 44000066,
+          "UOPS_DISPATCHED.PORT_1": 42000063,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 32000048
+        },
+        "0x3bca7ed63": {
+          "CPU_CLK_UNHALTED.THREAD": 124000186,
+          "CPU_CLK_UNHALTED.REF_TSC": 56000084,
+          "UOPS_DISPATCHED.PORT_0": 64000096,
+          "UOPS_DISPATCHED.PORT_1": 64000096,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 6000009
+        },
+        "0x3bca7a76d": {
+          "CPU_CLK_UNHALTED.THREAD": 108000162,
+          "CPU_CLK_UNHALTED.REF_TSC": 54000081,
+          "UOPS_DISPATCHED.PORT_0": 136000204,
+          "UOPS_DISPATCHED.PORT_1": 118000177,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e9bf": {
+          "CPU_CLK_UNHALTED.THREAD": 100000150,
+          "CPU_CLK_UNHALTED.REF_TSC": 62000093,
+          "UOPS_DISPATCHED.PORT_0": 12000018,
+          "UOPS_DISPATCHED.PORT_1": 18000027,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 16000024
+        },
+        "0x3bca7d490": {
+          "CPU_CLK_UNHALTED.THREAD": 84000126,
+          "CPU_CLK_UNHALTED.REF_TSC": 30000045,
+          "UOPS_DISPATCHED.PORT_0": 44000066,
+          "UOPS_DISPATCHED.PORT_1": 40000060,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 2000003
+        },
+        "0x3bca7e272": {
+          "CPU_CLK_UNHALTED.THREAD": 74000111,
+          "CPU_CLK_UNHALTED.REF_TSC": 26000039,
+          "UOPS_DISPATCHED.PORT_0": 62000093,
+          "UOPS_DISPATCHED.PORT_1": 58000087,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7d5cc": {
+          "CPU_CLK_UNHALTED.THREAD": 70000105,
+          "CPU_CLK_UNHALTED.REF_TSC": 46000069,
+          "UOPS_DISPATCHED.PORT_0": 68000102,
+          "UOPS_DISPATCHED.PORT_1": 68000102,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 4000006
+        },
+        "0x3bca7d292": {
+          "CPU_CLK_UNHALTED.THREAD": 62000093,
+          "CPU_CLK_UNHALTED.REF_TSC": 18000027,
+          "UOPS_DISPATCHED.PORT_0": 48000072,
+          "UOPS_DISPATCHED.PORT_1": 22000033,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7a397": {
+          "CPU_CLK_UNHALTED.THREAD": 60000090,
+          "CPU_CLK_UNHALTED.REF_TSC": 34000051,
+          "UOPS_DISPATCHED.PORT_0": 14000021,
+          "UOPS_DISPATCHED.PORT_1": 32000048,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 2000003
+        },
+        "0x3bca7ed84": {
+          "CPU_CLK_UNHALTED.THREAD": 56000084,
+          "CPU_CLK_UNHALTED.REF_TSC": 44000066,
+          "UOPS_DISPATCHED.PORT_0": 40000060,
+          "UOPS_DISPATCHED.PORT_1": 24000036,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7eda8": {
+          "CPU_CLK_UNHALTED.THREAD": 54000081,
+          "CPU_CLK_UNHALTED.REF_TSC": 36000054,
+          "UOPS_DISPATCHED.PORT_0": 36000054,
+          "UOPS_DISPATCHED.PORT_1": 36000054,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7d56e": {
+          "CPU_CLK_UNHALTED.THREAD": 52000078,
+          "CPU_CLK_UNHALTED.REF_TSC": 28000042,
+          "UOPS_DISPATCHED.PORT_0": 54000081,
+          "UOPS_DISPATCHED.PORT_1": 56000084,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7d660": {
+          "CPU_CLK_UNHALTED.THREAD": 52000078,
+          "CPU_CLK_UNHALTED.REF_TSC": 18000027,
+          "UOPS_DISPATCHED.PORT_0": 36000054,
+          "UOPS_DISPATCHED.PORT_1": 20000030,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ed5b": {
+          "CPU_CLK_UNHALTED.THREAD": 52000078,
+          "CPU_CLK_UNHALTED.REF_TSC": 26000039,
+          "UOPS_DISPATCHED.PORT_0": 32000048,
+          "UOPS_DISPATCHED.PORT_1": 42000063,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ed23": {
+          "CPU_CLK_UNHALTED.THREAD": 50000075,
+          "CPU_CLK_UNHALTED.REF_TSC": 32000048,
+          "UOPS_DISPATCHED.PORT_0": 34000051,
+          "UOPS_DISPATCHED.PORT_1": 24000036,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 4000006
+        },
+        "0x3bca7e21d": {
+          "CPU_CLK_UNHALTED.THREAD": 46000069,
+          "CPU_CLK_UNHALTED.REF_TSC": 30000045,
+          "UOPS_DISPATCHED.PORT_0": 48000072,
+          "UOPS_DISPATCHED.PORT_1": 44000066,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e103": {
+          "CPU_CLK_UNHALTED.THREAD": 46000069,
+          "CPU_CLK_UNHALTED.REF_TSC": 22000033,
+          "UOPS_DISPATCHED.PORT_0": 32000048,
+          "UOPS_DISPATCHED.PORT_1": 30000045,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 2000003
+        },
+        "0x3bca7ed43": {
+          "CPU_CLK_UNHALTED.THREAD": 36000054,
+          "CPU_CLK_UNHALTED.REF_TSC": 20000030,
+          "UOPS_DISPATCHED.PORT_0": 18000027,
+          "UOPS_DISPATCHED.PORT_1": 14000021,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 2000003
+        },
+        "0x3bca7edda": {
+          "CPU_CLK_UNHALTED.THREAD": 36000054,
+          "CPU_CLK_UNHALTED.REF_TSC": 22000033,
+          "UOPS_DISPATCHED.PORT_0": 30000045,
+          "UOPS_DISPATCHED.PORT_1": 24000036,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ed40": {
+          "CPU_CLK_UNHALTED.THREAD": 34000051,
+          "CPU_CLK_UNHALTED.REF_TSC": 16000024,
+          "UOPS_DISPATCHED.PORT_0": 14000021,
+          "UOPS_DISPATCHED.PORT_1": 14000021,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7edbb": {
+          "CPU_CLK_UNHALTED.THREAD": 30000045,
+          "CPU_CLK_UNHALTED.REF_TSC": 12000018,
+          "UOPS_DISPATCHED.PORT_0": 28000042,
+          "UOPS_DISPATCHED.PORT_1": 16000024,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ee18": {
+          "CPU_CLK_UNHALTED.THREAD": 28000042,
+          "CPU_CLK_UNHALTED.REF_TSC": 18000027,
+          "UOPS_DISPATCHED.PORT_0": 22000033,
+          "UOPS_DISPATCHED.PORT_1": 22000033,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e212": {
+          "CPU_CLK_UNHALTED.THREAD": 26000039,
+          "CPU_CLK_UNHALTED.REF_TSC": 26000039,
+          "UOPS_DISPATCHED.PORT_0": 50000075,
+          "UOPS_DISPATCHED.PORT_1": 36000054,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e387": {
+          "CPU_CLK_UNHALTED.THREAD": 24000036,
+          "CPU_CLK_UNHALTED.REF_TSC": 12000018,
+          "UOPS_DISPATCHED.PORT_0": 14000021,
+          "UOPS_DISPATCHED.PORT_1": 18000027,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e259": {
+          "CPU_CLK_UNHALTED.THREAD": 24000036,
+          "CPU_CLK_UNHALTED.REF_TSC": 14000021,
+          "UOPS_DISPATCHED.PORT_0": 36000054,
+          "UOPS_DISPATCHED.PORT_1": 10000015,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 2000003
+        },
+        "0x3bca7e1e2": {
+          "CPU_CLK_UNHALTED.THREAD": 14000021,
+          "CPU_CLK_UNHALTED.REF_TSC": 10000015,
+          "UOPS_DISPATCHED.PORT_0": 12000018,
+          "UOPS_DISPATCHED.PORT_1": 20000030,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 2000003
+        },
+        "0x3bca7ed1a": {
+          "CPU_CLK_UNHALTED.THREAD": 14000021,
+          "CPU_CLK_UNHALTED.REF_TSC": 10000015,
+          "UOPS_DISPATCHED.PORT_0": 28000042,
+          "UOPS_DISPATCHED.PORT_1": 16000024,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 4000006
+        },
+        "0x3bca7d3ed": {
+          "CPU_CLK_UNHALTED.THREAD": 12000018,
+          "CPU_CLK_UNHALTED.REF_TSC": 4000006,
+          "UOPS_DISPATCHED.PORT_0": 8000012,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 2000003
+        },
+        "0x3bca7ecb0": {
+          "CPU_CLK_UNHALTED.THREAD": 12000018,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 10000015,
+          "UOPS_DISPATCHED.PORT_1": 18000027,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7d6a8": {
+          "CPU_CLK_UNHALTED.THREAD": 10000015,
+          "CPU_CLK_UNHALTED.REF_TSC": 12000018,
+          "UOPS_DISPATCHED.PORT_0": 14000021,
+          "UOPS_DISPATCHED.PORT_1": 10000015,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 2000003
+        },
+        "0x3bca7e245": {
+          "CPU_CLK_UNHALTED.THREAD": 10000015,
+          "CPU_CLK_UNHALTED.REF_TSC": 10000015,
+          "UOPS_DISPATCHED.PORT_0": 12000018,
+          "UOPS_DISPATCHED.PORT_1": 12000018,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e3f1": {
+          "CPU_CLK_UNHALTED.THREAD": 10000015,
+          "CPU_CLK_UNHALTED.REF_TSC": 8000012,
+          "UOPS_DISPATCHED.PORT_0": 14000021,
+          "UOPS_DISPATCHED.PORT_1": 8000012,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e959": {
+          "CPU_CLK_UNHALTED.THREAD": 10000015,
+          "CPU_CLK_UNHALTED.REF_TSC": 6000009,
+          "UOPS_DISPATCHED.PORT_0": 4000006,
+          "UOPS_DISPATCHED.PORT_1": 10000015,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ee0f": {
+          "CPU_CLK_UNHALTED.THREAD": 10000015,
+          "CPU_CLK_UNHALTED.REF_TSC": 6000009,
+          "UOPS_DISPATCHED.PORT_0": 10000015,
+          "UOPS_DISPATCHED.PORT_1": 16000024,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 2000003
+        },
+        "0x3bca7ed92": {
+          "CPU_CLK_UNHALTED.THREAD": 6000009,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ec55": {
+          "CPU_CLK_UNHALTED.THREAD": 4000006,
+          "CPU_CLK_UNHALTED.REF_TSC": 6000009,
+          "UOPS_DISPATCHED.PORT_0": 4000006,
+          "UOPS_DISPATCHED.PORT_1": 10000015,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e23d": {
+          "CPU_CLK_UNHALTED.THREAD": 4000006,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ee04": {
+          "CPU_CLK_UNHALTED.THREAD": 4000006,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 10000015,
+          "UOPS_DISPATCHED.PORT_1": 6000009,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e97e": {
+          "CPU_CLK_UNHALTED.THREAD": 2000003,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7d183": {
+          "CPU_CLK_UNHALTED.THREAD": 2000003,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7d3be": {
+          "CPU_CLK_UNHALTED.THREAD": 2000003,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e422": {
+          "CPU_CLK_UNHALTED.THREAD": 2000003,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e2e4": {
+          "CPU_CLK_UNHALTED.THREAD": 2000003,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e364": {
+          "CPU_CLK_UNHALTED.THREAD": 2000003,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e432": {
+          "CPU_CLK_UNHALTED.THREAD": 2000003,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca84383": {
+          "CPU_CLK_UNHALTED.THREAD": 2000003,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ee25": {
+          "CPU_CLK_UNHALTED.THREAD": 2000003,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 2000003,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ed9f": {
+          "CPU_CLK_UNHALTED.THREAD": 2000003,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7edd1": {
+          "CPU_CLK_UNHALTED.THREAD": 2000003,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 4000006,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7d0b1": {
+          "CPU_CLK_UNHALTED.THREAD": 0,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7d3cc": {
+          "CPU_CLK_UNHALTED.THREAD": 0,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 2000003,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7d3da": {
+          "CPU_CLK_UNHALTED.THREAD": 0,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e12a": {
+          "CPU_CLK_UNHALTED.THREAD": 0,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 2000003,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e2c9": {
+          "CPU_CLK_UNHALTED.THREAD": 0,
+          "CPU_CLK_UNHALTED.REF_TSC": 4000006,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e300": {
+          "CPU_CLK_UNHALTED.THREAD": 0,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ec8a": {
+          "CPU_CLK_UNHALTED.THREAD": 0,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 2000003,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7eca1": {
+          "CPU_CLK_UNHALTED.THREAD": 0,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ee0d": {
+          "CPU_CLK_UNHALTED.THREAD": 0,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 2000003,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        }
+      },
+      "aggregate": {
+        "CPU_CLK_UNHALTED.THREAD": 31274046911,
+        "CPU_CLK_UNHALTED.REF_TSC": 16546024819,
+        "UOPS_DISPATCHED.PORT_0": 25034037551,
+        "UOPS_DISPATCHED.PORT_1": 24928037392,
+        "EXE_ACTIVITY.BOUND_ON_LOADS": 1544002316
+      },
+      "net_slot_gap": 12586018879,
+      "mask_region_share": 0.11663753376767837
+    },
+    "eight.dll": {
+      "blocks": {
+        "0x3bca7e060": {
+          "CPU_CLK_UNHALTED.THREAD": 12458018687,
+          "CPU_CLK_UNHALTED.REF_TSC": 6796010194,
+          "UOPS_DISPATCHED.PORT_0": 12586018879,
+          "UOPS_DISPATCHED.PORT_1": 12578018867,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 52000078
+        },
+        "0x3bca7d600": {
+          "CPU_CLK_UNHALTED.THREAD": 8296012444,
+          "CPU_CLK_UNHALTED.REF_TSC": 4282006423,
+          "UOPS_DISPATCHED.PORT_0": 6372009558,
+          "UOPS_DISPATCHED.PORT_1": 6344009516,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 212000318
+        },
+        "0x3bca7dabd": {
+          "CPU_CLK_UNHALTED.THREAD": 1738002607,
+          "CPU_CLK_UNHALTED.REF_TSC": 878001317,
+          "UOPS_DISPATCHED.PORT_0": 870001305,
+          "UOPS_DISPATCHED.PORT_1": 946001419,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 24000036
+        },
+        "0x3bca7d83f": {
+          "CPU_CLK_UNHALTED.THREAD": 1372002058,
+          "CPU_CLK_UNHALTED.REF_TSC": 776001164,
+          "UOPS_DISPATCHED.PORT_0": 1004001506,
+          "UOPS_DISPATCHED.PORT_1": 864001296,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 16000024
+        },
+        "0x3bca7dc12": {
+          "CPU_CLK_UNHALTED.THREAD": 1164001746,
+          "CPU_CLK_UNHALTED.REF_TSC": 646000969,
+          "UOPS_DISPATCHED.PORT_0": 998001497,
+          "UOPS_DISPATCHED.PORT_1": 972001458,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 6000009
+        },
+        "0x3bca7df9d": {
+          "CPU_CLK_UNHALTED.THREAD": 928001392,
+          "CPU_CLK_UNHALTED.REF_TSC": 458000687,
+          "UOPS_DISPATCHED.PORT_0": 872001308,
+          "UOPS_DISPATCHED.PORT_1": 858001287,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 2000003
+        },
+        "0x3bca7ed04": {
+          "CPU_CLK_UNHALTED.THREAD": 600000900,
+          "CPU_CLK_UNHALTED.REF_TSC": 330000495,
+          "UOPS_DISPATCHED.PORT_0": 368000552,
+          "UOPS_DISPATCHED.PORT_1": 346000519,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 136000204
+        },
+        "0x3bca7e0a9": {
+          "CPU_CLK_UNHALTED.THREAD": 314000471,
+          "CPU_CLK_UNHALTED.REF_TSC": 178000267,
+          "UOPS_DISPATCHED.PORT_0": 346000519,
+          "UOPS_DISPATCHED.PORT_1": 358000537,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 2000003
+        },
+        "0x3bca7d9ff": {
+          "CPU_CLK_UNHALTED.THREAD": 310000465,
+          "CPU_CLK_UNHALTED.REF_TSC": 158000237,
+          "UOPS_DISPATCHED.PORT_0": 168000252,
+          "UOPS_DISPATCHED.PORT_1": 158000237,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 22000033
+        },
+        "0x3bca7ed2e": {
+          "CPU_CLK_UNHALTED.THREAD": 296000444,
+          "CPU_CLK_UNHALTED.REF_TSC": 146000219,
+          "UOPS_DISPATCHED.PORT_0": 168000252,
+          "UOPS_DISPATCHED.PORT_1": 164000246,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 16000024
+        },
+        "0x3bca7ed4c": {
+          "CPU_CLK_UNHALTED.THREAD": 166000249,
+          "CPU_CLK_UNHALTED.REF_TSC": 96000144,
+          "UOPS_DISPATCHED.PORT_0": 112000168,
+          "UOPS_DISPATCHED.PORT_1": 106000159,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 4000006
+        },
+        "0x3bca7e340": {
+          "CPU_CLK_UNHALTED.THREAD": 164000246,
+          "CPU_CLK_UNHALTED.REF_TSC": 76000114,
+          "UOPS_DISPATCHED.PORT_0": 30000045,
+          "UOPS_DISPATCHED.PORT_1": 48000072,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 28000042
+        },
+        "0x3bca7e03b": {
+          "CPU_CLK_UNHALTED.THREAD": 156000234,
+          "CPU_CLK_UNHALTED.REF_TSC": 112000168,
+          "UOPS_DISPATCHED.PORT_0": 162000243,
+          "UOPS_DISPATCHED.PORT_1": 218000327,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7d6e4": {
+          "CPU_CLK_UNHALTED.THREAD": 130000195,
+          "CPU_CLK_UNHALTED.REF_TSC": 88000132,
+          "UOPS_DISPATCHED.PORT_0": 116000174,
+          "UOPS_DISPATCHED.PORT_1": 142000213,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 2000003
+        },
+        "0x3bca7ecdd": {
+          "CPU_CLK_UNHALTED.THREAD": 130000195,
+          "CPU_CLK_UNHALTED.REF_TSC": 114000171,
+          "UOPS_DISPATCHED.PORT_0": 170000255,
+          "UOPS_DISPATCHED.PORT_1": 126000189,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 4000006
+        },
+        "0x3bca7e9bf": {
+          "CPU_CLK_UNHALTED.THREAD": 118000177,
+          "CPU_CLK_UNHALTED.REF_TSC": 66000099,
+          "UOPS_DISPATCHED.PORT_0": 20000030,
+          "UOPS_DISPATCHED.PORT_1": 6000009,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 16000024
+        },
+        "0x3bca7ed63": {
+          "CPU_CLK_UNHALTED.THREAD": 114000171,
+          "CPU_CLK_UNHALTED.REF_TSC": 44000066,
+          "UOPS_DISPATCHED.PORT_0": 72000108,
+          "UOPS_DISPATCHED.PORT_1": 46000069,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 6000009
+        },
+        "0x3bca7ed6e": {
+          "CPU_CLK_UNHALTED.THREAD": 88000132,
+          "CPU_CLK_UNHALTED.REF_TSC": 70000105,
+          "UOPS_DISPATCHED.PORT_0": 64000096,
+          "UOPS_DISPATCHED.PORT_1": 70000105,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 8000012
+        },
+        "0x3bca7d490": {
+          "CPU_CLK_UNHALTED.THREAD": 72000108,
+          "CPU_CLK_UNHALTED.REF_TSC": 42000063,
+          "UOPS_DISPATCHED.PORT_0": 30000045,
+          "UOPS_DISPATCHED.PORT_1": 36000054,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e272": {
+          "CPU_CLK_UNHALTED.THREAD": 72000108,
+          "CPU_CLK_UNHALTED.REF_TSC": 38000057,
+          "UOPS_DISPATCHED.PORT_0": 40000060,
+          "UOPS_DISPATCHED.PORT_1": 38000057,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ed84": {
+          "CPU_CLK_UNHALTED.THREAD": 68000102,
+          "CPU_CLK_UNHALTED.REF_TSC": 36000054,
+          "UOPS_DISPATCHED.PORT_0": 40000060,
+          "UOPS_DISPATCHED.PORT_1": 36000054,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 2000003
+        },
+        "0x3bca7d292": {
+          "CPU_CLK_UNHALTED.THREAD": 64000096,
+          "CPU_CLK_UNHALTED.REF_TSC": 32000048,
+          "UOPS_DISPATCHED.PORT_0": 36000054,
+          "UOPS_DISPATCHED.PORT_1": 42000063,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7d5cc": {
+          "CPU_CLK_UNHALTED.THREAD": 60000090,
+          "CPU_CLK_UNHALTED.REF_TSC": 32000048,
+          "UOPS_DISPATCHED.PORT_0": 46000069,
+          "UOPS_DISPATCHED.PORT_1": 38000057,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 4000006
+        },
+        "0x3bca7d660": {
+          "CPU_CLK_UNHALTED.THREAD": 54000081,
+          "CPU_CLK_UNHALTED.REF_TSC": 12000018,
+          "UOPS_DISPATCHED.PORT_0": 36000054,
+          "UOPS_DISPATCHED.PORT_1": 38000057,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ed5b": {
+          "CPU_CLK_UNHALTED.THREAD": 52000078,
+          "CPU_CLK_UNHALTED.REF_TSC": 22000033,
+          "UOPS_DISPATCHED.PORT_0": 26000039,
+          "UOPS_DISPATCHED.PORT_1": 34000051,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7eda8": {
+          "CPU_CLK_UNHALTED.THREAD": 50000075,
+          "CPU_CLK_UNHALTED.REF_TSC": 22000033,
+          "UOPS_DISPATCHED.PORT_0": 26000039,
+          "UOPS_DISPATCHED.PORT_1": 36000054,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ed23": {
+          "CPU_CLK_UNHALTED.THREAD": 46000069,
+          "CPU_CLK_UNHALTED.REF_TSC": 16000024,
+          "UOPS_DISPATCHED.PORT_0": 22000033,
+          "UOPS_DISPATCHED.PORT_1": 20000030,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 2000003
+        },
+        "0x3bca7ed43": {
+          "CPU_CLK_UNHALTED.THREAD": 42000063,
+          "CPU_CLK_UNHALTED.REF_TSC": 18000027,
+          "UOPS_DISPATCHED.PORT_0": 28000042,
+          "UOPS_DISPATCHED.PORT_1": 34000051,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 4000006
+        },
+        "0x3bca7e387": {
+          "CPU_CLK_UNHALTED.THREAD": 40000060,
+          "CPU_CLK_UNHALTED.REF_TSC": 28000042,
+          "UOPS_DISPATCHED.PORT_0": 22000033,
+          "UOPS_DISPATCHED.PORT_1": 38000057,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7edda": {
+          "CPU_CLK_UNHALTED.THREAD": 40000060,
+          "CPU_CLK_UNHALTED.REF_TSC": 24000036,
+          "UOPS_DISPATCHED.PORT_0": 34000051,
+          "UOPS_DISPATCHED.PORT_1": 18000027,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7d9f9": {
+          "CPU_CLK_UNHALTED.THREAD": 36000054,
+          "CPU_CLK_UNHALTED.REF_TSC": 20000030,
+          "UOPS_DISPATCHED.PORT_0": 14000021,
+          "UOPS_DISPATCHED.PORT_1": 20000030,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7d6b6": {
+          "CPU_CLK_UNHALTED.THREAD": 34000051,
+          "CPU_CLK_UNHALTED.REF_TSC": 18000027,
+          "UOPS_DISPATCHED.PORT_0": 24000036,
+          "UOPS_DISPATCHED.PORT_1": 28000042,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ed1a": {
+          "CPU_CLK_UNHALTED.THREAD": 32000048,
+          "CPU_CLK_UNHALTED.REF_TSC": 18000027,
+          "UOPS_DISPATCHED.PORT_0": 28000042,
+          "UOPS_DISPATCHED.PORT_1": 16000024,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7d56e": {
+          "CPU_CLK_UNHALTED.THREAD": 30000045,
+          "CPU_CLK_UNHALTED.REF_TSC": 20000030,
+          "UOPS_DISPATCHED.PORT_0": 48000072,
+          "UOPS_DISPATCHED.PORT_1": 30000045,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 2000003
+        },
+        "0x3bca7ecb0": {
+          "CPU_CLK_UNHALTED.THREAD": 30000045,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 14000021,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ee18": {
+          "CPU_CLK_UNHALTED.THREAD": 30000045,
+          "CPU_CLK_UNHALTED.REF_TSC": 30000045,
+          "UOPS_DISPATCHED.PORT_0": 18000027,
+          "UOPS_DISPATCHED.PORT_1": 12000018,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e143": {
+          "CPU_CLK_UNHALTED.THREAD": 28000042,
+          "CPU_CLK_UNHALTED.REF_TSC": 10000015,
+          "UOPS_DISPATCHED.PORT_0": 20000030,
+          "UOPS_DISPATCHED.PORT_1": 18000027,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e0ce": {
+          "CPU_CLK_UNHALTED.THREAD": 26000039,
+          "CPU_CLK_UNHALTED.REF_TSC": 14000021,
+          "UOPS_DISPATCHED.PORT_0": 28000042,
+          "UOPS_DISPATCHED.PORT_1": 30000045,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e103": {
+          "CPU_CLK_UNHALTED.THREAD": 24000036,
+          "CPU_CLK_UNHALTED.REF_TSC": 6000009,
+          "UOPS_DISPATCHED.PORT_0": 26000039,
+          "UOPS_DISPATCHED.PORT_1": 32000048,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ee0f": {
+          "CPU_CLK_UNHALTED.THREAD": 18000027,
+          "CPU_CLK_UNHALTED.REF_TSC": 12000018,
+          "UOPS_DISPATCHED.PORT_0": 8000012,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ed40": {
+          "CPU_CLK_UNHALTED.THREAD": 18000027,
+          "CPU_CLK_UNHALTED.REF_TSC": 16000024,
+          "UOPS_DISPATCHED.PORT_0": 12000018,
+          "UOPS_DISPATCHED.PORT_1": 10000015,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 2000003
+        },
+        "0x3bca7d6a8": {
+          "CPU_CLK_UNHALTED.THREAD": 14000021,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 12000018,
+          "UOPS_DISPATCHED.PORT_1": 8000012,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ee04": {
+          "CPU_CLK_UNHALTED.THREAD": 14000021,
+          "CPU_CLK_UNHALTED.REF_TSC": 6000009,
+          "UOPS_DISPATCHED.PORT_0": 10000015,
+          "UOPS_DISPATCHED.PORT_1": 16000024,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7edbb": {
+          "CPU_CLK_UNHALTED.THREAD": 14000021,
+          "CPU_CLK_UNHALTED.REF_TSC": 14000021,
+          "UOPS_DISPATCHED.PORT_0": 18000027,
+          "UOPS_DISPATCHED.PORT_1": 22000033,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 2000003
+        },
+        "0x3bca7edd1": {
+          "CPU_CLK_UNHALTED.THREAD": 12000018,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 4000006,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e0f3": {
+          "CPU_CLK_UNHALTED.THREAD": 10000015,
+          "CPU_CLK_UNHALTED.REF_TSC": 6000009,
+          "UOPS_DISPATCHED.PORT_0": 8000012,
+          "UOPS_DISPATCHED.PORT_1": 16000024,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e959": {
+          "CPU_CLK_UNHALTED.THREAD": 8000012,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 8000012,
+          "UOPS_DISPATCHED.PORT_1": 14000021,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7d183": {
+          "CPU_CLK_UNHALTED.THREAD": 6000009,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ec55": {
+          "CPU_CLK_UNHALTED.THREAD": 6000009,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 8000012,
+          "UOPS_DISPATCHED.PORT_1": 6000009,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7d3ed": {
+          "CPU_CLK_UNHALTED.THREAD": 6000009,
+          "CPU_CLK_UNHALTED.REF_TSC": 4000006,
+          "UOPS_DISPATCHED.PORT_0": 6000009,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e138": {
+          "CPU_CLK_UNHALTED.THREAD": 6000009,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 6000009,
+          "UOPS_DISPATCHED.PORT_1": 4000006,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e3f1": {
+          "CPU_CLK_UNHALTED.THREAD": 6000009,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 14000021,
+          "UOPS_DISPATCHED.PORT_1": 6000009,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7a700": {
+          "CPU_CLK_UNHALTED.THREAD": 6000009,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 8000012,
+          "UOPS_DISPATCHED.PORT_1": 8000012,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 2000003
+        },
+        "0x3bca7e2c9": {
+          "CPU_CLK_UNHALTED.THREAD": 4000006,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 8000012,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e2e4": {
+          "CPU_CLK_UNHALTED.THREAD": 4000006,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e300": {
+          "CPU_CLK_UNHALTED.THREAD": 4000006,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ed90": {
+          "CPU_CLK_UNHALTED.THREAD": 4000006,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca813ac": {
+          "CPU_CLK_UNHALTED.THREAD": 2000003,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca84383": {
+          "CPU_CLK_UNHALTED.THREAD": 2000003,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ec98": {
+          "CPU_CLK_UNHALTED.THREAD": 2000003,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 2000003,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7eca1": {
+          "CPU_CLK_UNHALTED.THREAD": 2000003,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ed92": {
+          "CPU_CLK_UNHALTED.THREAD": 2000003,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 2000003
+        },
+        "0x3bca7a3f9": {
+          "CPU_CLK_UNHALTED.THREAD": 2000003,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 2000003,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 2000003
+        },
+        "0x3bca7a39d": {
+          "CPU_CLK_UNHALTED.THREAD": 2000003,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7a6de": {
+          "CPU_CLK_UNHALTED.THREAD": 2000003,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e97e": {
+          "CPU_CLK_UNHALTED.THREAD": 0,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7d6d9": {
+          "CPU_CLK_UNHALTED.THREAD": 0,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 6000009,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e12a": {
+          "CPU_CLK_UNHALTED.THREAD": 0,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e2c1": {
+          "CPU_CLK_UNHALTED.THREAD": 0,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 2000003,
+          "UOPS_DISPATCHED.PORT_1": 4000006,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e42a": {
+          "CPU_CLK_UNHALTED.THREAD": 0,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7e9bb": {
+          "CPU_CLK_UNHALTED.THREAD": 0,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ec8a": {
+          "CPU_CLK_UNHALTED.THREAD": 0,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 2000003,
+          "UOPS_DISPATCHED.PORT_1": 4000006,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ee25": {
+          "CPU_CLK_UNHALTED.THREAD": 0,
+          "CPU_CLK_UNHALTED.REF_TSC": 0,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 2000003,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        },
+        "0x3bca7ed9f": {
+          "CPU_CLK_UNHALTED.THREAD": 0,
+          "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+          "UOPS_DISPATCHED.PORT_0": 0,
+          "UOPS_DISPATCHED.PORT_1": 0,
+          "EXE_ACTIVITY.BOUND_ON_LOADS": 0
+        }
+      },
+      "aggregate": {
+        "CPU_CLK_UNHALTED.THREAD": 29648044472,
+        "CPU_CLK_UNHALTED.REF_TSC": 15856023784,
+        "UOPS_DISPATCHED.PORT_0": 25244037866,
+        "UOPS_DISPATCHED.PORT_1": 25092037638,
+        "EXE_ACTIVITY.BOUND_ON_LOADS": 580000870
+      },
+      "net_slot_gap": 8960013440,
+      "mask_region_share": 0.15267857142857144
+    }
+  },
+  "confirmation": {
+    "0x3bca7e060": {
+      "CPU_CLK_UNHALTED.THREAD": 34208051312,
+      "CPU_CLK_UNHALTED.REF_TSC": 17644026466,
+      "UOPS_DISPATCHED.PORT_0": 34356051534,
+      "UOPS_DISPATCHED.PORT_1": 34208051312,
+      "UOPS_DISPATCHED.PORT_2_3_10": 44324066486,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 128000192,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 2640007920,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 30000090,
+      "INT_MISC.RECOVERY_CYCLES": 26000468
+    },
+    "0x3bca7d600": {
+      "CPU_CLK_UNHALTED.THREAD": 22398033597,
+      "CPU_CLK_UNHALTED.REF_TSC": 11390017085,
+      "UOPS_DISPATCHED.PORT_0": 17596026394,
+      "UOPS_DISPATCHED.PORT_1": 17440026160,
+      "UOPS_DISPATCHED.PORT_2_3_10": 30168045252,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 408000612,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 2624007872,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 20000060,
+      "INT_MISC.RECOVERY_CYCLES": 6000108
+    },
+    "0x3bca7dabd": {
+      "CPU_CLK_UNHALTED.THREAD": 4904007356,
+      "CPU_CLK_UNHALTED.REF_TSC": 2236003354,
+      "UOPS_DISPATCHED.PORT_0": 2440003660,
+      "UOPS_DISPATCHED.PORT_1": 2508003762,
+      "UOPS_DISPATCHED.PORT_2_3_10": 2052003078,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 56000084,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 96000288,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 12000036,
+      "INT_MISC.RECOVERY_CYCLES": 3000054
+    },
+    "0x3bca7d83f": {
+      "CPU_CLK_UNHALTED.THREAD": 3678005517,
+      "CPU_CLK_UNHALTED.REF_TSC": 1908002862,
+      "UOPS_DISPATCHED.PORT_0": 2624003936,
+      "UOPS_DISPATCHED.PORT_1": 2624003936,
+      "UOPS_DISPATCHED.PORT_2_3_10": 2220003330,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 60000090,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 170000510,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 4000012,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7dc12": {
+      "CPU_CLK_UNHALTED.THREAD": 3160004740,
+      "CPU_CLK_UNHALTED.REF_TSC": 1472002208,
+      "UOPS_DISPATCHED.PORT_0": 2760004140,
+      "UOPS_DISPATCHED.PORT_1": 2804004206,
+      "UOPS_DISPATCHED.PORT_2_3_10": 3312004968,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 8000012,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 106000318,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 3000054
+    },
+    "0x3bca7df9d": {
+      "CPU_CLK_UNHALTED.THREAD": 2396003594,
+      "CPU_CLK_UNHALTED.REF_TSC": 1270001905,
+      "UOPS_DISPATCHED.PORT_0": 2232003348,
+      "UOPS_DISPATCHED.PORT_1": 2164003246,
+      "UOPS_DISPATCHED.PORT_2_3_10": 2948004422,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 4000006,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 84000252,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 6000018,
+      "INT_MISC.RECOVERY_CYCLES": 1000018
+    },
+    "0x3bca7ed04": {
+      "CPU_CLK_UNHALTED.THREAD": 1422002133,
+      "CPU_CLK_UNHALTED.REF_TSC": 692001038,
+      "UOPS_DISPATCHED.PORT_0": 1008001512,
+      "UOPS_DISPATCHED.PORT_1": 864001296,
+      "UOPS_DISPATCHED.PORT_2_3_10": 880001320,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 212000318,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 1290003870,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 4000012,
+      "INT_MISC.RECOVERY_CYCLES": 38000684
+    },
+    "0x3bca7e0a9": {
+      "CPU_CLK_UNHALTED.THREAD": 900001350,
+      "CPU_CLK_UNHALTED.REF_TSC": 526000789,
+      "UOPS_DISPATCHED.PORT_0": 828001242,
+      "UOPS_DISPATCHED.PORT_1": 916001374,
+      "UOPS_DISPATCHED.PORT_2_3_10": 1300001950,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 4000006,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 36000108,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 34000612
+    },
+    "0x3bca7d9ff": {
+      "CPU_CLK_UNHALTED.THREAD": 884001326,
+      "CPU_CLK_UNHALTED.REF_TSC": 440000660,
+      "UOPS_DISPATCHED.PORT_0": 436000654,
+      "UOPS_DISPATCHED.PORT_1": 436000654,
+      "UOPS_DISPATCHED.PORT_2_3_10": 552000828,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 68000102,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 380001140,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 12000036,
+      "INT_MISC.RECOVERY_CYCLES": 52000936
+    },
+    "0x3bca7ed2e": {
+      "CPU_CLK_UNHALTED.THREAD": 824001236,
+      "CPU_CLK_UNHALTED.REF_TSC": 380000570,
+      "UOPS_DISPATCHED.PORT_0": 512000768,
+      "UOPS_DISPATCHED.PORT_1": 512000768,
+      "UOPS_DISPATCHED.PORT_2_3_10": 540000810,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 20000030,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 734002202,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 4000012,
+      "INT_MISC.RECOVERY_CYCLES": 19000342
+    },
+    "0x3bca7ed4c": {
+      "CPU_CLK_UNHALTED.THREAD": 520000780,
+      "CPU_CLK_UNHALTED.REF_TSC": 252000378,
+      "UOPS_DISPATCHED.PORT_0": 348000522,
+      "UOPS_DISPATCHED.PORT_1": 384000576,
+      "UOPS_DISPATCHED.PORT_2_3_10": 312000468,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 24000036,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 484001452,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 2000006,
+      "INT_MISC.RECOVERY_CYCLES": 13000234
+    },
+    "0x3bca7e03b": {
+      "CPU_CLK_UNHALTED.THREAD": 510000765,
+      "CPU_CLK_UNHALTED.REF_TSC": 270000405,
+      "UOPS_DISPATCHED.PORT_0": 564000846,
+      "UOPS_DISPATCHED.PORT_1": 520000780,
+      "UOPS_DISPATCHED.PORT_2_3_10": 688001032,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 8000012,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 28000084,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7ecdd": {
+      "CPU_CLK_UNHALTED.THREAD": 486000729,
+      "CPU_CLK_UNHALTED.REF_TSC": 280000420,
+      "UOPS_DISPATCHED.PORT_0": 416000624,
+      "UOPS_DISPATCHED.PORT_1": 368000552,
+      "UOPS_DISPATCHED.PORT_2_3_10": 348000522,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 4000006,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 422001266,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 2000006,
+      "INT_MISC.RECOVERY_CYCLES": 3000054
+    },
+    "0x3bca7d6e4": {
+      "CPU_CLK_UNHALTED.THREAD": 464000696,
+      "CPU_CLK_UNHALTED.REF_TSC": 236000354,
+      "UOPS_DISPATCHED.PORT_0": 372000558,
+      "UOPS_DISPATCHED.PORT_1": 376000564,
+      "UOPS_DISPATCHED.PORT_2_3_10": 140000210,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 14000042,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7e340": {
+      "CPU_CLK_UNHALTED.THREAD": 364000546,
+      "CPU_CLK_UNHALTED.REF_TSC": 202000303,
+      "UOPS_DISPATCHED.PORT_0": 96000144,
+      "UOPS_DISPATCHED.PORT_1": 88000132,
+      "UOPS_DISPATCHED.PORT_2_3_10": 412000618,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 52000078,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 174000522,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 6000018,
+      "INT_MISC.RECOVERY_CYCLES": 11000198
+    },
+    "0x3bca7ed63": {
+      "CPU_CLK_UNHALTED.THREAD": 328000492,
+      "CPU_CLK_UNHALTED.REF_TSC": 152000228,
+      "UOPS_DISPATCHED.PORT_0": 228000342,
+      "UOPS_DISPATCHED.PORT_1": 168000252,
+      "UOPS_DISPATCHED.PORT_2_3_10": 204000306,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 12000018,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 288000864,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 4000072
+    },
+    "0x3bca7ed6e": {
+      "CPU_CLK_UNHALTED.THREAD": 328000492,
+      "CPU_CLK_UNHALTED.REF_TSC": 172000258,
+      "UOPS_DISPATCHED.PORT_0": 220000330,
+      "UOPS_DISPATCHED.PORT_1": 228000342,
+      "UOPS_DISPATCHED.PORT_2_3_10": 292000438,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 12000018,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 354001062,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 11000198
+    },
+    "0x3bca7e9bf": {
+      "CPU_CLK_UNHALTED.THREAD": 278000417,
+      "CPU_CLK_UNHALTED.REF_TSC": 158000237,
+      "UOPS_DISPATCHED.PORT_0": 36000054,
+      "UOPS_DISPATCHED.PORT_1": 32000048,
+      "UOPS_DISPATCHED.PORT_2_3_10": 40000060,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 76000114,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 110000330,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 58000174,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7d490": {
+      "CPU_CLK_UNHALTED.THREAD": 204000306,
+      "CPU_CLK_UNHALTED.REF_TSC": 90000135,
+      "UOPS_DISPATCHED.PORT_0": 88000132,
+      "UOPS_DISPATCHED.PORT_1": 160000240,
+      "UOPS_DISPATCHED.PORT_2_3_10": 144000216,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 8000012,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 366001098,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 16000288
+    },
+    "0x3bca7d5cc": {
+      "CPU_CLK_UNHALTED.THREAD": 196000294,
+      "CPU_CLK_UNHALTED.REF_TSC": 116000174,
+      "UOPS_DISPATCHED.PORT_0": 132000198,
+      "UOPS_DISPATCHED.PORT_1": 156000234,
+      "UOPS_DISPATCHED.PORT_2_3_10": 208000312,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 4000006,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 380001140,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 4000072
+    },
+    "0x3bca7ed84": {
+      "CPU_CLK_UNHALTED.THREAD": 174000261,
+      "CPU_CLK_UNHALTED.REF_TSC": 94000141,
+      "UOPS_DISPATCHED.PORT_0": 96000144,
+      "UOPS_DISPATCHED.PORT_1": 72000108,
+      "UOPS_DISPATCHED.PORT_2_3_10": 104000156,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 4000006,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 166000498,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 2000006,
+      "INT_MISC.RECOVERY_CYCLES": 2000036
+    },
+    "0x3bca7e272": {
+      "CPU_CLK_UNHALTED.THREAD": 164000246,
+      "CPU_CLK_UNHALTED.REF_TSC": 68000102,
+      "UOPS_DISPATCHED.PORT_0": 136000204,
+      "UOPS_DISPATCHED.PORT_1": 148000222,
+      "UOPS_DISPATCHED.PORT_2_3_10": 232000348,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 4000006,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 272000816,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 18000324
+    },
+    "0x3bca7d292": {
+      "CPU_CLK_UNHALTED.THREAD": 158000237,
+      "CPU_CLK_UNHALTED.REF_TSC": 82000123,
+      "UOPS_DISPATCHED.PORT_0": 160000240,
+      "UOPS_DISPATCHED.PORT_1": 92000138,
+      "UOPS_DISPATCHED.PORT_2_3_10": 88000132,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 146000438,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 22000396
+    },
+    "0x3bca7ed5b": {
+      "CPU_CLK_UNHALTED.THREAD": 140000210,
+      "CPU_CLK_UNHALTED.REF_TSC": 68000102,
+      "UOPS_DISPATCHED.PORT_0": 96000144,
+      "UOPS_DISPATCHED.PORT_1": 80000120,
+      "UOPS_DISPATCHED.PORT_2_3_10": 112000168,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 134000402,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 1000018
+    },
+    "0x3bca7eda8": {
+      "CPU_CLK_UNHALTED.THREAD": 138000207,
+      "CPU_CLK_UNHALTED.REF_TSC": 74000111,
+      "UOPS_DISPATCHED.PORT_0": 88000132,
+      "UOPS_DISPATCHED.PORT_1": 84000126,
+      "UOPS_DISPATCHED.PORT_2_3_10": 100000150,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 8000012,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 154000462,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 2000036
+    },
+    "0x3bca7d56e": {
+      "CPU_CLK_UNHALTED.THREAD": 136000204,
+      "CPU_CLK_UNHALTED.REF_TSC": 42000063,
+      "UOPS_DISPATCHED.PORT_0": 144000216,
+      "UOPS_DISPATCHED.PORT_1": 144000216,
+      "UOPS_DISPATCHED.PORT_2_3_10": 168000252,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 12000018,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 164000492,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 18000324
+    },
+    "0x3bca7edda": {
+      "CPU_CLK_UNHALTED.THREAD": 114000171,
+      "CPU_CLK_UNHALTED.REF_TSC": 48000072,
+      "UOPS_DISPATCHED.PORT_0": 96000144,
+      "UOPS_DISPATCHED.PORT_1": 60000090,
+      "UOPS_DISPATCHED.PORT_2_3_10": 76000114,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 4000006,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 148000444,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7d9f9": {
+      "CPU_CLK_UNHALTED.THREAD": 104000156,
+      "CPU_CLK_UNHALTED.REF_TSC": 66000099,
+      "UOPS_DISPATCHED.PORT_0": 24000036,
+      "UOPS_DISPATCHED.PORT_1": 20000030,
+      "UOPS_DISPATCHED.PORT_2_3_10": 16000024,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 4000006,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 4000012,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7d660": {
+      "CPU_CLK_UNHALTED.THREAD": 94000141,
+      "CPU_CLK_UNHALTED.REF_TSC": 58000087,
+      "UOPS_DISPATCHED.PORT_0": 56000084,
+      "UOPS_DISPATCHED.PORT_1": 92000138,
+      "UOPS_DISPATCHED.PORT_2_3_10": 12000018,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 0,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7ed1a": {
+      "CPU_CLK_UNHALTED.THREAD": 94000141,
+      "CPU_CLK_UNHALTED.REF_TSC": 34000051,
+      "UOPS_DISPATCHED.PORT_0": 32000048,
+      "UOPS_DISPATCHED.PORT_1": 52000078,
+      "UOPS_DISPATCHED.PORT_2_3_10": 56000084,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 4000006,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 72000216,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7ed43": {
+      "CPU_CLK_UNHALTED.THREAD": 92000138,
+      "CPU_CLK_UNHALTED.REF_TSC": 42000063,
+      "UOPS_DISPATCHED.PORT_0": 36000054,
+      "UOPS_DISPATCHED.PORT_1": 56000084,
+      "UOPS_DISPATCHED.PORT_2_3_10": 72000108,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 4000006,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 106000318,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7ed23": {
+      "CPU_CLK_UNHALTED.THREAD": 88000132,
+      "CPU_CLK_UNHALTED.REF_TSC": 66000099,
+      "UOPS_DISPATCHED.PORT_0": 56000084,
+      "UOPS_DISPATCHED.PORT_1": 44000066,
+      "UOPS_DISPATCHED.PORT_2_3_10": 64000096,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 8000012,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 92000276,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7d6b6": {
+      "CPU_CLK_UNHALTED.THREAD": 84000126,
+      "CPU_CLK_UNHALTED.REF_TSC": 26000039,
+      "UOPS_DISPATCHED.PORT_0": 48000072,
+      "UOPS_DISPATCHED.PORT_1": 68000102,
+      "UOPS_DISPATCHED.PORT_2_3_10": 8000012,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 0,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7e387": {
+      "CPU_CLK_UNHALTED.THREAD": 82000123,
+      "CPU_CLK_UNHALTED.REF_TSC": 32000048,
+      "UOPS_DISPATCHED.PORT_0": 80000120,
+      "UOPS_DISPATCHED.PORT_1": 112000168,
+      "UOPS_DISPATCHED.PORT_2_3_10": 80000120,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 78000234,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 24000432
+    },
+    "0x3bca7e0ce": {
+      "CPU_CLK_UNHALTED.THREAD": 80000120,
+      "CPU_CLK_UNHALTED.REF_TSC": 30000045,
+      "UOPS_DISPATCHED.PORT_0": 68000102,
+      "UOPS_DISPATCHED.PORT_1": 76000114,
+      "UOPS_DISPATCHED.PORT_2_3_10": 108000162,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 6000018,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 12000216
+    },
+    "0x3bca7ed40": {
+      "CPU_CLK_UNHALTED.THREAD": 74000111,
+      "CPU_CLK_UNHALTED.REF_TSC": 46000069,
+      "UOPS_DISPATCHED.PORT_0": 36000054,
+      "UOPS_DISPATCHED.PORT_1": 64000096,
+      "UOPS_DISPATCHED.PORT_2_3_10": 32000048,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 78000234,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7ee18": {
+      "CPU_CLK_UNHALTED.THREAD": 74000111,
+      "CPU_CLK_UNHALTED.REF_TSC": 62000093,
+      "UOPS_DISPATCHED.PORT_0": 68000102,
+      "UOPS_DISPATCHED.PORT_1": 64000096,
+      "UOPS_DISPATCHED.PORT_2_3_10": 36000054,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 90000270,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7e143": {
+      "CPU_CLK_UNHALTED.THREAD": 72000108,
+      "CPU_CLK_UNHALTED.REF_TSC": 28000042,
+      "UOPS_DISPATCHED.PORT_0": 36000054,
+      "UOPS_DISPATCHED.PORT_1": 40000060,
+      "UOPS_DISPATCHED.PORT_2_3_10": 36000054,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 2000006,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7e103": {
+      "CPU_CLK_UNHALTED.THREAD": 64000096,
+      "CPU_CLK_UNHALTED.REF_TSC": 34000051,
+      "UOPS_DISPATCHED.PORT_0": 60000090,
+      "UOPS_DISPATCHED.PORT_1": 48000072,
+      "UOPS_DISPATCHED.PORT_2_3_10": 76000114,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 28000084,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 25000450
+    },
+    "0x3bca7edbb": {
+      "CPU_CLK_UNHALTED.THREAD": 62000093,
+      "CPU_CLK_UNHALTED.REF_TSC": 24000036,
+      "UOPS_DISPATCHED.PORT_0": 28000042,
+      "UOPS_DISPATCHED.PORT_1": 40000060,
+      "UOPS_DISPATCHED.PORT_2_3_10": 24000036,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 40000120,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 2000006,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7d3ed": {
+      "CPU_CLK_UNHALTED.THREAD": 50000075,
+      "CPU_CLK_UNHALTED.REF_TSC": 34000051,
+      "UOPS_DISPATCHED.PORT_0": 8000012,
+      "UOPS_DISPATCHED.PORT_1": 8000012,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 112000336,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 13000234
+    },
+    "0x3bca7ee0f": {
+      "CPU_CLK_UNHALTED.THREAD": 50000075,
+      "CPU_CLK_UNHALTED.REF_TSC": 30000045,
+      "UOPS_DISPATCHED.PORT_0": 40000060,
+      "UOPS_DISPATCHED.PORT_1": 44000066,
+      "UOPS_DISPATCHED.PORT_2_3_10": 48000072,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 34000102,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7e0f3": {
+      "CPU_CLK_UNHALTED.THREAD": 42000063,
+      "CPU_CLK_UNHALTED.REF_TSC": 16000024,
+      "UOPS_DISPATCHED.PORT_0": 12000018,
+      "UOPS_DISPATCHED.PORT_1": 16000024,
+      "UOPS_DISPATCHED.PORT_2_3_10": 64000096,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 10000030,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 16000288
+    },
+    "0x3bca7e138": {
+      "CPU_CLK_UNHALTED.THREAD": 26000039,
+      "CPU_CLK_UNHALTED.REF_TSC": 12000018,
+      "UOPS_DISPATCHED.PORT_0": 20000030,
+      "UOPS_DISPATCHED.PORT_1": 8000012,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 0,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7d6a8": {
+      "CPU_CLK_UNHALTED.THREAD": 24000036,
+      "CPU_CLK_UNHALTED.REF_TSC": 16000024,
+      "UOPS_DISPATCHED.PORT_0": 16000024,
+      "UOPS_DISPATCHED.PORT_1": 12000018,
+      "UOPS_DISPATCHED.PORT_2_3_10": 4000006,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 0,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7ecb0": {
+      "CPU_CLK_UNHALTED.THREAD": 24000036,
+      "CPU_CLK_UNHALTED.REF_TSC": 12000018,
+      "UOPS_DISPATCHED.PORT_0": 20000030,
+      "UOPS_DISPATCHED.PORT_1": 12000018,
+      "UOPS_DISPATCHED.PORT_2_3_10": 32000048,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 50000150,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 5000090
+    },
+    "0x3bca7e959": {
+      "CPU_CLK_UNHALTED.THREAD": 20000030,
+      "CPU_CLK_UNHALTED.REF_TSC": 6000009,
+      "UOPS_DISPATCHED.PORT_0": 16000024,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 36000108,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7e2c9": {
+      "CPU_CLK_UNHALTED.THREAD": 18000027,
+      "CPU_CLK_UNHALTED.REF_TSC": 6000009,
+      "UOPS_DISPATCHED.PORT_0": 12000018,
+      "UOPS_DISPATCHED.PORT_1": 12000018,
+      "UOPS_DISPATCHED.PORT_2_3_10": 20000030,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 8000024,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7e3f1": {
+      "CPU_CLK_UNHALTED.THREAD": 18000027,
+      "CPU_CLK_UNHALTED.REF_TSC": 4000006,
+      "UOPS_DISPATCHED.PORT_0": 20000030,
+      "UOPS_DISPATCHED.PORT_1": 32000048,
+      "UOPS_DISPATCHED.PORT_2_3_10": 8000012,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 50000150,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 4000072
+    },
+    "0x3bca7ec55": {
+      "CPU_CLK_UNHALTED.THREAD": 18000027,
+      "CPU_CLK_UNHALTED.REF_TSC": 6000009,
+      "UOPS_DISPATCHED.PORT_0": 16000024,
+      "UOPS_DISPATCHED.PORT_1": 24000036,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 28000084,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 2000036
+    },
+    "0x3bca7ee04": {
+      "CPU_CLK_UNHALTED.THREAD": 16000024,
+      "CPU_CLK_UNHALTED.REF_TSC": 14000021,
+      "UOPS_DISPATCHED.PORT_0": 12000018,
+      "UOPS_DISPATCHED.PORT_1": 20000030,
+      "UOPS_DISPATCHED.PORT_2_3_10": 32000048,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 28000084,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 2000036
+    },
+    "0x3bca7edd1": {
+      "CPU_CLK_UNHALTED.THREAD": 14000021,
+      "CPU_CLK_UNHALTED.REF_TSC": 6000009,
+      "UOPS_DISPATCHED.PORT_0": 32000048,
+      "UOPS_DISPATCHED.PORT_1": 32000048,
+      "UOPS_DISPATCHED.PORT_2_3_10": 8000012,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 22000066,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7a700": {
+      "CPU_CLK_UNHALTED.THREAD": 12000018,
+      "CPU_CLK_UNHALTED.REF_TSC": 4000006,
+      "UOPS_DISPATCHED.PORT_0": 4000006,
+      "UOPS_DISPATCHED.PORT_1": 4000006,
+      "UOPS_DISPATCHED.PORT_2_3_10": 28000042,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 8000024,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7e300": {
+      "CPU_CLK_UNHALTED.THREAD": 12000018,
+      "CPU_CLK_UNHALTED.REF_TSC": 6000009,
+      "UOPS_DISPATCHED.PORT_0": 4000006,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 4000006,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 14000042,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 2000036
+    },
+    "0x3bca7e2c1": {
+      "CPU_CLK_UNHALTED.THREAD": 10000015,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 8000012,
+      "UOPS_DISPATCHED.PORT_2_3_10": 8000012,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 2000006,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7ed9f": {
+      "CPU_CLK_UNHALTED.THREAD": 10000015,
+      "CPU_CLK_UNHALTED.REF_TSC": 8000012,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 4000012,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7a090": {
+      "CPU_CLK_UNHALTED.THREAD": 8000012,
+      "CPU_CLK_UNHALTED.REF_TSC": 4000006,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 26000078,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7ec98": {
+      "CPU_CLK_UNHALTED.THREAD": 6000009,
+      "CPU_CLK_UNHALTED.REF_TSC": 6000009,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 4000006,
+      "UOPS_DISPATCHED.PORT_2_3_10": 12000018,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 4000012,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7ed92": {
+      "CPU_CLK_UNHALTED.THREAD": 6000009,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 4000006,
+      "UOPS_DISPATCHED.PORT_2_3_10": 4000006,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 12000036,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 1000018
+    },
+    "0x3bca7ee25": {
+      "CPU_CLK_UNHALTED.THREAD": 6000009,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 4000012,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7e422": {
+      "CPU_CLK_UNHALTED.THREAD": 4000006,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 4000006,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 2000006,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7e437": {
+      "CPU_CLK_UNHALTED.THREAD": 4000006,
+      "CPU_CLK_UNHALTED.REF_TSC": 4000006,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 0,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 1000018
+    },
+    "0x3bca7e97e": {
+      "CPU_CLK_UNHALTED.THREAD": 4000006,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 4000006,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 4000006,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 8000024,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca813ac": {
+      "CPU_CLK_UNHALTED.THREAD": 4000006,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 0,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7a3f9": {
+      "CPU_CLK_UNHALTED.THREAD": 2000003,
+      "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 4000006,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 10000030,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7d183": {
+      "CPU_CLK_UNHALTED.THREAD": 2000003,
+      "CPU_CLK_UNHALTED.REF_TSC": 4000006,
+      "UOPS_DISPATCHED.PORT_0": 4000006,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 10000030,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7d6d9": {
+      "CPU_CLK_UNHALTED.THREAD": 2000003,
+      "CPU_CLK_UNHALTED.REF_TSC": 4000006,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 4000006,
+      "UOPS_DISPATCHED.PORT_2_3_10": 4000006,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 4000006,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 2000006,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7e12a": {
+      "CPU_CLK_UNHALTED.THREAD": 2000003,
+      "CPU_CLK_UNHALTED.REF_TSC": 4000006,
+      "UOPS_DISPATCHED.PORT_0": 8000012,
+      "UOPS_DISPATCHED.PORT_1": 4000006,
+      "UOPS_DISPATCHED.PORT_2_3_10": 4000006,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 2000006,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7e2e4": {
+      "CPU_CLK_UNHALTED.THREAD": 2000003,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 0,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7e42a": {
+      "CPU_CLK_UNHALTED.THREAD": 2000003,
+      "CPU_CLK_UNHALTED.REF_TSC": 6000009,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 2000006,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7ec31": {
+      "CPU_CLK_UNHALTED.THREAD": 2000003,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 0,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7ec8a": {
+      "CPU_CLK_UNHALTED.THREAD": 2000003,
+      "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 4000006,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 2000006,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 1000018
+    },
+    "0x3bca7eca1": {
+      "CPU_CLK_UNHALTED.THREAD": 2000003,
+      "CPU_CLK_UNHALTED.REF_TSC": 2000003,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 4000012,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7ed90": {
+      "CPU_CLK_UNHALTED.THREAD": 2000003,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 4000006,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 4000006,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 4000012,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 1000018
+    },
+    "0x3bca7a76d": {
+      "CPU_CLK_UNHALTED.THREAD": 0,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 2000006,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7a7d4": {
+      "CPU_CLK_UNHALTED.THREAD": 0,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 2000006,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7cf40": {
+      "CPU_CLK_UNHALTED.THREAD": 0,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 2000006,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7e2d5": {
+      "CPU_CLK_UNHALTED.THREAD": 0,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 2000006,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7e2fa": {
+      "CPU_CLK_UNHALTED.THREAD": 0,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 2000006,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7e364": {
+      "CPU_CLK_UNHALTED.THREAD": 0,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 4000006,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 0,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7e377": {
+      "CPU_CLK_UNHALTED.THREAD": 0,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 8000012,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 4000006,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 2000006,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7e432": {
+      "CPU_CLK_UNHALTED.THREAD": 0,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 4000006,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 0,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7e973": {
+      "CPU_CLK_UNHALTED.THREAD": 0,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 4000006,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 0,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7e99f": {
+      "CPU_CLK_UNHALTED.THREAD": 0,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 10000030,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca7e9bb": {
+      "CPU_CLK_UNHALTED.THREAD": 0,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 4000012,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca813b7": {
+      "CPU_CLK_UNHALTED.THREAD": 0,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 2000006,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca84383": {
+      "CPU_CLK_UNHALTED.THREAD": 0,
+      "CPU_CLK_UNHALTED.REF_TSC": 4000006,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 12000036,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    },
+    "0x3bca85ebf": {
+      "CPU_CLK_UNHALTED.THREAD": 0,
+      "CPU_CLK_UNHALTED.REF_TSC": 0,
+      "UOPS_DISPATCHED.PORT_0": 0,
+      "UOPS_DISPATCHED.PORT_1": 0,
+      "UOPS_DISPATCHED.PORT_2_3_10": 0,
+      "EXE_ACTIVITY.BOUND_ON_LOADS": 0,
+      "IDQ_UOPS_NOT_DELIVERED.CORE": 2000006,
+      "EXE_ACTIVITY.EXE_BOUND_0_PORTS": 0,
+      "INT_MISC.RECOVERY_CYCLES": 0
+    }
+  },
+  "qk_control": {
+    "description": "Only pragma GCC unroll 2 or 4 on full QK feature loop. Same accumulator order, bitwise output checked each trial. Six warmups and 84 balanced measurements per mode; prepacked native DLL call.",
+    "times_ms": {
+      "current": [
+        17.5487,
+        16.8124,
+        18.2555,
+        15.927,
+        15.8996,
+        15.2957,
+        15.3335,
+        15.1798,
+        15.7102,
+        15.1205,
+        15.6508,
+        16.9338,
+        17.3005,
+        16.4085,
+        16.7252,
+        15.6138,
+        16.0973,
+        17.0126,
+        16.259,
+        15.7398,
+        18.0658,
+        16.5172,
+        17.7472,
+        16.4581,
+        16.2322,
+        16.0308,
+        15.8756,
+        15.5567,
+        15.9144,
+        16.2818,
+        17.1976,
+        17.6033,
+        16.4835,
+        15.537,
+        15.5365,
+        17.1959,
+        17.9953,
+        16.5543,
+        17.6934,
+        15.6068,
+        15.339,
+        15.4337,
+        15.3017,
+        15.7078,
+        16.8019,
+        15.6946,
+        15.5271,
+        19.5124,
+        19.2964,
+        17.116,
+        18.4307,
+        17.0848,
+        17.2409,
+        15.7235,
+        19.4234,
+        16.1199,
+        15.7115,
+        15.2761,
+        17.6137,
+        18.7441,
+        17.407,
+        16.3228,
+        15.4141,
+        17.3942,
+        15.4495,
+        15.9022,
+        15.9527,
+        17.2846,
+        15.5913,
+        15.6009,
+        15.634,
+        15.38,
+        15.414,
+        15.2769,
+        15.2726,
+        15.5231,
+        15.3917,
+        15.8335,
+        15.8087,
+        16.0688,
+        15.5217,
+        15.1907,
+        40.9364,
+        17.673
+      ],
+      "unroll2": [
+        17.0231,
+        17.5013,
+        17.3253,
+        16.7813,
+        15.727,
+        15.6979,
+        15.3895,
+        16.6078,
+        15.7518,
+        15.5757,
+        16.0325,
+        17.5591,
+        16.5884,
+        16.5145,
+        16.6335,
+        16.7174,
+        15.8998,
+        19.9862,
+        17.0019,
+        16.8327,
+        19.0058,
+        17.7442,
+        17.1379,
+        16.182,
+        15.8566,
+        15.6771,
+        15.4643,
+        16.3399,
+        16.8116,
+        17.4199,
+        30.1772,
+        17.1298,
+        17.7588,
+        15.9637,
+        15.8136,
+        15.5191,
+        17.1131,
+        19.2075,
+        17.4455,
+        16.8686,
+        15.5515,
+        15.3788,
+        15.5262,
+        15.373,
+        15.9005,
+        16.3001,
+        16.1311,
+        15.5983,
+        18.2937,
+        18.4954,
+        18.2319,
+        17.6008,
+        17.3163,
+        15.7962,
+        17.4598,
+        15.7523,
+        15.7161,
+        15.3707,
+        18.4751,
+        20.3596,
+        17.5643,
+        16.085,
+        15.7596,
+        15.7799,
+        15.6409,
+        16.0489,
+        15.8578,
+        15.4727,
+        16.5751,
+        15.6182,
+        16.1715,
+        15.6341,
+        15.6872,
+        15.7517,
+        15.5919,
+        15.6516,
+        15.8364,
+        15.6127,
+        16.8234,
+        15.7207,
+        16.0203,
+        15.5712,
+        22.0243,
+        21.0085
+      ],
+      "unroll4": [
+        18.45,
+        17.9025,
+        18.0773,
+        18.0238,
+        16.9438,
+        16.4995,
+        16.2461,
+        24.6291,
+        16.8621,
+        16.2182,
+        16.439,
+        16.6919,
+        17.4612,
+        18.0988,
+        18.5893,
+        17.1646,
+        16.8241,
+        16.6416,
+        16.9225,
+        16.8197,
+        18.0632,
+        18.2779,
+        18.4417,
+        17.6187,
+        16.7361,
+        16.5418,
+        17.257,
+        16.8265,
+        16.4099,
+        17.2333,
+        19.0141,
+        18.3301,
+        16.8142,
+        16.5557,
+        16.4435,
+        16.5528,
+        19.3958,
+        19.2386,
+        18.8468,
+        17.0451,
+        16.4327,
+        16.4152,
+        16.357,
+        17.2189,
+        16.406,
+        17.4815,
+        16.729,
+        16.4035,
+        18.7731,
+        18.6318,
+        19.3754,
+        18.2418,
+        18.2566,
+        17.4053,
+        17.4194,
+        16.8017,
+        16.4196,
+        16.1685,
+        17.5605,
+        18.8089,
+        17.7715,
+        16.8249,
+        16.6271,
+        16.8231,
+        16.5431,
+        16.4001,
+        17.0914,
+        16.5586,
+        16.3479,
+        16.2153,
+        17.1621,
+        16.7764,
+        16.3153,
+        17.7425,
+        16.3499,
+        16.5216,
+        16.3486,
+        16.5013,
+        17.1625,
+        16.7196,
+        16.3841,
+        16.1551,
+        16.8665,
+        29.4538
+      ]
+    }
+  },
+  "full_qk_inner_iterations_per_call": 4177920
+}

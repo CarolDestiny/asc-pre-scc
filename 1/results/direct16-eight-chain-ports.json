@@ -1,0 +1,44 @@
+{
+  "cpu": 2,
+  "shape": [
+    1,
+    1,
+    2048,
+    2048,
+    64,
+    64
+  ],
+  "mask": "boolean+causal",
+  "seed": 102,
+  "repeats": 400,
+  "base_mode": 4,
+  "eight_mode": 7,
+  "modules": {
+    "base4.dll": {
+      "events": {
+        "CPU_CLK_UNHALTED.THREAD": 31274046911,
+        "CPU_CLK_UNHALTED.REF_TSC": 16546024819,
+        "UOPS_DISPATCHED.PORT_0": 25034037551,
+        "UOPS_DISPATCHED.PORT_1": 24928037392,
+        "EXE_ACTIVITY.BOUND_ON_LOADS": 1544002316
+      },
+      "cycles_per_call": 78185117.2775,
+      "port0": 0.8004732365543262,
+      "port1": 0.7970838396111786,
+      "load_stalls_per_cycle": 0.049370083775660295
+    },
+    "eight.dll": {
+      "events": {
+        "CPU_CLK_UNHALTED.THREAD": 29648044472,
+        "CPU_CLK_UNHALTED.REF_TSC": 15856023784,
+        "UOPS_DISPATCHED.PORT_0": 25244037866,
+        "UOPS_DISPATCHED.PORT_1": 25092037638,
+        "EXE_ACTIVITY.BOUND_ON_LOADS": 580000870
+      },
+      "cycles_per_call": 74120111.18,
+      "port0": 0.8514570966001079,
+      "port1": 0.8463302752293578,
+      "load_stalls_per_cycle": 0.01956287101996762
+    }
+  }
+}
