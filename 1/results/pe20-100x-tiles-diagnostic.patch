@@ -1,0 +1,78 @@
+--- a/1/pe_tiles.inc
++++ b/1/pe_tiles.inc
+@@ -108,9 +108,9 @@
+     using namespace pe_tiles;
+     try {
+         if (timing_optional) std::fill_n(timing_optional, 3, 0.0);
+-        if (length != 2048 || !q || !k || !v || !mask || !out || !(std::fabs(scale) <= 10)) return 0;
++        if (length != 20480 || !q || !k || !v || !mask || !out || !(std::fabs(scale) <= 10)) return 0;
+         // Broadcast or non-overlapping byte rows (either direction), unit key stride.
+-        constexpr ptrdiff_t max_stride = (PTRDIFF_MAX - 2047) / 2047;
++        constexpr ptrdiff_t max_stride = (PTRDIFF_MAX - (20480-1)) / (20480-1);
+         if ((row_stride && row_stride > -length && row_stride < length) ||
+             row_stride > max_stride || row_stride < -max_stride) return 0;
+         LONGLONG started = 0, planned = 0, completed = 0;
+--- a/1/candidate.py
++++ b/1/candidate.py
+@@ -50,7 +50,7 @@
+ 
+ def _tile_dispatch(q, k, v, mask, causal, factor, output):
+     if (not causal or mask is None or mask.dtype != np.bool_ or mask.strides[-1] != 1
+-            or q.shape != (1, 1, 2048, 64) or k.shape != q.shape or v.shape != q.shape
++            or q.shape != (1, 1, 20480, 64) or k.shape != q.shape or v.shape != q.shape
+             or not all(a.flags.c_contiguous for a in (q, k, v))):
+         return False
+     rc = _tile_library().pe_tile_square(q.ctypes.data, k.ctypes.data, v.ctypes.data,
+--- a/1/bench_pe_100x.py
++++ b/1/bench_pe_100x.py
+@@ -71,7 +71,7 @@
+         if bench.available_memory()<13*2**30 and name=='decode':raise MemoryError('decode baseline requires 13 GiB of free physical RAM')
+         serial=pe.frozen_module();src=ROOT/'fused_tiles.dll';cv20=candidate._tile_library();bind_cv(cv20)
+         with tempfile.TemporaryDirectory(prefix='cv1_large_') as tmp:
+-            disk=Path(tmp)/'cv1.dll';shutil.copyfile(src,disk);cv1=C.CDLL(str(disk));bind_cv(cv1)
++            disk=Path(tmp)/'cv1.dll';shutil.copyfile(src,disk);cv1=C.CDLL(str(disk));bind_cv(cv1);cv1.pe_tile_square.argtypes=cv20.pe_tile_square.argtypes
+             with aff.pinned_caller():assert cv1.pe_topology(None,0)==1
+             a=(C.c_int*80)();assert cv20.pe_topology(a,80)==20 and list(a)[::4]==list(range(20));topology=list(a)
+             arrays,mask=generate(np,seed,SHAPES[name]);hashes=pe.fingerprints(arrays,mask);expected=reference(np,arrays,mask,name);empty=[0] if name=='periodic' else []
+@@ -80,17 +80,26 @@
+                 nonlocal max_error
+                 bench.check_output(np,out,expected,empty);max_error=max(max_error,float(np.max(np.abs(out-expected))))
+             def prepare(mode):
+-                os.environ['SDPA_KERNEL']='qk12_repeat' if mode=='old' else 'qk12_pe'
++                os.environ['SDPA_KERNEL']='qk12_repeat' if mode=='old' else 'qk12_pe_tiles'
+                 if mode=='old':return serial.sdpa
+-                candidate._pe_library=lambda:cv20 if mode=='cv20' else cv1
++                candidate._tile_library=lambda:cv20 if mode=='cv20' else cv1
+                 return candidate.sdpa
+             from contextlib import nullcontext
+             from collections import Counter
++            from contextlib import contextmanager
++            @contextmanager
++            def track_tile(counts):
++                orig=candidate._tile_dispatch
++                def wrapped(*args):
++                    rc=orig(*args);counts[f'pe_tile_square_dispatch:{rc}']+=1;return rc
++                candidate._tile_dispatch=wrapped
++                try:yield
++                finally:candidate._tile_dispatch=orig
+             modes=['old','cv1','cv20'];routes={};trials=[]
+             for mode in modes:
+                 fn=prepare(mode);counts=Counter()
+-                with (nullcontext() if mode=='cv20' else aff.pinned_caller()),pe.observe(serial if mode=='old' else candidate,counts):verify(fn(*arrays,**kwargs))
+-                if mode!='old':assert counts['_pe_dispatch:True']==1
++                with (nullcontext() if mode=='cv20' else aff.pinned_caller()),track_tile(counts),pe.observe(serial if mode=='old' else candidate,counts):verify(fn(*arrays,**kwargs))
++                if mode!='old':assert counts['pe_tile_square_dispatch:True']==1
+                 routes[mode]=dict(counts)
+             for order in pe.orders(modes,6,seed):
+                 samples={}
+@@ -143,8 +152,8 @@
+     if args.output.exists() or args.seconds<5:ap.error('new output and at least 5 seconds required')
+     for n in bench.THREAD_VARS:os.environ[n]='1'
+     os.environ['PE_LAYOUT']='interleaved'
+-    data=dict(pool='20-core CV, CPU0-19, 8P+12E; new and old 1P on CPU2',seconds=args.seconds,interval_target_ms=200,method='Six balanced timing triples per shape; single fixed seeded resident input per case; independent full FP64 check. Separate continuous window only times production 20-core calls. Process % CPU time / wall / 20; per-core-group percentages all processes. Excludes partial boundary samples.',sha256={n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ('fused_tiles.dll','fused_avx2.dll','candidate.py','bench_pe_100x.py')},cases=[])
+-    for idx,name in enumerate(SHAPES):
++    data=dict(pool='20-core CV, CPU0-19, 8P+12E; new and old 1P on CPU2',seconds=args.seconds,interval_target_ms=200,method='Six balanced timing triples per shape; single fixed seeded resident input per case; independent full FP64 check. Separate continuous window only times production 20-core calls. Process % CPU time / wall / 20; per-core-group percentages all processes. Excludes partial boundary samples.',sha256={n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ('fused_tiles.dll','fused_avx2.dll','candidate.py','pe_tiles.inc','bench_pe_100x.py')},cases=[])
++    for idx,name in enumerate(['periodic']):
+         print('starting',name,flush=True);c=run(name,9040+idx,args.seconds);data['cases'].append(c);print('finished',name,len(c['samples']),len(c['calls_ms']),flush=True)
+         partial=args.output.with_suffix('.partial');partial.write_text(json.dumps(data,separators=(',',':'))+'\n',encoding='utf8')
+     partial.rename(args.output)

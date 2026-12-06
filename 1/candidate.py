@@ -17,6 +17,100 @@ def _native_library():
 
 
 @lru_cache(maxsize=1)
+def _pe_library():
+    import atexit
+    features = np._core._multiarray_umath.__cpu_features__
+    if not (features.get("AVX2") and features.get("FMA3")):
+        raise RuntimeError("qk12_pe requires AVX2 and FMA3")
+    lib = ctypes.CDLL(str(Path(__file__).with_name("fused_pe.dll")))
+    _bind_pe(lib)
+    atexit.register(lib.pe_shutdown)
+    return lib
+
+
+def _bind_pe(lib):
+    p, i, s, d = ctypes.c_void_p, ctypes.c_int, ctypes.c_ssize_t, ctypes.c_double
+    lib.pe_validate.argtypes = [p, ctypes.c_int64, p, p, ctypes.c_int64]
+    lib.pe_queries.argtypes = [p, p, p, p, s, s, i, i, d, i, p]
+    lib.pe_keys_heads.argtypes = [p, p, p, p, s, s, s, s, i, i, i, i, d, i, p]
+    lib.pe_topology.argtypes = [ctypes.POINTER(i), i]
+    lib.pe_shutdown.argtypes = []
+
+
+@lru_cache(maxsize=1)
+def _tile_library():
+    import atexit
+    features = np._core._multiarray_umath.__cpu_features__
+    if not (features.get("AVX2") and features.get("FMA3")):
+        raise RuntimeError("qk12_pe_tiles requires AVX2 and FMA3")
+    lib = ctypes.CDLL(str(Path(__file__).with_name("fused_tiles.dll")))
+    p, i, s, d = ctypes.c_void_p, ctypes.c_int, ctypes.c_ssize_t, ctypes.c_double
+    lib.pe_tile_square.argtypes = [p, p, p, p, s, i, d, p, ctypes.POINTER(d)]
+    _bind_pe(lib)
+    atexit.register(lib.pe_shutdown)
+    return lib
+
+
+def _tile_dispatch(q, k, v, mask, causal, factor, output):
+    if (not causal or mask is None or mask.dtype != np.bool_ or mask.strides[-1] != 1
+            or q.shape != (1, 1, 2048, 64) or k.shape != q.shape or v.shape != q.shape
+            or not all(a.flags.c_contiguous for a in (q, k, v))):
+        return False
+    rc = _tile_library().pe_tile_square(q.ctypes.data, k.ctypes.data, v.ctypes.data,
+                                        mask.ctypes.data, mask.strides[-2], q.shape[2],
+                                        factor, output.ctypes.data, None)
+    if rc < 0:
+        raise RuntimeError(f"two-dimensional tile worker failed ({rc})")
+    return bool(rc)
+
+
+@lru_cache(maxsize=8)
+def _single_query_checked(lib):
+    fn = getattr(lib, 'pe_single_query_checked', None)
+    if fn is not None:
+        p = ctypes.c_void_p
+        fn.argtypes = [p, p, p, p, ctypes.c_ssize_t, ctypes.c_int,
+                       ctypes.c_double, ctypes.c_int, p]
+    return fn
+
+
+def _pe_dispatch(q, k, v, mask, causal, factor, output, loader=None):
+    """Try the tested native layouts; all rejected calls keep full serial validation."""
+    b, h, lq, d = q.shape
+    lk = k.shape[2]
+    if (d != 64 or v.shape[-1] != 64 or (mask is not None and mask.dtype != np.bool_)
+            or not all(a.flags.c_contiguous for a in (q, k, v))
+            or max(b*h, lq, lk) >= 2**31 - 32):
+        return False
+    single = b*h == 1
+    by_query = single and lq >= 8 and lq % 8 == 0 and (min(lk, lq) if causal else lk) % 32 == 0
+    # A small dense square costs less on the serial fused path than a CV dispatch.
+    if loader is _tile_library and by_query and mask is None and not causal and lq * lk <= 256**2:
+        return False
+    if not (by_query or (single and lq == 1) or (not single and lq <= 32 and lk <= 64)):
+        return False
+    lib = (_pe_library if loader is None else loader)()
+    qp, kp, vp = (a.ctypes.data for a in (q, k, v))
+    checked = _single_query_checked(lib) if single and lq == 1 else None
+    if single and checked is None:  # older DLLs validate single queries separately
+        valid = lib.pe_validate(qp, q.size, kp, vp, k.size)
+        if valid < 0:
+            raise RuntimeError("P/E input validation worker failed")
+        if not valid:
+            return False
+    mp, strides = (None, (0, 0, 0, 0)) if mask is None else (mask.ctypes.data, mask.strides)
+    if checked is not None:
+        rc = checked(qp, kp, vp, mp, strides[-1], lk, factor, causal, output.ctypes.data)
+    elif by_query:
+        rc = lib.pe_queries(qp, kp, vp, mp, *strides[2:], lq, lk, factor, causal, output.ctypes.data)
+    else:
+        rc = lib.pe_keys_heads(qp, kp, vp, mp, *strides, b, h, lq, lk, factor, causal, output.ctypes.data)
+    if rc < 0:
+        raise RuntimeError(f"P/E compute worker failed ({rc})")
+    return bool(rc)
+
+
+@lru_cache(maxsize=1)
 def _native_head():
     fn = _native_library().fused_head
     ptr = ctypes.c_void_p
@@ -211,6 +305,19 @@ def sdpa(q, k, v, *, attn_mask=None, is_causal=False, scale=None):
         mask = np.broadcast_to(mask, (*q.shape[:-1], k.shape[2]))
 
     mode = os.environ.get("SDPA_KERNEL", "numpy")
+    output = None
+    if mode in ("qk12_pe", "qk12_pe_tiles", "qk12_pe_cv"):
+        output = np.empty((*q.shape[:-1], v.shape[-1]), dtype=np.float32)
+        args = (q, k, v, mask, is_causal, factor, output)
+        if mode == "qk12_pe_tiles":
+            handled = _tile_dispatch(*args)
+        elif mode == "qk12_pe_cv":
+            handled = _pe_dispatch(*args, loader=_tile_library)
+        else:
+            handled = _pe_dispatch(*args)
+        if handled:
+            return output
+        mode = "qk12_repeat"
     if mode != "numpy" and mode not in _NATIVE_MODES:
         raise ValueError(f"unknown SDPA_KERNEL: {mode}")
     keys = min(q.shape[2], k.shape[2]) if is_causal else k.shape[2]
@@ -229,7 +336,8 @@ def sdpa(q, k, v, *, attn_mask=None, is_causal=False, scale=None):
             finite = np.isfinite(array).all()
         if not finite:
             raise ValueError(f"{name} values must be finite")
-    output = np.empty((*q.shape[:-1], v.shape[-1]), dtype=np.float32)
+    if output is None:
+        output = np.empty((*q.shape[:-1], v.shape[-1]), dtype=np.float32)
     if mask is not None and all(s == 0 for s in mask.strides):
         value = mask[0, 0, 0, 0]
         if (mask.dtype == np.bool_ and not value) or value == -np.inf:

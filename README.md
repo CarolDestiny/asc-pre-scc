@@ -78,6 +78,70 @@ python -B 1/bench_fused.py --output 1/results/fused-local.json
 
 [八链与四链配对结果](1/results/direct16-eight-chain-pcore.json)记录固定 P 核 CPU 2、每种输入各 60 轮的完整调用耗时。每轮用同一输入交替测试 `direct16_skip` 和 `direct16_8chain`，验证两者逐位一致，并与 `float64` 参考核对。
 
+## P/E 多线程实验（可选）
+
+本轮实测入口是 `SDPA_KERNEL=qk12_pe_cv`。它让 `candidate.sdpa` 通过 `fused_tiles.dll` 使用条件变量线程池，按输入形状选择查询对、键段或整头内核。在 Windows x64、MinGW-w64、AVX2/FMA 环境，从仓库根目录构建 CV 模式，再为当前 PowerShell 会话选择该模式。
+
+```powershell
+python -B 1/build_pe_tiles.py
+```
+
+```powershell
+$env:SDPA_KERNEL = 'qk12_pe_cv'
+```
+
+未指定模式时仍使用 NumPy。`qk12_repeat` 提供原生单线程对照。原子线程池实验 `qk12_pe` 的独立 DLL 用以下命令构建。
+
+```powershell
+g++ -std=c++20 -O3 -mavx2 -mfma -mstackrealign -shared -pthread -static -Wno-ignored-attributes 1/pe.cpp -o 1/fused_pe.dll
+```
+
+首次使用时读取 Windows 核心和 L2 拓扑，最多调度 20 个物理核。本机默认 8P + 12E。CV 模式使用条件变量广播。在原子模式下，调用线程参与一个 P 核的计算，10 个一级任务槽对应另外 7 个 P 核和 3 个 E 簇长。每个簇长向同 L2 的另外 3 个 E 核分发子任务，簇内完成后向调用线程确认；结果直接写入各分片输出。任务指针和完成标志分别用原子量发布；前后两次调用不共享任务所有权。测量稳态调用，包含校验、打包和归并，不含首次建池。每个 P 核权重为 1，每个 E 核默认权重为 0.40。在 8P + 3 个四 E 簇下，重复掩码因果查询的压缩工作量达到 131,072 个双查询 × 16 键块时，计算使用 0.29，打包使用 0.40。该门槛是基于离散尺寸的经验选择。[初次逐核标定](1/results/pe20-query-weight-final.json) · [新面板方阵权重对照](1/results/pe20-panel-weights.json) · [矩形权重对照](1/results/pe20-panel-weights-rectangular.json)
+
+在连续 FP32、`D=Dv=64`、`[-10,10]`、无掩码或布尔掩码的适用输入上，分别沿查询对、键段或整头分配。超出实验范围时回退，不改变广播、矩形因果和全屏蔽行语义。库不跨调用复用 Q/K/V。`PE_LAYOUT=contiguous` 用于对照簇内连续分配，默认簇内交错。
+
+```powershell
+python -B 1/test_pe.py -v
+```
+
+`qk12_pe` 默认构建使用 C++20 `atomic::wait` / `notify_one`。本机 2048² 周期布尔因果的 [20 核 60 轮同场结果](1/results/pe20-atomic-final.json) 为旧条件变量 2.917 ms、新原子槽 9.972 ms（完整调用中位数）。同一套槽位还可用编译选项 `-DPE_ADDRESS_WAIT` 单独比较 Windows `WaitOnAddress` / `WakeByAddressSingle`；[按地址等待对照](1/results/pe20-address-full.json) 中两版分别为 2.999 和 3.196 ms。
+
+历史 24 核数据用于观察趋势，新旧调度器的提速在相同 20 核上比较。旧条件变量实现保存在 `1/controls/pe_pool_cv.hpp`，`1/probe_pe_broadcast.py` 在临时目录中针对这个对照构建时间线探针。
+
+[第一轮 P/E 配对实测与 10× 验收](1/results/pe-round1.md)。用 `1/bench_pe.py --pairs 24 --output <新文件>` 复测三组主用例与三组对照；用 `1/probe_pe_layout.py --output <新文件>` 对比 P 核、单 E 簇和两种簇内布局。
+
+公开 CV 入口的提交前验收包含 40 个 core/stress 用例、三类难例各两种规模，以及各组中位数、P95 和实际路由。[最终逐项验收报告](1/results/pe20-cv-acceptance-final.md) · [最终逐轮记录](1/results/pe20-cv-acceptance-final.json) · [优化取舍与单因素对照](1/results/pe20-optimization-decisions.md)
+
+复测使用一个新的输出文件。脚本固定 CPU0–19，冻结单 P 和同内核单 P 对照固定 CPU2，OpenBLAS 为单线程。运行前需构建单线程 DLL 和 CV DLL。
+
+```powershell
+python -B 1/bench_pe_cv_acceptance.py full --output 1/results/cv-acceptance-local.json
+```
+
+### 查询面板、长键与小头
+
+因果重复掩码且 Q 和有效 K 均至少 2048 时，每个 worker 将同一掩码类的最多 8 个查询对分成一批，共用 128 键的 K/V 面板。每行按原键序更新 FP64 在线 Softmax。连续掩码在去除特殊首行后达到 64 MiB 时，多个 worker 分行与周期代表行逐字节比较，全体通过才采用压缩。`PE_QUERY_PANEL=off` 和 `PE_MASK_PARALLEL=0` 可分别关闭两项优化。同场 `20480²` 的 24 轮复测中，原查询、8×128 查询面板、面板加并行验证、二维宏块使用同一面板的中位耗时分别为 166.23、130.09、114.11 和 182.46 ms。另测 `4Q×8K` 点积后，大方阵两个种子的配对倍率为 1.030× 和 0.995×，正式入口沿用 `2Q×16K`。[独立种子面板与二维对照](1/results/pe20-panels-holdout.json) · [不同周期及矩形对照](1/results/pe20-panels-rectangular.json) · [四查询点积复核](1/experiments/panel4q8k/confirm.json)
+
+旧查询内核的 `20480²` 计算计时中，按每核结束到最后一核结束的时间求和，0.40 与 0.29 权重的中位数分别为 455.21 和 193.10 核·ms（同一权重扫描各 12 次）。轮换物理簇后，144 次里有 123 次是拿到末段查询的 E 簇最后完成。正式实现采用统一簇权重。[准备阶段与簇轮换记录](1/results/pe20-square-phases-summary.json)
+
+单 Q 长 K 在点积和 V 累加时完成数值范围检查，因果裁剪时仍检查原始输入尾部。655 万键的 IMC 实测中，扣除空闲背景的每次 DRAM 读取由 6.904 GB 降至 3.328 GB；两种内核各执行 80 次完整调用。[IMC 原始计数与窗口](1/results/pe20-decode-imc.json)
+
+无掩码、非因果 `4Q×8K` 小头在最近舍入模式下按头数分发。至多 1,024 个头由调用线程直接处理，1,025–25,599 个头按整头分给线程池，25,600 个头起用四个 SIMD 通道处理四个独立头。余下不足四个头单独收尾。独立 64 轮复核中 `256²` 无掩码非因果的单头输入有 61 轮走单线程更快，CV 入口因此将此类至多 65,536 个分数的位置交给单线程。两类路径均通过公开 `sdpa` 调用计时。[七档核数比较](1/results/pe-kh-heads-sweep.json) · [跨头 SIMD 与头数交界](1/results/pe-kh-cross-threshold.json) · [短矩阵独立复核](1/results/pe20-short-dense-route.json)
+
+### 按 Q×K 平面切块
+
+`SDPA_KERNEL=qk12_pe_tiles` 是单头 `2048×2048` 周期布尔因果实验，使用同一旧条件变量池与 20 核预算。先按两个维度生成矩形块，跳过全不可见块；每个工作线程在局部块验证掩码、打包和计算。调用线程逐行以共同最大值合并各键块的 FP64 指数和及加权 V，最后归一化。`PE_TILE_SHAPE` 可取 `256x256`（默认）、`128x128`、`512x256`，其他输入沿用已有回退路径。构建及配对复测：
+
+```powershell
+python -B 1/build_pe_tiles.py
+```
+
+```powershell
+python -B 1/bench_pe_tiles.py --pairs 42 --serial --output 1/results/tile-local.json
+```
+
+[四 E 核簇独立吞吐测量](1/results/pe-e4-cluster.json)
+
 ## 结果口径
 
 每组默认预热 2 次、正式计时 7 次，只计完整算子调用。每次输出在计时外与分块 `float64` 参考结果核对。配对模式中，两种实现使用同一轮输入，并交替执行顺序。主结果为**同次运行的基线中位耗时 ÷ 候选版中位耗时**；只测基线时不报加速比。对所有预先选定的用例逐组报告结果，包括没有提升或变慢的用例，不按大用例加权掩盖退化。

@@ -1,0 +1,214 @@
+{
+  "dll_sha256": "3e90c35ac3189c7f5ca2edbcfde0550a9ffc57e2c87cf4500c949d651de27c61",
+  "flags": [
+    "-std=c++20",
+    "-O3",
+    "-mavx2",
+    "-mfma",
+    "-mstackrealign",
+    "-shared",
+    "-pthread",
+    "-static",
+    "-Wno-ignored-attributes"
+  ],
+  "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r1) 16.2.0",
+  "inputs": {
+    "pe.cpp": "5f6b4774630c23d16289353d80aa34f20c475584e2353bc74781834a3b844661",
+    "fused.cpp": "30a0637bccc33323c689ce5e48300805fce6efc1a5daafdf19bff7029c69cf57",
+    "pe_keys_heads.inc": "86dbe4d08d9139b994ae3d11006a575cc2260d279578b9221be7f5d555f37897",
+    "pe_pool.hpp": "48a8daa3cb03e2ae126300d5945a5517c4b21597c6b3a6d42bcdd31421ec3e7c",
+    "pe_queries.inc": "09f5ed333c869f062c350f40b38715e15a0632bbc415274cbd44fa8c21009b41",
+    "panel4q8k.inc": "0d67e69258e03984f01dcf0d88abe93e85000b30cf40635666931a58b5e234c7",
+    "diagnostic.cpp": "6a3fdc6b6bc7199a0c8d8502b64cc301fd70164a822b347a408afe3ee5d429d3"
+  },
+  "stock_queries_sha256": "71a94b4747ada291b846f0fa019b050d1ab44785d504098083e9085c9d2a12fa",
+  "feature_loops": [
+    {
+      "template": "true, false",
+      "first": "2b42183b0",
+      "last": "2b4218461",
+      "loads": [
+        "vbroadcastsd ymm12,QWORD PTR [rax]",
+        "vbroadcastsd ymm13,QWORD PTR [rax+0x200]",
+        "vbroadcastsd ymm15,QWORD PTR [rax+0x8]",
+        "vmovupd ymm14,YMMWORD PTR [rdx]",
+        "vmovupd ymm14,YMMWORD PTR [rdx+0x800]",
+        "vmovupd ymm14,YMMWORD PTR [rdx+0x1000]",
+        "vmovupd ymm14,YMMWORD PTR [rdx+0x1800]",
+        "vbroadcastsd ymm13,QWORD PTR [rax+0x208]",
+        "vmovupd ymm14,YMMWORD PTR [rdx+0x20]",
+        "vmovupd ymm14,YMMWORD PTR [rdx+0x820]",
+        "vmovupd ymm14,YMMWORD PTR [rdx+0x1020]",
+        "vmovupd ymm14,YMMWORD PTR [rdx+0x1820]"
+      ],
+      "vector_fmas": 16,
+      "postloop_score_stores": [
+        "2b4218477:\tvmovapd YMMWORD PTR [r14+0x4240],ymm4",
+        "2b4218493:\tvmovapd YMMWORD PTR [r14+0x4260],ymm3",
+        "2b421849c:\tvmovapd YMMWORD PTR [r14+0x4280],ymm10",
+        "2b42184a5:\tvmovapd YMMWORD PTR [r14+0x4200],ymm0",
+        "2b42184ae:\tvmovapd YMMWORD PTR [r14+0x4220],ymm11",
+        "2b42184b7:\tvmovapd YMMWORD PTR [r14+0x42a0],ymm5",
+        "2b42184c0:\tvmovapd YMMWORD PTR [r14+0x42c0],ymm13",
+        "2b42184c9:\tvmovapd YMMWORD PTR [r14+0x42e0],ymm1"
+      ]
+    },
+    {
+      "template": "true, true",
+      "first": "2b4219eb0",
+      "last": "2b4219f6e",
+      "loads": [
+        "vmovupd ymm13,YMMWORD PTR [r9]",
+        "vmovupd ymm14,YMMWORD PTR [r9+0x800]",
+        "vbroadcastsd ymm15,QWORD PTR [rdx]",
+        "vbroadcastsd ymm15,QWORD PTR [rdx+0x200]",
+        "vbroadcastsd ymm15,QWORD PTR [r8]",
+        "vbroadcastsd ymm15,QWORD PTR [r8+0x200]",
+        "vmovupd ymm13,YMMWORD PTR [r9+0x20]",
+        "vmovupd ymm14,YMMWORD PTR [r9+0x820]",
+        "vbroadcastsd ymm15,QWORD PTR [rdx+0x8]",
+        "vbroadcastsd ymm15,QWORD PTR [rdx+0x208]",
+        "vbroadcastsd ymm15,QWORD PTR [r8+0x8]",
+        "vbroadcastsd ymm15,QWORD PTR [r8+0x208]"
+      ],
+      "vector_fmas": 16,
+      "postloop_score_stores": [
+        "2b4219f8c:\tvmovapd YMMWORD PTR [r15+0x42a0],ymm8",
+        "2b4219fa1:\tvmovapd YMMWORD PTR [r15+0x4320],ymm3",
+        "2b4219fb6:\tvmovapd YMMWORD PTR [r15+0x4220],ymm1",
+        "2b4219fc7:\tvmovapd YMMWORD PTR [r15+0x43a0],ymm2",
+        "2b4219fe3:\tvmovapd YMMWORD PTR [r15+0x4300],ymm0",
+        "2b4219ff8:\tvmovapd YMMWORD PTR [r15+0x4200],ymm10",
+        "2b421a00d:\tvmovapd YMMWORD PTR [r15+0x4380],ymm11",
+        "2b421a016:\tvmovapd YMMWORD PTR [r15+0x4280],ymm9"
+      ]
+    },
+    {
+      "template": "true, true",
+      "first": "2b421a030",
+      "last": "2b421a0ea",
+      "loads": [
+        "vmovupd ymm13,YMMWORD PTR [rdx]",
+        "vmovupd ymm14,YMMWORD PTR [rdx+0x800]",
+        "vbroadcastsd ymm15,QWORD PTR [rax]",
+        "vbroadcastsd ymm15,QWORD PTR [rax+0x200]",
+        "vbroadcastsd ymm15,QWORD PTR [rcx]",
+        "vbroadcastsd ymm15,QWORD PTR [rcx+0x200]",
+        "vmovupd ymm13,YMMWORD PTR [rdx+0x20]",
+        "vmovupd ymm14,YMMWORD PTR [rdx+0x820]",
+        "vbroadcastsd ymm15,QWORD PTR [rax+0x8]",
+        "vbroadcastsd ymm15,QWORD PTR [rax+0x208]",
+        "vbroadcastsd ymm15,QWORD PTR [rcx+0x8]",
+        "vbroadcastsd ymm15,QWORD PTR [rcx+0x208]"
+      ],
+      "vector_fmas": 16,
+      "postloop_score_stores": [
+        "2b421a108:\tvmovapd YMMWORD PTR [r15+0x42e0],ymm8",
+        "2b421a11d:\tvmovapd YMMWORD PTR [r15+0x4360],ymm3",
+        "2b421a132:\tvmovapd YMMWORD PTR [r15+0x4260],ymm1",
+        "2b421a13b:\tvmovapd YMMWORD PTR [r15+0x43e0],ymm2",
+        "2b421a148:\tvmovapd YMMWORD PTR [r15+0x4340],ymm0",
+        "2b421a151:\tvmovapd YMMWORD PTR [r15+0x43c0],ymm11",
+        "2b421a15a:\tvmovapd YMMWORD PTR [r15+0x4240],ymm10",
+        "2b421a163:\tvmovapd YMMWORD PTR [r15+0x42c0],ymm9"
+      ]
+    },
+    {
+      "template": "false, false",
+      "first": "2b421d350",
+      "last": "2b421d401",
+      "loads": [
+        "vbroadcastsd ymm12,QWORD PTR [rax]",
+        "vbroadcastsd ymm13,QWORD PTR [rax+0x200]",
+        "vbroadcastsd ymm15,QWORD PTR [rax+0x8]",
+        "vmovupd ymm14,YMMWORD PTR [rdx]",
+        "vmovupd ymm14,YMMWORD PTR [rdx+0x800]",
+        "vmovupd ymm14,YMMWORD PTR [rdx+0x1000]",
+        "vmovupd ymm14,YMMWORD PTR [rdx+0x1800]",
+        "vbroadcastsd ymm13,QWORD PTR [rax+0x208]",
+        "vmovupd ymm14,YMMWORD PTR [rdx+0x20]",
+        "vmovupd ymm14,YMMWORD PTR [rdx+0x820]",
+        "vmovupd ymm14,YMMWORD PTR [rdx+0x1020]",
+        "vmovupd ymm14,YMMWORD PTR [rdx+0x1820]"
+      ],
+      "vector_fmas": 16,
+      "postloop_score_stores": [
+        "2b421d417:\tvmovapd YMMWORD PTR [r14+0x4240],ymm4",
+        "2b421d433:\tvmovapd YMMWORD PTR [r14+0x4260],ymm3",
+        "2b421d43c:\tvmovapd YMMWORD PTR [r14+0x4280],ymm10",
+        "2b421d445:\tvmovapd YMMWORD PTR [r14+0x4200],ymm0",
+        "2b421d44e:\tvmovapd YMMWORD PTR [r14+0x4220],ymm11",
+        "2b421d457:\tvmovapd YMMWORD PTR [r14+0x42a0],ymm5",
+        "2b421d460:\tvmovapd YMMWORD PTR [r14+0x42c0],ymm13",
+        "2b421d469:\tvmovapd YMMWORD PTR [r14+0x42e0],ymm1"
+      ]
+    },
+    {
+      "template": "false, true",
+      "first": "2b421ee50",
+      "last": "2b421ef0e",
+      "loads": [
+        "vmovupd ymm13,YMMWORD PTR [r9]",
+        "vmovupd ymm14,YMMWORD PTR [r9+0x800]",
+        "vbroadcastsd ymm15,QWORD PTR [rdx]",
+        "vbroadcastsd ymm15,QWORD PTR [rdx+0x200]",
+        "vbroadcastsd ymm15,QWORD PTR [r8]",
+        "vbroadcastsd ymm15,QWORD PTR [r8+0x200]",
+        "vmovupd ymm13,YMMWORD PTR [r9+0x20]",
+        "vmovupd ymm14,YMMWORD PTR [r9+0x820]",
+        "vbroadcastsd ymm15,QWORD PTR [rdx+0x8]",
+        "vbroadcastsd ymm15,QWORD PTR [rdx+0x208]",
+        "vbroadcastsd ymm15,QWORD PTR [r8+0x8]",
+        "vbroadcastsd ymm15,QWORD PTR [r8+0x208]"
+      ],
+      "vector_fmas": 16,
+      "postloop_score_stores": [
+        "2b421ef2c:\tvmovapd YMMWORD PTR [r15+0x42a0],ymm8",
+        "2b421ef41:\tvmovapd YMMWORD PTR [r15+0x4320],ymm3",
+        "2b421ef56:\tvmovapd YMMWORD PTR [r15+0x4220],ymm1",
+        "2b421ef67:\tvmovapd YMMWORD PTR [r15+0x43a0],ymm2",
+        "2b421ef83:\tvmovapd YMMWORD PTR [r15+0x4300],ymm0",
+        "2b421ef98:\tvmovapd YMMWORD PTR [r15+0x4200],ymm10",
+        "2b421efad:\tvmovapd YMMWORD PTR [r15+0x4380],ymm11",
+        "2b421efb6:\tvmovapd YMMWORD PTR [r15+0x4280],ymm9"
+      ]
+    },
+    {
+      "template": "false, true",
+      "first": "2b421efd0",
+      "last": "2b421f08a",
+      "loads": [
+        "vmovupd ymm13,YMMWORD PTR [rdx]",
+        "vmovupd ymm14,YMMWORD PTR [rdx+0x800]",
+        "vbroadcastsd ymm15,QWORD PTR [rax]",
+        "vbroadcastsd ymm15,QWORD PTR [rax+0x200]",
+        "vbroadcastsd ymm15,QWORD PTR [rcx]",
+        "vbroadcastsd ymm15,QWORD PTR [rcx+0x200]",
+        "vmovupd ymm13,YMMWORD PTR [rdx+0x20]",
+        "vmovupd ymm14,YMMWORD PTR [rdx+0x820]",
+        "vbroadcastsd ymm15,QWORD PTR [rax+0x8]",
+        "vbroadcastsd ymm15,QWORD PTR [rax+0x208]",
+        "vbroadcastsd ymm15,QWORD PTR [rcx+0x8]",
+        "vbroadcastsd ymm15,QWORD PTR [rcx+0x208]"
+      ],
+      "vector_fmas": 16,
+      "postloop_score_stores": [
+        "2b421f0a8:\tvmovapd YMMWORD PTR [r15+0x42e0],ymm8",
+        "2b421f0bd:\tvmovapd YMMWORD PTR [r15+0x4360],ymm3",
+        "2b421f0d2:\tvmovapd YMMWORD PTR [r15+0x4260],ymm1",
+        "2b421f0db:\tvmovapd YMMWORD PTR [r15+0x43e0],ymm2",
+        "2b421f0e8:\tvmovapd YMMWORD PTR [r15+0x4340],ymm0",
+        "2b421f0f1:\tvmovapd YMMWORD PTR [r15+0x43c0],ymm11",
+        "2b421f0fa:\tvmovapd YMMWORD PTR [r15+0x4240],ymm10",
+        "2b421f103:\tvmovapd YMMWORD PTR [r15+0x42c0],ymm9"
+      ]
+    }
+  ],
+  "shared_consume_all_visible_nearest": {
+    "entry": "2b42152b0",
+    "score_load_instruction": "vmulpd ymm,ymm,YMMWORD PTR [rdx+offset]",
+    "score_byte_offsets_in_instruction_order": [32, 64, 96, 0, 192, 160, 128, 224],
+    "bytes_read_per_pair16": 256
+  },
+  "interpretation": "Query broadcasts reference widened query state on the stack. All accumulator chains stay in YMM registers throughout D. Result vectors are stored to aligned stack arrays for consume_pair16 after D."
+}

@@ -1,0 +1,34 @@
+{
+  "action": "check",
+  "seed": 51870,
+  "rounds": 0,
+  "sha256": {
+    "after": "f59f3b2a67f5b23357e0e8068afb40bcc4d90375c7c8b3d16779aaa74e4c6635"
+  },
+  "script_sha256": "44c7fb56f804568b44758759c48c2a5b2f2c9b413dc3d0c834c069c400a57109",
+  "candidate_sha256": "43c210095beceab6f39a31147714e3d55a26b8a2dce88d61b9e0780e6b1fb889",
+  "numpy": "2.5.5",
+  "blas_threads": 1,
+  "workers": {
+    "after_1": [
+      [
+        2,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "correctness": {
+    "existing_tests": 5,
+    "native_comparisons": 60,
+    "max_abs_vs_baseline_f32": 0.0,
+    "rejected_nonfinite": 216,
+    "verified_finite_fallbacks": 36,
+    "routes": {
+      "_pe_dispatch:True": 60,
+      "_pe_dispatch:False": 36,
+      "_stream_head": 1572
+    }
+  }
+}

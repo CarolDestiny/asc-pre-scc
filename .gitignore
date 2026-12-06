@@ -4,3 +4,5 @@ __pycache__/
 .pytest_cache/
 *.py[cod]
 /1/fused_avx2.dll
+/1/fused_pe.dll
+/1/fused_tiles.dll
