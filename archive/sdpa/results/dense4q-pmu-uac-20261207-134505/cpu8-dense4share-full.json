@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "C:\\Program Files (x86)\\Intel\\oneAPI\\vtune\\2026.6\\bin64\\vtune.exe",
+    "-collect-with",
+    "runsa",
+    "-knob",
+    "event-mode=user",
+    "-knob",
+    "event-config=CPU_CLK_UNHALTED.THREAD,INST_RETIRED.ANY,UOPS_RETIRED.ALL,UOPS_RETIRED.FPDIV,ARITH.FPDIV_ACTIVE",
+    "-no-follow-child",
+    "-no-summary",
+    "-r",
+    "C:\\Users\\23068\\AppData\\Local\\Temp\\tmpr6dzxxva\\cpu8-dense4share-full",
+    "--",
+    "D:\\project\\26ASC选拔\\work\\.venv\\Scripts\\python.exe",
+    "-B",
+    "D:\\project\\26ASC选拔\\work\\archive\\sdpa\\experiments\\dense4q\\pmu.py",
+    "worker",
+    "C:\\Users\\23068\\AppData\\Local\\Temp\\tmpr6dzxxva",
+    "8",
+    "dense4share",
+    "C:\\Users\\23068\\AppData\\Local\\Temp\\tmpr6dzxxva\\cpu8-dense4share.json",
+    "80"
+  ],
+  "returncode": 0
+}

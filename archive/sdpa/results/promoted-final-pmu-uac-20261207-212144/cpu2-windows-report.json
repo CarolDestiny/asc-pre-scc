@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "C:\\Program Files (x86)\\Intel\\oneAPI\\vtune\\2026.6\\bin64\\vtune.exe",
+    "-report",
+    "hw-events",
+    "-r",
+    "C:\\Users\\23068\\AppData\\Local\\Temp\\tmpqqe0rqj9\\cpu2-windows",
+    "-group-by",
+    "process,module",
+    "-format",
+    "csv",
+    "-csv-delimiter",
+    "tab",
+    "-report-output",
+    "C:\\Users\\23068\\AppData\\Local\\Temp\\tmpqqe0rqj9\\cpu2-windows.tsv"
+  ],
+  "returncode": 0
+}

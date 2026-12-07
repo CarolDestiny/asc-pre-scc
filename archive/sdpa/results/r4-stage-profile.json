@@ -1,0 +1,109 @@
+{
+  "ctypes_noop_ns": 540.2,
+  "public_noop_ns": 9271.7,
+  "stages": [
+    "mask validation",
+    "scratch resize",
+    "pack+input validation",
+    "QK+scale+max",
+    "softmax weights",
+    "PV+final stores",
+    "split path",
+    "wide path",
+    "tiny/decode path",
+    "additive tile"
+  ],
+  "diagnostic_sha256": "650a3ec734453e8444f1c249caffc8a1609252b16aee21a50d37d228940f8e3d",
+  "cases": {
+    "shape_short64": {
+      "wall_ns_instrumented": 123500,
+      "ns_summed_across_workers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "stress_width128": {
+      "wall_ns_instrumented": 95899100,
+      "ns_summed_across_workers": [
+        100,
+        1173700,
+        7137900,
+        568294400,
+        185468700,
+        620891100,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "decode": {
+      "wall_ns_instrumented": 509700,
+      "ns_summed_across_workers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        471000,
+        0
+      ]
+    },
+    "heads_4x8": {
+      "wall_ns_instrumented": 106300,
+      "ns_summed_across_workers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        90600,
+        0
+      ]
+    },
+    "heldout_odd": {
+      "wall_ns_instrumented": 822500,
+      "ns_summed_across_workers": [
+        13500,
+        2696500,
+        112300,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        699600
+      ]
+    },
+    "split_short_query": {
+      "wall_ns_instrumented": 521700,
+      "ns_summed_across_workers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        490600,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "shape": [
+    1,
+    1,
+    8192,
+    8192,
+    8192,
+    16
+  ],
+  "hardware": {
+    "cpus": [
+      {
+        "Name": "Intel(R) Core(TM) i9-14900HX",
+        "NumberOfCores": 24,
+        "NumberOfLogicalProcessors": 24
+      }
+    ],
+    "ram_bytes": 33959055360,
+    "power_plan": "电源方案 GUID: 6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo)",
+    "power_source": "ac",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "blas_threads": 20,
+  "numpy": "2.5.5",
+  "python": "3.12.14 (main, Aug 14 2026, 15:40:22) [MSC v.1944 64 bit (AMD64)]",
+  "source_sha256": {
+    "baseline.py": "e0cb177b7add1053a5b02a3769d6c2548d3c20c8be3e83ca30956ee051183f04",
+    "candidate.py": "10fe12f4d24acfdfbfe03c233170a365a2dd65c451e9997956ec0978e7bf1f3d",
+    "bench_sdpa.py": "fb3d85ae61f8ee0fab185205d6b5cad4d417721a83846d6e4c53044c354efa0f"
+  },
+  "checks": [
+    {
+      "shape": [
+        1,
+        1,
+        515,
+        1031,
+        127,
+        31
+      ],
+      "mask": "none",
+      "causal": false,
+      "stride": 1,
+      "max_abs": {
+        "legacy": 0.0,
+        "auto": 0.0
+      }
+    },
+    {
+      "shape": [
+        1,
+        1,
+        515,
+        1031,
+        127,
+        31
+      ],
+      "mask": "boolean",
+      "causal": true,
+      "stride": 2,
+      "max_abs": {
+        "legacy": 0.0,
+        "auto": 0.0
+      }
+    },
+    {
+      "shape": [
+        1,
+        1,
+        515,
+        1031,
+        127,
+        31
+      ],
+      "mask": "additive",
+      "causal": false,
+      "stride": 1,
+      "max_abs": {
+        "legacy": 0.0,
+        "auto": 0.0
+      }
+    },
+    {
+      "shape": [
+        1,
+        1,
+        515,
+        1031,
+        16,
+        128
+      ],
+      "mask": "none",
+      "causal": false,
+      "stride": 1,
+      "max_abs": {
+        "legacy": 0.0,
+        "auto": 0.0
+      }
+    },
+    {
+      "shape": [
+        1,
+        1,
+        515,
+        1031,
+        16,
+        128
+      ],
+      "mask": "boolean",
+      "causal": true,
+      "stride": 2,
+      "max_abs": {
+        "legacy": 0.0,
+        "auto": 0.0
+      }
+    },
+    {
+      "shape": [
+        1,
+        1,
+        515,
+        1031,
+        16,
+        128
+      ],
+      "mask": "additive",
+      "causal": false,
+      "stride": 1,
+      "max_abs": {
+        "legacy": 0.0,
+        "auto": 0.0
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "seed": 120650,
+      "warmup": true,
+      "order": [
+        "v00",
+        "legacy",
+        "auto"
+      ],
+      "ms": {
+        "v00": 3463.4235,
+        "legacy": 10355.3137,
+        "auto": 3025.3578
+      },
+      "max_abs": {
+        "v00": 0.0,
+        "legacy": 0.0,
+        "auto": 0.0
+      }
+    },
+    {
+      "seed": 120651,
+      "warmup": false,
+      "order": [
+        "v00",
+        "auto",
+        "legacy"
+      ],
+      "ms": {
+        "v00": 3640.8168,
+        "auto": 3116.5607,
+        "legacy": 12730.8743
+      },
+      "max_abs": {
+        "v00": 0.0,
+        "auto": 0.0,
+        "legacy": 0.0
+      }
+    },
+    {
+      "seed": 120652,
+      "warmup": false,
+      "order": [
+        "legacy",
+        "v00",
+        "auto"
+      ],
+      "ms": {
+        "legacy": 13224.9696,
+        "v00": 3799.7556,
+        "auto": 3158.9967
+      },
+      "max_abs": {
+        "legacy": 0.0,
+        "v00": 0.0,
+        "auto": 0.0
+      }
+    },
+    {
+      "seed": 120653,
+      "warmup": false,
+      "order": [
+        "auto",
+        "legacy",
+        "v00"
+      ],
+      "ms": {
+        "auto": 3182.8394,
+        "legacy": 14809.716,
+        "v00": 3766.0941
+      },
+      "max_abs": {
+        "auto": 0.0,
+        "legacy": 0.0,
+        "v00": 0.0
+      }
+    }
+  ],
+  "auto_block": [
+    8192,
+    1024
+  ],
+  "small_checks": 12,
+  "blocks": {
+    "v00": null,
+    "legacy": [
+      128,
+      256
+    ],
+    "auto": null
+  },
+  "median_ms": {
+    "v00": 3766.0941,
+    "legacy": 13224.9696,
+    "auto": 3158.9967
+  },
+  "median_paired_vs_v00": {
+    "v00": 1.0,
+    "legacy": 0.2859832493986686,
+    "auto": 1.183249805189668
+  }
+}

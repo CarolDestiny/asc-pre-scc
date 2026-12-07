@@ -1,0 +1,26 @@
+{
+  "revision": "63413a5",
+  "flags": [
+    "-std=c++17",
+    "-O3",
+    "-mavx2",
+    "-mfma",
+    "-mstackrealign",
+    "-shared",
+    "-Wl,--export-all-symbols",
+    "-static-libgcc",
+    "-static-libstdc++"
+  ],
+  "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r1) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "sha256": {
+    "candidate.py": "d0623e066311ef23ae108a740f25e80577d3dd821d70d833ebee7b261669bbc7",
+    "baseline.py": "e0cb177b7add1053a5b02a3769d6c2548d3c20c8be3e83ca30956ee051183f04",
+    "unit.cpp": "c97f29865e27b61350ed96223ebd5117325b9f5b61d2d835dd16491fc7325300",
+    "fused_avx2.dll": "fddba5c1ca863341aae92cf4ea1dac6bb9eca112b16fb4991aee5e51afbac499",
+    "bench.py": "b7d3723543aea33b1d74ea2715cbe7ea995efed46edb24e3952d730c6e8f8396",
+    "dense.inc": "b2afa41e374cee717188c00bfc3854edd7e45848e3cadca699cc8356e5436083"
+  },
+  "is_admin": false,
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "vtune": "Intel(R) VTune(TM) Profiler 2026.6.0 (build 633341) Command Line Tool\r\nCopyright (C) 2009 Intel Corporation. All rights reserved.\r\n"
+}

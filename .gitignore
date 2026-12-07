@@ -5,6 +5,17 @@ __pycache__/
 *.py[cod]
 /1/_sleef_exp.dll
 /1/_streaming_mask.dll
-/1/fused_avx2.dll
+# Keep the CV comparator for replaying the archived four-way experiment.
+/1/native_batch_close.dll
+/1/native_batch*_profile.dll
+# VTune databases below each run's cpu/probe directories are local caches;
+# keep the adjacent worker records, manifests and raw event TSVs in Git.
+/archive/sdpa/results/*pmu*/cpu*/
+/archive/sdpa/results/*pmu*/probe-raw/
+/archive/sdpa/results/*pmu*/*.dll
+/archive/sdpa/results/*pmu*/*.stdout
+/archive/sdpa/results/*pmu*/*.stderr
 /1/fused_pe.dll
-/1/fused_tiles.dll
+# fused_tiles.dll is a fingerprinted runtime sibling of the frozen release.
+/repro-results/
+/archive/sdpa/local-results/

@@ -1,0 +1,170 @@
+{
+  "complete": true,
+  "control": "R3 rebuilt with general_head Bias passed by const reference",
+  "hashes": {
+    "r3_ref": "77dac173c6e619f944ccf7acb1c22be4ac3b99a4e6d11c547b7830dfd007fb5f",
+    "r4": "a4613c2d9da93618f2db8aaaf3b2a8b472bed46fad02a82b7ce000dea47ce68c"
+  },
+  "median_ms": {
+    "r3_ref": 3353.18865,
+    "r4": 3146.23695
+  },
+  "warmups": [
+    {
+      "seed": 20265207,
+      "order": [
+        "r3_ref",
+        "r4"
+      ],
+      "latency_ns": {},
+      "input_sha256": [
+        "cfc205a0c867d852e8b1a04bbf25772408ee0ec94d10a0907bc28c69c7229b17",
+        "24120f44d190ca3a1cc8190523148bf2631e0897a1ad0355a52833b615aaf29d",
+        "ae3e834222f8f95c88a518081e3babcd77a66da656f1a5478e718f6e8048834c"
+      ],
+      "max_abs": {
+        "r3_ref": 4.7678893722036264e-07,
+        "r4": 4.7678893722036264e-07
+      }
+    },
+    {
+      "seed": 20265208,
+      "order": [
+        "r4",
+        "r3_ref"
+      ],
+      "latency_ns": {},
+      "input_sha256": [
+        "5f16508399f0ac511db8b76dd455de77ee4444666783f7bb5fdc21f814332a5c",
+        "658af5dc1d616a415fadea7ca6a76e88e26db60c096fbf89254b00a83ce60025",
+        "3352d21bfe5e2706f79a93955191ab4026816543e335064c1c275b0c4d73d496"
+      ],
+      "max_abs": {
+        "r4": 4.7673711378593e-07,
+        "r3_ref": 4.7673711378593e-07
+      }
+    }
+  ],
+  "trials": [
+    {
+      "seed": 20265209,
+      "order": [
+        "r3_ref",
+        "r4"
+      ],
+      "latency_ns": {
+        "r3_ref": 2860132300,
+        "r4": 2791110900
+      },
+      "input_sha256": [
+        "ccceab0e4659814a9a95420abb615c5de563ee3048b83c9d5940a95c67fe45d3",
+        "558ce98e668b4996775f10e138837c60e503d0562f12bf4e6f3b3ba7b3309f9b",
+        "859a8d32597d9eac183f9f6eaed8d65a184ec397ab138c70bfa095333b32171e"
+      ],
+      "max_abs": {
+        "r3_ref": 4.768187409354141e-07,
+        "r4": 4.768187409354141e-07
+      }
+    },
+    {
+      "seed": 20265210,
+      "order": [
+        "r4",
+        "r3_ref"
+      ],
+      "latency_ns": {
+        "r4": 2965988800,
+        "r3_ref": 3351256900
+      },
+      "input_sha256": [
+        "39240f20ee38056332bd5d87be9de9b57fa5b5f8d1820f72a991371847c0824c",
+        "971812737b9cb898e94724a646b3fc05388b5a290b7dd7115880a29217bd5ce3",
+        "44650da268266cd6e3115da259edf0feace3855fb45aaf915dc8495c0c8ac085"
+      ],
+      "max_abs": {
+        "r4": 4.768229384666256e-07,
+        "r3_ref": 4.768229384666256e-07
+      }
+    },
+    {
+      "seed": 20265211,
+      "order": [
+        "r3_ref",
+        "r4"
+      ],
+      "latency_ns": {
+        "r3_ref": 3170264200,
+        "r4": 3265930400
+      },
+      "input_sha256": [
+        "a7087c1357347a7011b74682605f036988d2752cc7db5d55bdf174562b5f15ef",
+        "26bd69618b8e70e895a34232ec67130ef0d276eb28a49d335a51a6c30175ea26",
+        "00b125a3a0e9ac6fe52b35d83cb79bb8c3e01fa07644973f62896a17a0c360a4"
+      ],
+      "max_abs": {
+        "r3_ref": 4.7682469528353977e-07,
+        "r4": 4.7682469528353977e-07
+      }
+    },
+    {
+      "seed": 20265212,
+      "order": [
+        "r4",
+        "r3_ref"
+      ],
+      "latency_ns": {
+        "r4": 3204592300,
+        "r3_ref": 3482267200
+      },
+      "input_sha256": [
+        "9699738c4f3c5f83ca45292cb32f130e7a5a63885527a3f934b7fb3653646907",
+        "b7e6fafc2c69df98990b3a39836d1b9f8976ae9a860dd3b2af574b8bea330209",
+        "777645074c127027ab8264287a4a9e09fd85970f0620bbd8e3ff3d7729be2fd8"
+      ],
+      "max_abs": {
+        "r4": 4.7682538806270713e-07,
+        "r3_ref": 4.7682538806270713e-07
+      }
+    },
+    {
+      "seed": 20265213,
+      "order": [
+        "r3_ref",
+        "r4"
+      ],
+      "latency_ns": {
+        "r3_ref": 3355120400,
+        "r4": 3299764800
+      },
+      "input_sha256": [
+        "c8497fc05de2e12a70be9a51798a3b23c2212fc845887d7a3c090d35b396d30c",
+        "27d27cb36d3d1d9c969f2e6b6e9dbb6779fc6e18e5fff4055c329a3a615b6f0c",
+        "d47d7371b34f9fb9971c1df7479276dea77cb4d7a782c57b8c9c2162b8a88bb1"
+      ],
+      "max_abs": {
+        "r3_ref": 4.768074202132766e-07,
+        "r4": 4.768074202132766e-07
+      }
+    },
+    {
+      "seed": 20265214,
+      "order": [
+        "r4",
+        "r3_ref"
+      ],
+      "latency_ns": {
+        "r4": 3087881600,
+        "r3_ref": 3382847300
+      },
+      "input_sha256": [
+        "a06b9f57714d39b140e7b829ea5a278648c7e0deba1a55822616339138a4afd0",
+        "e8c16f98cfb3c4644020baa1e7f9e3fb9ba004d809109210bee10bac50be41f4",
+        "a8f5f970411f68b0f2d9b44b5f62578d63f3eedd93ac5cf7c17a34e166c5f590"
+      ],
+      "max_abs": {
+        "r4": 4.768162344959137e-07,
+        "r3_ref": 4.768162344959137e-07
+      }
+    }
+  ]
+}

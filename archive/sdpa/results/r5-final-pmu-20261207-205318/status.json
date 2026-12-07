@@ -1,0 +1,13 @@
+{
+  "status": "hardware_sampling_unavailable_in_tested_session",
+  "probe": "probe.json",
+  "probe_scope": "One non-elevated user-mode runsa collection of CPU_CLK_UNHALTED.THREAD on a CPU2-pinned synthetic target, during a coordinated exclusive slot. Permission probe only; not a final workload.",
+  "probe_exit": 1,
+  "cpu": "Intel Core i9-14900HX, 24 physical cores, 24 logical CPUs; Windows group 0 efficiency classes: CPU2=1 (P), CPU8=0 (E)",
+  "final_sampled": false,
+  "final_port_counts": null,
+  "next_step": "Only in a separately coordinated slot with hardware sampling already permitted: run archive/sdpa/experiments/native_final_ports.py with the project's .venv interpreter, a new result directory and --exclusive-slot.",
+  "limitations": "VTune could not enable EBS and suggested checking the sampling driver and administrator access. The error does not isolate a unique cause. CPU8 was not separately probed; no final worker was launched on either CPU. No elevation or permission change was attempted.",
+  "historical_scope": "dense4q-pmu-uac-20261207-134505 sampled fused_avx2.dll, not native_batch_final.dll or either current sibling. No archived estimates or percentages were reused.",
+  "offline_checks": "Confirmed CPU classes and expected source files; synthetic process/module TSV rows checked PID, absolute module path and dispatch-DLL exclusion, per-call denominator and CPU2/CPU8 reporting. These checks are not hardware samples."
+}

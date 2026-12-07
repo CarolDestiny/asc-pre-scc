@@ -1,0 +1,502 @@
+{
+  "shape_head16": {
+    "wall_ns_3_calls": 4927600,
+    "by_cpu": [
+      {
+        "cpu": 0,
+        "cycles": 4558846,
+        "elapsed_ns": 1891200,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 1,
+        "cycles": 7908677,
+        "elapsed_ns": 3333300,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 2,
+        "cycles": 4168181,
+        "elapsed_ns": 1729400,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 3,
+        "cycles": 4390485,
+        "elapsed_ns": 1835900,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 4,
+        "cycles": 4482407,
+        "elapsed_ns": 1852900,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 5,
+        "cycles": 7592515,
+        "elapsed_ns": 3148700,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 6,
+        "cycles": 4378632,
+        "elapsed_ns": 1819500,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 7,
+        "cycles": 4462086,
+        "elapsed_ns": 1852300,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 8,
+        "cycles": 9530620,
+        "elapsed_ns": 3955200,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 9,
+        "cycles": 9433374,
+        "elapsed_ns": 3919100,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 10,
+        "cycles": 5564,
+        "elapsed_ns": 1700,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 11,
+        "cycles": 5565,
+        "elapsed_ns": 1600,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 12,
+        "cycles": 9462403,
+        "elapsed_ns": 3920500,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 13,
+        "cycles": 9492156,
+        "elapsed_ns": 3939900,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 14,
+        "cycles": 12821,
+        "elapsed_ns": 3800,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 15,
+        "cycles": 6047,
+        "elapsed_ns": 1700,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 16,
+        "cycles": 9328149,
+        "elapsed_ns": 3866700,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 17,
+        "cycles": 9186394,
+        "elapsed_ns": 3839400,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 18,
+        "cycles": 12580,
+        "elapsed_ns": 4200,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 19,
+        "cycles": 13062,
+        "elapsed_ns": 3800,
+        "worker_callbacks": 3
+      }
+    ]
+  },
+  "stress_width128": {
+    "wall_ns_3_calls": 297052200,
+    "by_cpu": [
+      {
+        "cpu": 0,
+        "cycles": 619144499,
+        "elapsed_ns": 259824200,
+        "worker_callbacks": 48
+      },
+      {
+        "cpu": 1,
+        "cycles": 592959802,
+        "elapsed_ns": 246379200,
+        "worker_callbacks": 48
+      },
+      {
+        "cpu": 2,
+        "cycles": 575176030,
+        "elapsed_ns": 238208700,
+        "worker_callbacks": 48
+      },
+      {
+        "cpu": 3,
+        "cycles": 563659662,
+        "elapsed_ns": 233421800,
+        "worker_callbacks": 48
+      },
+      {
+        "cpu": 4,
+        "cycles": 596438080,
+        "elapsed_ns": 248226700,
+        "worker_callbacks": 48
+      },
+      {
+        "cpu": 5,
+        "cycles": 575231918,
+        "elapsed_ns": 238197700,
+        "worker_callbacks": 48
+      },
+      {
+        "cpu": 6,
+        "cycles": 578857513,
+        "elapsed_ns": 239625500,
+        "worker_callbacks": 48
+      },
+      {
+        "cpu": 7,
+        "cycles": 559595977,
+        "elapsed_ns": 231699500,
+        "worker_callbacks": 48
+      },
+      {
+        "cpu": 8,
+        "cycles": 526049279,
+        "elapsed_ns": 221717400,
+        "worker_callbacks": 48
+      },
+      {
+        "cpu": 9,
+        "cycles": 528450383,
+        "elapsed_ns": 220042000,
+        "worker_callbacks": 48
+      },
+      {
+        "cpu": 10,
+        "cycles": 526760960,
+        "elapsed_ns": 218574500,
+        "worker_callbacks": 48
+      },
+      {
+        "cpu": 11,
+        "cycles": 525168045,
+        "elapsed_ns": 217971500,
+        "worker_callbacks": 48
+      },
+      {
+        "cpu": 12,
+        "cycles": 524031827,
+        "elapsed_ns": 217271200,
+        "worker_callbacks": 48
+      },
+      {
+        "cpu": 13,
+        "cycles": 524929049,
+        "elapsed_ns": 217470000,
+        "worker_callbacks": 48
+      },
+      {
+        "cpu": 14,
+        "cycles": 525621847,
+        "elapsed_ns": 217958200,
+        "worker_callbacks": 48
+      },
+      {
+        "cpu": 15,
+        "cycles": 525095481,
+        "elapsed_ns": 217660900,
+        "worker_callbacks": 48
+      },
+      {
+        "cpu": 16,
+        "cycles": 530507502,
+        "elapsed_ns": 220368700,
+        "worker_callbacks": 48
+      },
+      {
+        "cpu": 17,
+        "cycles": 533029551,
+        "elapsed_ns": 220833300,
+        "worker_callbacks": 48
+      },
+      {
+        "cpu": 18,
+        "cycles": 528521501,
+        "elapsed_ns": 219199900,
+        "worker_callbacks": 48
+      },
+      {
+        "cpu": 19,
+        "cycles": 529334769,
+        "elapsed_ns": 219419900,
+        "worker_callbacks": 48
+      }
+    ]
+  },
+  "heldout_odd": {
+    "wall_ns_3_calls": 808600,
+    "by_cpu": [
+      {
+        "cpu": 0,
+        "cycles": 395022,
+        "elapsed_ns": 157700,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 1,
+        "cycles": 338176,
+        "elapsed_ns": 140200,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 2,
+        "cycles": 699576,
+        "elapsed_ns": 289400,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 3,
+        "cycles": 433002,
+        "elapsed_ns": 179100,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 4,
+        "cycles": 335273,
+        "elapsed_ns": 138900,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 5,
+        "cycles": 327774,
+        "elapsed_ns": 136000,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 6,
+        "cycles": 425018,
+        "elapsed_ns": 176100,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 7,
+        "cycles": 368414,
+        "elapsed_ns": 151700,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 8,
+        "cycles": 704655,
+        "elapsed_ns": 291100,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 9,
+        "cycles": 684093,
+        "elapsed_ns": 282500,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 10,
+        "cycles": 7258,
+        "elapsed_ns": 2200,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 11,
+        "cycles": 7257,
+        "elapsed_ns": 2200,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 12,
+        "cycles": 699574,
+        "elapsed_ns": 288300,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 13,
+        "cycles": 745053,
+        "elapsed_ns": 307000,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 14,
+        "cycles": 10159,
+        "elapsed_ns": 3200,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 15,
+        "cycles": 8465,
+        "elapsed_ns": 2900,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 16,
+        "cycles": 662323,
+        "elapsed_ns": 272200,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 17,
+        "cycles": 741181,
+        "elapsed_ns": 304600,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 18,
+        "cycles": 8225,
+        "elapsed_ns": 2700,
+        "worker_callbacks": 3
+      },
+      {
+        "cpu": 19,
+        "cycles": 13303,
+        "elapsed_ns": 2900,
+        "worker_callbacks": 3
+      }
+    ]
+  },
+  "sparse_additive_block": {
+    "wall_ns_3_calls": 4428600,
+    "by_cpu": [
+      {
+        "cpu": 0,
+        "cycles": 1976808,
+        "elapsed_ns": 817500,
+        "worker_callbacks": 12
+      },
+      {
+        "cpu": 1,
+        "cycles": 1913427,
+        "elapsed_ns": 791500,
+        "worker_callbacks": 12
+      },
+      {
+        "cpu": 2,
+        "cycles": 1856825,
+        "elapsed_ns": 769100,
+        "worker_callbacks": 12
+      },
+      {
+        "cpu": 3,
+        "cycles": 1948020,
+        "elapsed_ns": 804300,
+        "worker_callbacks": 12
+      },
+      {
+        "cpu": 4,
+        "cycles": 1747003,
+        "elapsed_ns": 721800,
+        "worker_callbacks": 12
+      },
+      {
+        "cpu": 5,
+        "cycles": 1554934,
+        "elapsed_ns": 643900,
+        "worker_callbacks": 12
+      },
+      {
+        "cpu": 6,
+        "cycles": 1680719,
+        "elapsed_ns": 694900,
+        "worker_callbacks": 12
+      },
+      {
+        "cpu": 7,
+        "cycles": 2130654,
+        "elapsed_ns": 879500,
+        "worker_callbacks": 12
+      },
+      {
+        "cpu": 8,
+        "cycles": 1616620,
+        "elapsed_ns": 669700,
+        "worker_callbacks": 12
+      },
+      {
+        "cpu": 9,
+        "cycles": 1779174,
+        "elapsed_ns": 735100,
+        "worker_callbacks": 12
+      },
+      {
+        "cpu": 10,
+        "cycles": 938811,
+        "elapsed_ns": 385500,
+        "worker_callbacks": 12
+      },
+      {
+        "cpu": 11,
+        "cycles": 924542,
+        "elapsed_ns": 381400,
+        "worker_callbacks": 12
+      },
+      {
+        "cpu": 12,
+        "cycles": 1828764,
+        "elapsed_ns": 752600,
+        "worker_callbacks": 12
+      },
+      {
+        "cpu": 13,
+        "cycles": 1737327,
+        "elapsed_ns": 715000,
+        "worker_callbacks": 12
+      },
+      {
+        "cpu": 14,
+        "cycles": 1022994,
+        "elapsed_ns": 418700,
+        "worker_callbacks": 12
+      },
+      {
+        "cpu": 15,
+        "cycles": 1965437,
+        "elapsed_ns": 808200,
+        "worker_callbacks": 12
+      },
+      {
+        "cpu": 16,
+        "cycles": 1821024,
+        "elapsed_ns": 751100,
+        "worker_callbacks": 12
+      },
+      {
+        "cpu": 17,
+        "cycles": 972196,
+        "elapsed_ns": 397400,
+        "worker_callbacks": 12
+      },
+      {
+        "cpu": 18,
+        "cycles": 1844245,
+        "elapsed_ns": 759300,
+        "worker_callbacks": 12
+      },
+      {
+        "cpu": 19,
+        "cycles": 2080581,
+        "elapsed_ns": 855400,
+        "worker_callbacks": 12
+      }
+    ]
+  }
+}

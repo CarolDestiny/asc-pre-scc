@@ -1,0 +1,38 @@
+[
+  {
+    "argv": [
+      "sc.exe",
+      "query",
+      "sepdrv5"
+    ],
+    "rc": 0,
+    "output": "\r\nSERVICE_NAME: sepdrv5 \r\n        TYPE               : 1  KERNEL_DRIVER  \r\n        STATE              : 4  RUNNING \r\n                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)\r\n        WIN32_EXIT_CODE    : 0  (0x0)\r\n        SERVICE_EXIT_CODE  : 0  (0x0)\r\n        CHECKPOINT         : 0x0\r\n        WAIT_HINT          : 0x0\r\n"
+  },
+  {
+    "argv": [
+      "sc.exe",
+      "query",
+      "sepdrv5"
+    ],
+    "rc": 0,
+    "output": "\r\nSERVICE_NAME: sepdrv5 \r\n        TYPE               : 1  KERNEL_DRIVER  \r\n        STATE              : 4  RUNNING \r\n                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)\r\n        WIN32_EXIT_CODE    : 0  (0x0)\r\n        SERVICE_EXIT_CODE  : 0  (0x0)\r\n        CHECKPOINT         : 0x0\r\n        WAIT_HINT          : 0x0\r\n"
+  },
+  {
+    "argv": [
+      "sc.exe",
+      "query",
+      "vtss"
+    ],
+    "rc": 0,
+    "output": "\r\nSERVICE_NAME: vtss \r\n        TYPE               : 1  KERNEL_DRIVER  \r\n        STATE              : 4  RUNNING \r\n                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)\r\n        WIN32_EXIT_CODE    : 0  (0x0)\r\n        SERVICE_EXIT_CODE  : 0  (0x0)\r\n        CHECKPOINT         : 0x0\r\n        WAIT_HINT          : 0x0\r\n"
+  },
+  {
+    "argv": [
+      "sc.exe",
+      "query",
+      "vtss"
+    ],
+    "rc": 0,
+    "output": "\r\nSERVICE_NAME: vtss \r\n        TYPE               : 1  KERNEL_DRIVER  \r\n        STATE              : 4  RUNNING \r\n                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)\r\n        WIN32_EXIT_CODE    : 0  (0x0)\r\n        SERVICE_EXIT_CODE  : 0  (0x0)\r\n        CHECKPOINT         : 0x0\r\n        WAIT_HINT          : 0x0\r\n"
+  }
+]

@@ -1,0 +1,21 @@
+Process	Module	Hardware Event Count:INST_RETIRED.ANY	Hardware Event Count:CPU_CLK_UNHALTED.THREAD	Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC	Hardware Event Count:UOPS_DISPATCHED.PORT_0	Hardware Event Count:UOPS_DISPATCHED.PORT_1	Hardware Event Count:UOPS_DISPATCHED.PORT_2_3_10	Hardware Event Count:UOPS_DISPATCHED.PORT_4_9	Hardware Event Count:UOPS_DISPATCHED.PORT_5_11	Hardware Event Count:UOPS_DISPATCHED.PORT_6	Hardware Event Count:UOPS_DISPATCHED.PORT_7_8	Hardware Event Count:FP_ARITH_DISPATCHED.PORT_0	Hardware Event Count:FP_ARITH_DISPATCHED.PORT_1	Hardware Event Count:FP_ARITH_DISPATCHED.PORT_5	Module Path	PID
+python.exe	native_batch_r5windows.dll	39050058575	12718019077	6208009312	9540014310	9480014220	12768019152	2016003024	4056006084	2440003660	2104003156	7864011796	7732011598	500000750	c:\users\23068\appdata\local\temp\tmpqqe0rqj9\src\native_batch_r5windows.dll	37124
+python.exe	python312.dll	3650005475	1832002748	844001266	424000636	288000432	1232001848	612000918	544000816	676001014	608000912	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\python312.dll	37124
+python.exe	ucrtbase.dll	934001401	410000615	186000279	68000102	36000054	184000276	264000396	80000120	140000210	264000396	0	0	0	c:\windows\system32\ucrtbase.dll	37124
+python.exe	_multiarray_umath.cp312-win_amd64.pyd	182000273	172000258	66000099	4000006	16000024	24000036	36000054	8000012	36000054	28000042	0	4000006	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\_core\_multiarray_umath.cp312-win_amd64.pyd"	37124
+python.exe	ntdll.dll	158000237	116000174	70000105	0	20000030	60000090	56000084	24000036	24000036	28000042	0	0	0	c:\windows\system32\ntdll.dll	37124
+python.exe	_ctypes.pyd	154000231	60000090	28000042	4000006	12000018	36000054	44000066	16000024	12000018	40000060	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\dlls\_ctypes.pyd	37124
+python.exe	vcruntime140.dll	78000117	42000063	22000033	4000006	8000012	20000030	16000024	16000024	16000024	8000012	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\vcruntime140.dll	37124
+python.exe	libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll	20000030	4000006	2000003	0	0	4000006	0	0	0	0	8000012	4000006	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy.libs\libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll"	37124
+python.exe	native_batch_final.dll	16000024	10000015	4000006	12000018	0	8000012	0	0	0	0	0	0	0	c:\users\23068\appdata\local\temp\tmpqqe0rqj9\src\native_batch_final.dll	37124
+python.exe	libcrypto-3-x64.dll	12000018	10000015	4000006	4000006	0	8000012	4000006	8000012	0	0	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\dlls\libcrypto-3-x64.dll	37124
+python.exe	libffi-8.dll	8000012	6000009	4000006	0	0	4000006	0	0	0	4000006	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\dlls\libffi-8.dll	37124
+python.exe	_pcg64.cp312-win_amd64.pyd	6000009	0	0	0	0	8000012	4000006	0	4000006	0	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\_pcg64.cp312-win_amd64.pyd"	37124
+python.exe	combase.dll	4000006	4000006	0	0	0	0	0	0	0	0	0	0	0	c:\windows\system32\combase.dll	37124
+python.exe	ntoskrnl.exe	2000003	18000027	2000003	4000006	4000006	4000006	0	4000006	4000006	4000006	0	0	0	c:\windows\system32\ntoskrnl.exe	37124
+python.exe	kernel32.dll	2000003	6000009	0	0	0	0	0	4000006	4000006	0	0	0	0	c:\windows\system32\kernel32.dll	37124
+python.exe	rpcrt4.dll	2000003	2000003	0	0	0	0	0	0	0	0	0	0	0	c:\windows\system32\rpcrt4.dll	37124
+python.exe	_generator.cp312-win_amd64.pyd	2000003	2000003	0	0	0	0	0	4000006	0	0	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\_generator.cp312-win_amd64.pyd"	37124
+python.exe	kernelbase.dll	0	2000003	4000006	0	0	4000006	0	4000006	4000006	0	0	0	0	c:\windows\system32\kernelbase.dll	37124
+python.exe	_common.cp312-win_amd64.pyd	0	2000003	2000003	0	0	0	0	0	0	0	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\_common.cp312-win_amd64.pyd"	37124
+python.exe	mtrand.cp312-win_amd64.pyd	0	0	2000003	0	0	0	0	0	0	0	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\mtrand.cp312-win_amd64.pyd"	37124

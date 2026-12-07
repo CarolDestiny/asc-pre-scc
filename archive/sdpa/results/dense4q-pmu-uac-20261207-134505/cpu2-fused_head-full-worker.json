@@ -1,0 +1,15 @@
+{
+  "pid": 27216,
+  "cpu": 2,
+  "mask": 4,
+  "mode": "fused_head",
+  "calls": 80,
+  "seed": 1148,
+  "packed_sha256": [
+    "476e06ab02acf022196966807ef8c30ed2680478db0b3cb2263b68d049909e84",
+    "47d94f7bf9a3d247f8784e5dae65ae737fffbac307f6593f06305573ab7e78e5",
+    "b0307dc01037fe741ac69eb26f79ce199870489179656056475c08cab240d944"
+  ],
+  "output_sha256": "dcaccf663233fc8fca9bc8d41c8c7d049df508b4efbd894a76e2c27bc5e9e722",
+  "numpy": "2.5.5"
+}

@@ -1,0 +1,23 @@
+Process	Module	Hardware Event Count:INST_RETIRED.ANY	Hardware Event Count:CPU_CLK_UNHALTED.THREAD	Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC	Hardware Event Count:UOPS_DISPATCHED.PORT_0	Hardware Event Count:UOPS_DISPATCHED.PORT_1	Hardware Event Count:UOPS_DISPATCHED.PORT_2_3_10	Hardware Event Count:UOPS_DISPATCHED.PORT_4_9	Hardware Event Count:UOPS_DISPATCHED.PORT_5_11	Hardware Event Count:UOPS_DISPATCHED.PORT_6	Hardware Event Count:UOPS_DISPATCHED.PORT_7_8	Hardware Event Count:FP_ARITH_DISPATCHED.PORT_0	Hardware Event Count:FP_ARITH_DISPATCHED.PORT_1	Hardware Event Count:FP_ARITH_DISPATCHED.PORT_5	Module Path	PID
+python.exe	native_batch_final.dll	12760019140	7816011724	3718005577	3612005418	3632005448	1724002586	80000120	4564006846	992001488	80000120	1220001830	1256001884	100000150	c:\users\23068\appdata\local\temp\tmp_ryv4vm3\src\native_batch_final.dll	36516
+python.exe	python312.dll	1830002745	984001476	484000726	224000336	160000240	692001038	304000456	276000414	364000546	300000450	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\python312.dll	36516
+python.exe	_pcg64.cp312-win_amd64.pyd	238000357	66000099	26000039	28000042	20000030	48000072	48000072	48000072	24000036	16000024	0	0	8000012	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\_pcg64.cp312-win_amd64.pyd"	36516
+python.exe	libcrypto-3-x64.dll	190000285	148000222	72000108	60000090	68000102	20000030	4000006	96000144	16000024	4000006	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\dlls\libcrypto-3-x64.dll	36516
+python.exe	_multiarray_umath.cp312-win_amd64.pyd	128000192	100000150	40000060	16000024	12000018	32000048	8000012	16000024	8000012	28000042	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\_core\_multiarray_umath.cp312-win_amd64.pyd"	36516
+python.exe	_generator.cp312-win_amd64.pyd	122000183	24000036	10000015	8000012	24000036	44000066	16000024	28000042	44000066	24000036	4000006	4000006	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\_generator.cp312-win_amd64.pyd"	36516
+python.exe	ucrtbase.dll	98000147	70000105	32000048	8000012	4000006	8000012	8000012	24000036	20000030	28000042	0	0	0	c:\windows\system32\ucrtbase.dll	36516
+python.exe	ntdll.dll	92000138	172000258	58000087	16000024	20000030	16000024	20000030	20000030	20000030	20000030	0	0	0	c:\windows\system32\ntdll.dll	36516
+python.exe	_common.cp312-win_amd64.pyd	44000066	10000015	10000015	4000006	4000006	16000024	4000006	12000018	0	20000030	4000006	4000006	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\_common.cp312-win_amd64.pyd"	36516
+python.exe	vcruntime140.dll	32000048	24000036	6000009	8000012	4000006	16000024	8000012	16000024	0	4000006	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\vcruntime140.dll	36516
+python.exe	kernelbase.dll	10000015	10000015	0	0	4000006	0	0	4000006	0	0	0	0	0	c:\windows\system32\kernelbase.dll	36516
+python.exe	_ctypes.pyd	8000012	20000030	2000003	0	0	4000006	8000012	4000006	0	0	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\dlls\_ctypes.pyd	36516
+python.exe	ntoskrnl.exe	6000009	20000030	14000021	0	4000006	0	0	0	4000006	0	0	0	0	c:\windows\system32\ntoskrnl.exe	36516
+python.exe	libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll	6000009	14000021	6000009	0	4000006	0	4000006	0	0	0	4000006	4000006	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy.libs\libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll"	36516
+python.exe	kernel32.dll	4000006	4000006	0	0	0	0	0	0	0	0	0	0	0	c:\windows\system32\kernel32.dll	36516
+python.exe	libffi-8.dll	2000003	0	2000003	0	0	0	0	0	0	0	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\dlls\libffi-8.dll	36516
+python.exe	mtrand.cp312-win_amd64.pyd	2000003	0	0	0	0	0	0	0	0	4000006	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\mtrand.cp312-win_amd64.pyd"	36516
+python.exe	rpcrt4.dll	0	0	2000003	0	0	0	0	0	4000006	0	0	0	0	c:\windows\system32\rpcrt4.dll	36516
+python.exe	msvcrt.dll	0	0	0	0	0	0	0	0	4000006	0	0	0	0	c:\windows\system32\msvcrt.dll	36516
+python.exe	bcryptprimitives.dll	0	0	2000003	0	0	0	0	0	0	0	0	0	0	c:\windows\system32\bcryptprimitives.dll	36516
+python.exe	combase.dll	0	6000009	2000003	0	0	4000006	0	0	0	0	0	0	0	c:\windows\system32\combase.dll	36516
+python.exe	clbcatq.dll	0	2000003	0	0	0	0	0	0	0	0	0	0	0	c:\windows\system32\clbcatq.dll	36516

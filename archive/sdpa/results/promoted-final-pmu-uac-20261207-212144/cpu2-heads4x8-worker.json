@@ -1,0 +1,26 @@
+{
+  "pid": 30976,
+  "exe": "D:\\python\\pythons\\cpython-3.12-windows-x86_64-none\\python.exe",
+  "cpu": 2,
+  "mask": 4,
+  "case": "heads4x8",
+  "calls": 16000,
+  "shape": [
+    8,
+    32,
+    4,
+    64
+  ],
+  "seed": 1148,
+  "input_sha256": [
+    "d863c5b25b4a6596966642cbf45efc5e97bac4cac61b9190d9d150ebaebe58cd",
+    "16e6017ea03ca778d2783167e15f8629e59746326a28b557e40de469e8572ab0",
+    "e30946414080d5fb7795d0c2ffd5907918d417374fc91696ef339a0470542914"
+  ],
+  "output_sha256": "8a29afbb4c746d24e3a21c40c225275d22449d489d9846ae0be214c43d868901",
+  "max_abs_error": 2.9796167644313698e-08,
+  "numpy": "2.5.5",
+  "module_paths": {
+    "native_batch_final.dll": "C:\\Users\\23068\\AppData\\Local\\Temp\\tmpqqe0rqj9\\src\\native_batch_final.dll"
+  }
+}

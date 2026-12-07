@@ -1,0 +1,26 @@
+{
+  "pid": 36516,
+  "exe": "D:\\python\\pythons\\cpython-3.12-windows-x86_64-none\\python.exe",
+  "cpu": 2,
+  "mask": 4,
+  "case": "decode",
+  "calls": 1000,
+  "shape": [
+    1,
+    1,
+    1,
+    64
+  ],
+  "seed": 1148,
+  "input_sha256": [
+    "6957cb2b9dafd07feff21eed9d15a0631d3ffc654ed4e11de649466b7c10bb6e",
+    "403b5dd5d9c69550a9f12a3304be8cac311c2b284c6785271b30ec5877e66ec5",
+    "710435e3dd5576f42fac57e45b71a564c1d3d1b8e688fb07fa5222ee48b8d028"
+  ],
+  "output_sha256": "6ba2bffabc35eb89aed4d26a60c7489fc452a3c258ae9a7bf21fad2666bb4c6f",
+  "max_abs_error": 2.0695823093469512e-10,
+  "numpy": "2.5.5",
+  "module_paths": {
+    "native_batch_final.dll": "C:\\Users\\23068\\AppData\\Local\\Temp\\tmp_ryv4vm3\\src\\native_batch_final.dll"
+  }
+}

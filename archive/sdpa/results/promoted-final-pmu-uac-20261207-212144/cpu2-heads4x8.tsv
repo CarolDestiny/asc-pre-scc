@@ -1,0 +1,22 @@
+Process	Module	Hardware Event Count:INST_RETIRED.ANY	Hardware Event Count:CPU_CLK_UNHALTED.THREAD	Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC	Hardware Event Count:UOPS_DISPATCHED.PORT_0	Hardware Event Count:UOPS_DISPATCHED.PORT_1	Hardware Event Count:UOPS_DISPATCHED.PORT_2_3_10	Hardware Event Count:UOPS_DISPATCHED.PORT_4_9	Hardware Event Count:UOPS_DISPATCHED.PORT_5_11	Hardware Event Count:UOPS_DISPATCHED.PORT_6	Hardware Event Count:UOPS_DISPATCHED.PORT_7_8	Hardware Event Count:FP_ARITH_DISPATCHED.PORT_0	Hardware Event Count:FP_ARITH_DISPATCHED.PORT_1	Hardware Event Count:FP_ARITH_DISPATCHED.PORT_5	Module Path	PID
+python.exe	native_batch_final.dll	16230024345	6002009003	2912004368	4932007398	4916007374	6212009318	404000606	2684004026	1620002430	432000648	2428003642	2448003672	196000294	c:\users\23068\appdata\local\temp\tmpqqe0rqj9\src\native_batch_final.dll	30976
+python.exe	python312.dll	3590005385	1664002496	816001224	352000528	332000498	1296001944	644000966	544000816	680001020	560000840	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\python312.dll	30976
+python.exe	_ctypes.pyd	198000297	68000102	36000054	20000030	24000036	88000132	44000066	16000024	28000042	44000066	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\dlls\_ctypes.pyd	30976
+python.exe	ntdll.dll	138000207	118000177	54000081	12000018	8000012	28000042	16000024	12000018	28000042	24000036	0	0	0	c:\windows\system32\ntdll.dll	30976
+python.exe	_multiarray_umath.cp312-win_amd64.pyd	130000195	126000189	72000108	8000012	4000006	44000066	20000030	36000054	28000042	24000036	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\_core\_multiarray_umath.cp312-win_amd64.pyd"	30976
+python.exe	ucrtbase.dll	126000189	66000099	24000036	4000006	8000012	28000042	20000030	20000030	16000024	16000024	0	0	0	c:\windows\system32\ucrtbase.dll	30976
+python.exe	vcruntime140.dll	54000081	48000072	12000018	4000006	4000006	20000030	16000024	8000012	16000024	16000024	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\vcruntime140.dll	30976
+python.exe	libcrypto-3-x64.dll	16000024	8000012	6000009	4000006	4000006	0	0	4000006	4000006	4000006	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\dlls\libcrypto-3-x64.dll	30976
+python.exe	kernelbase.dll	6000009	6000009	0	4000006	0	0	0	4000006	0	0	0	0	0	c:\windows\system32\kernelbase.dll	30976
+python.exe	_generator.cp312-win_amd64.pyd	6000009	0	0	0	0	0	0	0	0	4000006	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\_generator.cp312-win_amd64.pyd"	30976
+python.exe	_pcg64.cp312-win_amd64.pyd	6000009	2000003	0	0	0	0	0	0	0	4000006	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\_pcg64.cp312-win_amd64.pyd"	30976
+python.exe	kernel32.dll	4000006	10000015	6000009	0	0	0	4000006	4000006	0	0	0	0	0	c:\windows\system32\kernel32.dll	30976
+python.exe	libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll	4000006	0	0	0	0	0	4000006	0	0	0	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy.libs\libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll"	30976
+python.exe	_common.cp312-win_amd64.pyd	4000006	2000003	0	0	0	0	0	0	0	0	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\_common.cp312-win_amd64.pyd"	30976
+python.exe	libffi-8.dll	2000003	8000012	8000012	0	0	0	0	0	0	0	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\dlls\libffi-8.dll	30976
+python.exe	combase.dll	2000003	0	0	0	0	0	0	0	0	0	0	0	0	c:\windows\system32\combase.dll	30976
+python.exe	mtrand.cp312-win_amd64.pyd	2000003	2000003	0	0	0	0	0	0	0	0	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\mtrand.cp312-win_amd64.pyd"	30976
+python.exe	ntoskrnl.exe	0	22000033	6000009	0	8000012	0	0	4000006	0	4000006	0	0	0	c:\windows\system32\ntoskrnl.exe	30976
+python.exe	rpcrt4.dll	0	0	0	0	0	4000006	0	0	0	0	0	0	0	c:\windows\system32\rpcrt4.dll	30976
+python.exe	user32.dll	0	2000003	0	0	0	0	0	0	0	0	0	0	0	c:\windows\system32\user32.dll	30976
+python.exe	_bounded_integers.cp312-win_amd64.pyd	0	0	2000003	4000006	0	0	0	0	0	0	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\_bounded_integers.cp312-win_amd64.pyd"	30976

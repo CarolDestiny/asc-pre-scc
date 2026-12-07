@@ -1,0 +1,19 @@
+Process	Module	Hardware Event Count:INST_RETIRED.ANY	Hardware Event Count:CPU_CLK_UNHALTED.THREAD	Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC	Hardware Event Count:ARITH.FPDIV_ACTIVE	Hardware Event Count:UOPS_RETIRED.ALL	Hardware Event Count:UOPS_RETIRED.FPDIV	Module Path	PID
+python.exe	native_batch_final.dll	34576051864	24090036135	14302021453	785002355	62260093390	48000072	c:\users\23068\appdata\local\temp\tmp_ryv4vm3\src\native_batch_final.dll	27844
+python.exe	python312.dll	2384003576	1498002247	858001287	0	2364003546	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\python312.dll	27844
+python.exe	ucrtbase.dll	150000225	162000243	88000132	0	302000453	0	c:\windows\system32\ucrtbase.dll	27844
+python.exe	ntdll.dll	122000183	118000177	86000129	0	96000144	0	c:\windows\system32\ntdll.dll	27844
+python.exe	_ctypes.pyd	70000105	44000066	30000045	0	88000132	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\dlls\_ctypes.pyd	27844
+python.exe	_multiarray_umath.cp312-win_amd64.pyd	68000102	80000120	22000033	3000009	74000111	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\_core\_multiarray_umath.cp312-win_amd64.pyd"	27844
+python.exe	vcruntime140.dll	64000096	62000093	26000039	0	54000081	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\vcruntime140.dll	27844
+python.exe	libcrypto-3-x64.dll	10000015	8000012	4000006	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\dlls\libcrypto-3-x64.dll	27844
+python.exe	kernelbase.dll	8000012	8000012	6000009	0	2000003	0	c:\windows\system32\kernelbase.dll	27844
+python.exe	kernel32.dll	4000006	18000027	4000006	0	16000024	0	c:\windows\system32\kernel32.dll	27844
+python.exe	libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll	4000006	2000003	2000003	0	8000012	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy.libs\libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll"	27844
+python.exe	_generator.cp312-win_amd64.pyd	4000006	2000003	2000003	0	2000003	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\_generator.cp312-win_amd64.pyd"	27844
+python.exe	ntoskrnl.exe	2000003	20000030	8000012	0	6000009	0	c:\windows\system32\ntoskrnl.exe	27844
+python.exe	combase.dll	2000003	2000003	2000003	0	2000003	0	c:\windows\system32\combase.dll	27844
+python.exe	mtrand.cp312-win_amd64.pyd	2000003	2000003	2000003	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\mtrand.cp312-win_amd64.pyd"	27844
+python.exe	rpcrt4.dll	0	2000003	2000003	0	0	0	c:\windows\system32\rpcrt4.dll	27844
+python.exe	libffi-8.dll	0	8000012	4000006	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\dlls\libffi-8.dll	27844
+python.exe	_pcg64.cp312-win_amd64.pyd	0	2000003	0	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\_pcg64.cp312-win_amd64.pyd"	27844

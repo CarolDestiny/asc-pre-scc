@@ -1,0 +1,18 @@
+{
+  "status": "blocked_before_collection",
+  "valid_collections": 0,
+  "cases": ["cpu2-fused_head-full", "cpu2-dense4share-full", "cpu8-fused_head-full", "cpu8-dense4share-full"],
+  "raw_evidence": "Each case has .json (argv and exit code 1), .stderr (original VTune diagnostic) and .stdout. No VTune event result or worker completion record was produced. All PMU quantities and ratios are missing, not zero.",
+  "diagnosis": "VTune 2026.6.0 could not enable hardware event-based sampling/tracing in the current non-elevated session. Its diagnostic suggests checking the driver and running as administrator. Read-only sc.exe query after attempts shows sepdrv5 and vtss RUNNING; not evidence of a missing driver. No privileged test was made to isolate the cause, and no policy was changed.",
+  "event_catalog": "../dense4q-pmu-events.txt is raw stdout/stderr of vtune -collect-with runsa -knob event-config=?; enumeration succeeded but does not indicate events were measured or programmable under this token.",
+  "build": "One bench.build DLL was prepared for all four targets, containing both exports. See build.json for exact binary hash. The unit.cpp hash matches the earlier dense4q-63413a5-pcore.json; a fresh build is not byte-identical to that earlier DLL.",
+  "intended_scope": "One process per CPU and export, user-mode only, no child processes. CPU2 mask 0x4 or CPU8 mask 0x100 verified by the worker before loading NumPy. B=H=1, Nq=Nk=2048, D=Dv=64. Identical seed, fp64 contiguous Q, frozen 4-key fp64 pack, contiguous fp32 V. Mode 12, scale 1/8, noncausal, null mask. Reuse buffers for 80 native head calls including the first; not a full-call timing. No completed workload or affinity verification claimed for these failed attempts.",
+  "recalculation_if_valid_data_exist": {
+    "scope": "Export VTune hw-events grouped by process, module, function and logical CPU (or equivalent filters). Keep only completed worker PID, pinned logical CPU and fused_avx2.dll, including out-of-line helpers; exclude other modules and process-wide totals. Sum disjoint leaf rows only. Confirm matching packed input hashes, valid outputs and complete call counts for both modes before comparing.",
+    "counts": "Use VTune estimated event counts, not sample counts; do not multiply them again by sample-after value or multiplex adjustment. For each event, C/call = scoped event count / completed calls. C/cycle = scoped event count / scoped CPU_CLK_UNHALTED.THREAD. IPC = scoped INST_RETIRED.ANY / scoped cycles. Compare new/old only within the same CPU and event definition. Treat unsupported, unscheduled, sparse or unverifiable data as unavailable, not zero.",
+    "P_ports": "UOPS_DISPATCHED.PORT_* per cycle is uop traffic for that port/group, not a percent busy or an FMA count. Do not equate FP_ARITH_DISPATCHED.* aliases with FMA-only events or add aliases together.",
+    "P_FP": "For the three requested retired DP arithmetic event classes only, 4*C256_PD + 2*C128_PD + Cscalar_DP gives lane-weighted arithmetic operations under VTune event definitions. FM(N)ADD/SUB already counts twice; no extra factor of two. Other arithmetic instructions are included. Not an FMA instruction count or FMA utilization.",
+    "E": "Use E-specific UOPS_RETIRED.ALL, UOPS_RETIRED.FPDIV and ARITH.FPDIV_ACTIVE only as labeled (uops, divide uops and divider-active cycles), plus the fixed counters. These do not measure vector FMA throughput. Do not import P-core port mappings or calculate an E FMA utilization."
+  },
+  "actual_counts": null
+}

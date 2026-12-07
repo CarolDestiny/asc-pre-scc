@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "C:\\Program Files (x86)\\Intel\\oneAPI\\vtune\\2026.6\\bin64\\vtune.exe",
+    "-collect-with",
+    "runsa",
+    "-knob",
+    "event-mode=user",
+    "-knob",
+    "event-config=CPU_CLK_UNHALTED.THREAD,INST_RETIRED.ANY,UOPS_RETIRED.ALL,UOPS_RETIRED.FPDIV,ARITH.FPDIV_ACTIVE",
+    "-no-follow-child",
+    "-no-summary",
+    "-r",
+    "C:\\Users\\23068\\AppData\\Local\\Temp\\tmpqqe0rqj9\\cpu8-decode",
+    "--",
+    "D:\\python\\pythons\\cpython-3.12-windows-x86_64-none\\python.exe",
+    "-I",
+    "-B",
+    "C:\\Users\\23068\\AppData\\Local\\Temp\\tmpqqe0rqj9\\native_final_ports.py",
+    "worker",
+    "C:\\Users\\23068\\AppData\\Local\\Temp\\tmpqqe0rqj9\\site.json",
+    "C:\\Users\\23068\\AppData\\Local\\Temp\\tmpqqe0rqj9\\src",
+    "8",
+    "decode",
+    "1000",
+    "C:\\Users\\23068\\AppData\\Local\\Temp\\tmpqqe0rqj9\\cpu8-decode-worker.json"
+  ],
+  "returncode": 0
+}

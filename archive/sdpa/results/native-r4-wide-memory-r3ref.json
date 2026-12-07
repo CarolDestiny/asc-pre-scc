@@ -1,0 +1,29 @@
+{
+  "r3": {
+    "before": {
+      "ws": 572526592,
+      "peak_ws": 572526592,
+      "peak_pagefile": 1201090560
+    },
+    "after": {
+      "ws": 593186816,
+      "peak_ws": 1737203712,
+      "peak_pagefile": 2382204928
+    },
+    "sha256": "77dac173c6e619f944ccf7acb1c22be4ac3b99a4e6d11c547b7830dfd007fb5f"
+  },
+  "r4": {
+    "before": {
+      "ws": 572485632,
+      "peak_ws": 572485632,
+      "peak_pagefile": 1200984064
+    },
+    "after": {
+      "ws": 593125376,
+      "peak_ws": 1266331648,
+      "peak_pagefile": 1910050816
+    },
+    "sha256": "a4613c2d9da93618f2db8aaaf3b2a8b472bed46fad02a82b7ce000dea47ce68c"
+  },
+  "control": "rebuilt R3 with Bias passed by const reference"
+}

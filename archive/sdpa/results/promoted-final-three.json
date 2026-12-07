@@ -1,0 +1,2783 @@
+{
+  "checks": [
+    {
+      "base": 12,
+      "directed": 24,
+      "random": 64,
+      "invalid": 26,
+      "seed": 20261207
+    },
+    [
+      ">f2:compensated:10.0",
+      ">f2:compensated:6.25",
+      ">f2:constant:-inf",
+      ">f2:constant:-10000.0",
+      ">f2:invalid-tail:mask:nan",
+      ">f2:invalid-tail:mask:inf",
+      ">f2:invalid-tail:mask:10016.0",
+      ">f2:invalid-tail:mask:-10016.0",
+      ">f2:invalid-tail:k:nan",
+      ">f2:invalid-tail:v:inf",
+      ">f4:compensated:10.0",
+      ">f4:compensated:6.25",
+      ">f4:constant:-inf",
+      ">f4:constant:-10000.0",
+      ">f4:invalid-tail:mask:nan",
+      ">f4:invalid-tail:mask:inf",
+      ">f4:invalid-tail:mask:10016.0",
+      ">f4:invalid-tail:mask:-10016.0",
+      ">f4:invalid-tail:k:nan",
+      ">f4:invalid-tail:v:inf",
+      ">f8:compensated:10.0",
+      ">f8:compensated:6.25",
+      ">f8:constant:-inf",
+      ">f8:constant:-10000.0",
+      ">f8:invalid-tail:mask:nan",
+      ">f8:invalid-tail:mask:inf",
+      ">f8:invalid-tail:mask:10016.0",
+      ">f8:invalid-tail:mask:-10016.0",
+      ">f8:invalid-tail:k:nan",
+      ">f8:invalid-tail:v:inf"
+    ],
+    "native_batch_final.dll:sdpa_batch"
+  ],
+  "hardware": {
+    "cpus": [
+      {
+        "Name": "Intel(R) Core(TM) i9-14900HX",
+        "NumberOfCores": 24,
+        "NumberOfLogicalProcessors": 24
+      }
+    ],
+    "ram_bytes": 33959055360,
+    "power_plan": "\u7535\u6e90\u65b9\u6848 GUID: 6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo)",
+    "power_source": "ac",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "hashes": {
+    "candidate.py": "856d81a12d41c8a9250d837d352f830b2c95dac1545b15f0eed587e5dd2bc9d5",
+    "_native_batch.py": "4b6d7ecf216c3b1c63888d5a9e1a5fca60a40192809d9d01997a60028a3bff59",
+    "native_batch_close.dll": "bfb7b7510de2cdd4c33025aa80e715fda6323e76f303d77ba2e09ee13cb6655f",
+    "native_batch_final.dll": "93958aa5cde72a17dabd0b759519757060c841075207597844f81a6d7ff94e48",
+    "native_batch_r5panels.dll": "5fac51b8c64f57a701a52fad7f5358646927ff3ce1f13b30eccd23ae88a84004",
+    "native_batch_r5windows.dll": "b7b0aa9e80f91647e59fc9ccbd855e4a90db18f9f176ce5bbaadc72be56fc284",
+    "fused_tiles.dll": "c4e322d00e7b66f3c240da235fa734c7ac7f2bcf3f4867135e17dae43eab8a3e"
+  },
+  "batches": [
+    {
+      "name": "shape_head1",
+      "batch": 0,
+      "ms": {
+        "qk12_pe_cv": 0.36755,
+        "native_batch_r5panels": 0.44075,
+        "native_batch_final": 0.303
+      },
+      "wins": {
+        "qk12_pe_cv": 18,
+        "native_batch_r5panels": 17
+      },
+      "trials": [
+        {
+          "seed": 601071,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 418800,
+            "native_batch_final": 325900,
+            "native_batch_r5panels": 412600
+          },
+          "sha": [
+            "75452dbc1efe47e14346dc7879c3ae05aabd0f709fb0192a0b9450c5bc8f8f71",
+            "481ae4894fed484a83dbbeecdaa2b2c9d208df0c5650e7f6b977dec87a920859",
+            "482b105a2a3f7b0ec770ba0862561415cb9b0017c104ba98335a0f8e63ac9d5c"
+          ]
+        },
+        {
+          "seed": 601071,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 337100,
+            "qk12_pe_cv": 381700,
+            "native_batch_final": 300400
+          },
+          "sha": [
+            "75452dbc1efe47e14346dc7879c3ae05aabd0f709fb0192a0b9450c5bc8f8f71",
+            "481ae4894fed484a83dbbeecdaa2b2c9d208df0c5650e7f6b977dec87a920859",
+            "482b105a2a3f7b0ec770ba0862561415cb9b0017c104ba98335a0f8e63ac9d5c"
+          ]
+        },
+        {
+          "seed": 601071,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 342500,
+            "native_batch_final": 299900,
+            "qk12_pe_cv": 363400
+          },
+          "sha": [
+            "75452dbc1efe47e14346dc7879c3ae05aabd0f709fb0192a0b9450c5bc8f8f71",
+            "481ae4894fed484a83dbbeecdaa2b2c9d208df0c5650e7f6b977dec87a920859",
+            "482b105a2a3f7b0ec770ba0862561415cb9b0017c104ba98335a0f8e63ac9d5c"
+          ]
+        },
+        {
+          "seed": 601071,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 298600,
+            "qk12_pe_cv": 357200,
+            "native_batch_r5panels": 479900
+          },
+          "sha": [
+            "75452dbc1efe47e14346dc7879c3ae05aabd0f709fb0192a0b9450c5bc8f8f71",
+            "481ae4894fed484a83dbbeecdaa2b2c9d208df0c5650e7f6b977dec87a920859",
+            "482b105a2a3f7b0ec770ba0862561415cb9b0017c104ba98335a0f8e63ac9d5c"
+          ]
+        },
+        {
+          "seed": 601071,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 304000,
+            "native_batch_r5panels": 509600,
+            "qk12_pe_cv": 366400
+          },
+          "sha": [
+            "75452dbc1efe47e14346dc7879c3ae05aabd0f709fb0192a0b9450c5bc8f8f71",
+            "481ae4894fed484a83dbbeecdaa2b2c9d208df0c5650e7f6b977dec87a920859",
+            "482b105a2a3f7b0ec770ba0862561415cb9b0017c104ba98335a0f8e63ac9d5c"
+          ]
+        },
+        {
+          "seed": 601071,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 357700,
+            "native_batch_r5panels": 517200,
+            "native_batch_final": 303100
+          },
+          "sha": [
+            "75452dbc1efe47e14346dc7879c3ae05aabd0f709fb0192a0b9450c5bc8f8f71",
+            "481ae4894fed484a83dbbeecdaa2b2c9d208df0c5650e7f6b977dec87a920859",
+            "482b105a2a3f7b0ec770ba0862561415cb9b0017c104ba98335a0f8e63ac9d5c"
+          ]
+        },
+        {
+          "seed": 601072,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 336300,
+            "qk12_pe_cv": 383400,
+            "native_batch_final": 302900
+          },
+          "sha": [
+            "ffabf18f75f94211af6a3782ca3d54efe630ae1904aeea692f5072dd079c937d",
+            "23873ac2c38cd790197bb03b99335357e2300ceab66ca17c424fc334fa1bf80b",
+            "af23ec8b677e8d86f11612397b46b9d9751164929193031924bbe8e30aab1d38"
+          ]
+        },
+        {
+          "seed": 601072,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 356600,
+            "native_batch_final": 337500,
+            "qk12_pe_cv": 380000
+          },
+          "sha": [
+            "ffabf18f75f94211af6a3782ca3d54efe630ae1904aeea692f5072dd079c937d",
+            "23873ac2c38cd790197bb03b99335357e2300ceab66ca17c424fc334fa1bf80b",
+            "af23ec8b677e8d86f11612397b46b9d9751164929193031924bbe8e30aab1d38"
+          ]
+        },
+        {
+          "seed": 601072,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 300900,
+            "qk12_pe_cv": 357900,
+            "native_batch_r5panels": 468900
+          },
+          "sha": [
+            "ffabf18f75f94211af6a3782ca3d54efe630ae1904aeea692f5072dd079c937d",
+            "23873ac2c38cd790197bb03b99335357e2300ceab66ca17c424fc334fa1bf80b",
+            "af23ec8b677e8d86f11612397b46b9d9751164929193031924bbe8e30aab1d38"
+          ]
+        },
+        {
+          "seed": 601072,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 346800,
+            "native_batch_r5panels": 528800,
+            "qk12_pe_cv": 384900
+          },
+          "sha": [
+            "ffabf18f75f94211af6a3782ca3d54efe630ae1904aeea692f5072dd079c937d",
+            "23873ac2c38cd790197bb03b99335357e2300ceab66ca17c424fc334fa1bf80b",
+            "af23ec8b677e8d86f11612397b46b9d9751164929193031924bbe8e30aab1d38"
+          ]
+        },
+        {
+          "seed": 601072,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 357200,
+            "native_batch_r5panels": 548400,
+            "native_batch_final": 305300
+          },
+          "sha": [
+            "ffabf18f75f94211af6a3782ca3d54efe630ae1904aeea692f5072dd079c937d",
+            "23873ac2c38cd790197bb03b99335357e2300ceab66ca17c424fc334fa1bf80b",
+            "af23ec8b677e8d86f11612397b46b9d9751164929193031924bbe8e30aab1d38"
+          ]
+        },
+        {
+          "seed": 601072,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 368700,
+            "native_batch_final": 302100,
+            "native_batch_r5panels": 338700
+          },
+          "sha": [
+            "ffabf18f75f94211af6a3782ca3d54efe630ae1904aeea692f5072dd079c937d",
+            "23873ac2c38cd790197bb03b99335357e2300ceab66ca17c424fc334fa1bf80b",
+            "af23ec8b677e8d86f11612397b46b9d9751164929193031924bbe8e30aab1d38"
+          ]
+        },
+        {
+          "seed": 601073,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 346000,
+            "native_batch_final": 307200,
+            "qk12_pe_cv": 369300
+          },
+          "sha": [
+            "504d5255c4859cb2e6472d3e2fd9d3240a8b4611777b7920ee36b55f9e45b88a",
+            "4cfa2e2745af2cd67043b27c48f31232fadf27559281d42e1a9f81fb4b76e737",
+            "ef583a54fb634fe01aaf68ce383d18bba96584594ed9fa9fb9b2261b303668ff"
+          ]
+        },
+        {
+          "seed": 601073,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 299300,
+            "qk12_pe_cv": 362700,
+            "native_batch_r5panels": 487900
+          },
+          "sha": [
+            "504d5255c4859cb2e6472d3e2fd9d3240a8b4611777b7920ee36b55f9e45b88a",
+            "4cfa2e2745af2cd67043b27c48f31232fadf27559281d42e1a9f81fb4b76e737",
+            "ef583a54fb634fe01aaf68ce383d18bba96584594ed9fa9fb9b2261b303668ff"
+          ]
+        },
+        {
+          "seed": 601073,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 302900,
+            "native_batch_r5panels": 562600,
+            "qk12_pe_cv": 369500
+          },
+          "sha": [
+            "504d5255c4859cb2e6472d3e2fd9d3240a8b4611777b7920ee36b55f9e45b88a",
+            "4cfa2e2745af2cd67043b27c48f31232fadf27559281d42e1a9f81fb4b76e737",
+            "ef583a54fb634fe01aaf68ce383d18bba96584594ed9fa9fb9b2261b303668ff"
+          ]
+        },
+        {
+          "seed": 601073,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 357900,
+            "native_batch_r5panels": 518900,
+            "native_batch_final": 305700
+          },
+          "sha": [
+            "504d5255c4859cb2e6472d3e2fd9d3240a8b4611777b7920ee36b55f9e45b88a",
+            "4cfa2e2745af2cd67043b27c48f31232fadf27559281d42e1a9f81fb4b76e737",
+            "ef583a54fb634fe01aaf68ce383d18bba96584594ed9fa9fb9b2261b303668ff"
+          ]
+        },
+        {
+          "seed": 601073,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 359900,
+            "native_batch_final": 298800,
+            "native_batch_r5panels": 336500
+          },
+          "sha": [
+            "504d5255c4859cb2e6472d3e2fd9d3240a8b4611777b7920ee36b55f9e45b88a",
+            "4cfa2e2745af2cd67043b27c48f31232fadf27559281d42e1a9f81fb4b76e737",
+            "ef583a54fb634fe01aaf68ce383d18bba96584594ed9fa9fb9b2261b303668ff"
+          ]
+        },
+        {
+          "seed": 601073,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 307700,
+            "qk12_pe_cv": 368700,
+            "native_batch_final": 313400
+          },
+          "sha": [
+            "504d5255c4859cb2e6472d3e2fd9d3240a8b4611777b7920ee36b55f9e45b88a",
+            "4cfa2e2745af2cd67043b27c48f31232fadf27559281d42e1a9f81fb4b76e737",
+            "ef583a54fb634fe01aaf68ce383d18bba96584594ed9fa9fb9b2261b303668ff"
+          ]
+        }
+      ],
+      "warmups": [
+        {
+          "seed": 601070,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 741300,
+            "native_batch_r5panels": 758400,
+            "native_batch_final": 337500
+          },
+          "sha": [
+            "09cad2b1b40b7d6ba71bd9f8caaf6d4aacc0d0deba4770fc74b0022a84b796bd",
+            "4006d0c535dedbf41a3b4d8b7da9ae20cbafb4715d244f5c77187674b31a9f17",
+            "92f8385b1141b2d895ec8b20dc25733332c2e248367928a57d6fca8461f2f7fb"
+          ]
+        },
+        {
+          "seed": 601070,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 379100,
+            "native_batch_final": 326000,
+            "native_batch_r5panels": 365600
+          },
+          "sha": [
+            "09cad2b1b40b7d6ba71bd9f8caaf6d4aacc0d0deba4770fc74b0022a84b796bd",
+            "4006d0c535dedbf41a3b4d8b7da9ae20cbafb4715d244f5c77187674b31a9f17",
+            "92f8385b1141b2d895ec8b20dc25733332c2e248367928a57d6fca8461f2f7fb"
+          ]
+        },
+        {
+          "seed": 601070,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 376300,
+            "qk12_pe_cv": 381900,
+            "native_batch_final": 302800
+          },
+          "sha": [
+            "09cad2b1b40b7d6ba71bd9f8caaf6d4aacc0d0deba4770fc74b0022a84b796bd",
+            "4006d0c535dedbf41a3b4d8b7da9ae20cbafb4715d244f5c77187674b31a9f17",
+            "92f8385b1141b2d895ec8b20dc25733332c2e248367928a57d6fca8461f2f7fb"
+          ]
+        },
+        {
+          "seed": 601070,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 465500,
+            "native_batch_final": 305200,
+            "qk12_pe_cv": 367800
+          },
+          "sha": [
+            "09cad2b1b40b7d6ba71bd9f8caaf6d4aacc0d0deba4770fc74b0022a84b796bd",
+            "4006d0c535dedbf41a3b4d8b7da9ae20cbafb4715d244f5c77187674b31a9f17",
+            "92f8385b1141b2d895ec8b20dc25733332c2e248367928a57d6fca8461f2f7fb"
+          ]
+        },
+        {
+          "seed": 601070,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 341500,
+            "qk12_pe_cv": 397000,
+            "native_batch_r5panels": 359400
+          },
+          "sha": [
+            "09cad2b1b40b7d6ba71bd9f8caaf6d4aacc0d0deba4770fc74b0022a84b796bd",
+            "4006d0c535dedbf41a3b4d8b7da9ae20cbafb4715d244f5c77187674b31a9f17",
+            "92f8385b1141b2d895ec8b20dc25733332c2e248367928a57d6fca8461f2f7fb"
+          ]
+        },
+        {
+          "seed": 601070,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 314800,
+            "native_batch_r5panels": 333900,
+            "qk12_pe_cv": 367800
+          },
+          "sha": [
+            "09cad2b1b40b7d6ba71bd9f8caaf6d4aacc0d0deba4770fc74b0022a84b796bd",
+            "4006d0c535dedbf41a3b4d8b7da9ae20cbafb4715d244f5c77187674b31a9f17",
+            "92f8385b1141b2d895ec8b20dc25733332c2e248367928a57d6fca8461f2f7fb"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "decode",
+      "batch": 0,
+      "ms": {
+        "qk12_pe_cv": 0.5059,
+        "native_batch_r5panels": 0.4326,
+        "native_batch_final": 0.4501
+      },
+      "wins": {
+        "qk12_pe_cv": 13,
+        "native_batch_r5panels": 8
+      },
+      "trials": [
+        {
+          "seed": 601411,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 719800,
+            "native_batch_final": 508100,
+            "native_batch_r5panels": 501400
+          },
+          "sha": [
+            "2e60a3fee537f6b7ee1194640681eece72dd97ac93c7ca2a68de5f59995348ed",
+            "e4e00cb3891ba0580f143631f0aeae0b91129fd231ea050e4381b07e632c58ed",
+            "eb2ded27b761eddb875383da8c5e71176830bf7e97182e312df8f5c47fef501c"
+          ]
+        },
+        {
+          "seed": 601411,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 516500,
+            "qk12_pe_cv": 821300,
+            "native_batch_final": 645500
+          },
+          "sha": [
+            "2e60a3fee537f6b7ee1194640681eece72dd97ac93c7ca2a68de5f59995348ed",
+            "e4e00cb3891ba0580f143631f0aeae0b91129fd231ea050e4381b07e632c58ed",
+            "eb2ded27b761eddb875383da8c5e71176830bf7e97182e312df8f5c47fef501c"
+          ]
+        },
+        {
+          "seed": 601411,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 464500,
+            "native_batch_final": 372500,
+            "qk12_pe_cv": 388900
+          },
+          "sha": [
+            "2e60a3fee537f6b7ee1194640681eece72dd97ac93c7ca2a68de5f59995348ed",
+            "e4e00cb3891ba0580f143631f0aeae0b91129fd231ea050e4381b07e632c58ed",
+            "eb2ded27b761eddb875383da8c5e71176830bf7e97182e312df8f5c47fef501c"
+          ]
+        },
+        {
+          "seed": 601411,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 326100,
+            "qk12_pe_cv": 366500,
+            "native_batch_r5panels": 368500
+          },
+          "sha": [
+            "2e60a3fee537f6b7ee1194640681eece72dd97ac93c7ca2a68de5f59995348ed",
+            "e4e00cb3891ba0580f143631f0aeae0b91129fd231ea050e4381b07e632c58ed",
+            "eb2ded27b761eddb875383da8c5e71176830bf7e97182e312df8f5c47fef501c"
+          ]
+        },
+        {
+          "seed": 601411,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 321800,
+            "native_batch_r5panels": 301800,
+            "qk12_pe_cv": 548200
+          },
+          "sha": [
+            "2e60a3fee537f6b7ee1194640681eece72dd97ac93c7ca2a68de5f59995348ed",
+            "e4e00cb3891ba0580f143631f0aeae0b91129fd231ea050e4381b07e632c58ed",
+            "eb2ded27b761eddb875383da8c5e71176830bf7e97182e312df8f5c47fef501c"
+          ]
+        },
+        {
+          "seed": 601411,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 349300,
+            "native_batch_r5panels": 336900,
+            "native_batch_final": 296700
+          },
+          "sha": [
+            "2e60a3fee537f6b7ee1194640681eece72dd97ac93c7ca2a68de5f59995348ed",
+            "e4e00cb3891ba0580f143631f0aeae0b91129fd231ea050e4381b07e632c58ed",
+            "eb2ded27b761eddb875383da8c5e71176830bf7e97182e312df8f5c47fef501c"
+          ]
+        },
+        {
+          "seed": 601412,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 689600,
+            "qk12_pe_cv": 714500,
+            "native_batch_final": 522800
+          },
+          "sha": [
+            "619b23de47156691111f7e5d7876071aa6174954026d3cff0c072b3400cc7608",
+            "dae7ba1291bb512bd6fc83a29e7ae18f9722bb81fee05c1065e6acc09acc7562",
+            "e9353b0c9b4318525f12cfa220ab0bbb1d006d691e90799a57e8666ef7467cb3"
+          ]
+        },
+        {
+          "seed": 601412,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 582500,
+            "native_batch_final": 524100,
+            "qk12_pe_cv": 536000
+          },
+          "sha": [
+            "619b23de47156691111f7e5d7876071aa6174954026d3cff0c072b3400cc7608",
+            "dae7ba1291bb512bd6fc83a29e7ae18f9722bb81fee05c1065e6acc09acc7562",
+            "e9353b0c9b4318525f12cfa220ab0bbb1d006d691e90799a57e8666ef7467cb3"
+          ]
+        },
+        {
+          "seed": 601412,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 587900,
+            "qk12_pe_cv": 681700,
+            "native_batch_r5panels": 477800
+          },
+          "sha": [
+            "619b23de47156691111f7e5d7876071aa6174954026d3cff0c072b3400cc7608",
+            "dae7ba1291bb512bd6fc83a29e7ae18f9722bb81fee05c1065e6acc09acc7562",
+            "e9353b0c9b4318525f12cfa220ab0bbb1d006d691e90799a57e8666ef7467cb3"
+          ]
+        },
+        {
+          "seed": 601412,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 324600,
+            "native_batch_r5panels": 321400,
+            "qk12_pe_cv": 339500
+          },
+          "sha": [
+            "619b23de47156691111f7e5d7876071aa6174954026d3cff0c072b3400cc7608",
+            "dae7ba1291bb512bd6fc83a29e7ae18f9722bb81fee05c1065e6acc09acc7562",
+            "e9353b0c9b4318525f12cfa220ab0bbb1d006d691e90799a57e8666ef7467cb3"
+          ]
+        },
+        {
+          "seed": 601412,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 424900,
+            "native_batch_r5panels": 377000,
+            "native_batch_final": 338500
+          },
+          "sha": [
+            "619b23de47156691111f7e5d7876071aa6174954026d3cff0c072b3400cc7608",
+            "dae7ba1291bb512bd6fc83a29e7ae18f9722bb81fee05c1065e6acc09acc7562",
+            "e9353b0c9b4318525f12cfa220ab0bbb1d006d691e90799a57e8666ef7467cb3"
+          ]
+        },
+        {
+          "seed": 601412,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 322800,
+            "native_batch_final": 372000,
+            "native_batch_r5panels": 357400
+          },
+          "sha": [
+            "619b23de47156691111f7e5d7876071aa6174954026d3cff0c072b3400cc7608",
+            "dae7ba1291bb512bd6fc83a29e7ae18f9722bb81fee05c1065e6acc09acc7562",
+            "e9353b0c9b4318525f12cfa220ab0bbb1d006d691e90799a57e8666ef7467cb3"
+          ]
+        },
+        {
+          "seed": 601413,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 863300,
+            "native_batch_final": 562300,
+            "qk12_pe_cv": 570500
+          },
+          "sha": [
+            "6195b4b86393245322cea2d2cd3e27a03a2d5d12112c07caa38bdc72920f35e2",
+            "d9ceed56bd4887d15cc7c2d437383b26d9caeb82ef224b47d76bc0ceaf12a0df",
+            "dc32f2419826246b99638279f130dd008c38c2af5c016b50249d71b92da6ed7b"
+          ]
+        },
+        {
+          "seed": 601413,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 646300,
+            "qk12_pe_cv": 608700,
+            "native_batch_r5panels": 576400
+          },
+          "sha": [
+            "6195b4b86393245322cea2d2cd3e27a03a2d5d12112c07caa38bdc72920f35e2",
+            "d9ceed56bd4887d15cc7c2d437383b26d9caeb82ef224b47d76bc0ceaf12a0df",
+            "dc32f2419826246b99638279f130dd008c38c2af5c016b50249d71b92da6ed7b"
+          ]
+        },
+        {
+          "seed": 601413,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 600700,
+            "native_batch_r5panels": 601200,
+            "qk12_pe_cv": 493500
+          },
+          "sha": [
+            "6195b4b86393245322cea2d2cd3e27a03a2d5d12112c07caa38bdc72920f35e2",
+            "d9ceed56bd4887d15cc7c2d437383b26d9caeb82ef224b47d76bc0ceaf12a0df",
+            "dc32f2419826246b99638279f130dd008c38c2af5c016b50249d71b92da6ed7b"
+          ]
+        },
+        {
+          "seed": 601413,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 518300,
+            "native_batch_r5panels": 400700,
+            "native_batch_final": 515200
+          },
+          "sha": [
+            "6195b4b86393245322cea2d2cd3e27a03a2d5d12112c07caa38bdc72920f35e2",
+            "d9ceed56bd4887d15cc7c2d437383b26d9caeb82ef224b47d76bc0ceaf12a0df",
+            "dc32f2419826246b99638279f130dd008c38c2af5c016b50249d71b92da6ed7b"
+          ]
+        },
+        {
+          "seed": 601413,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 379300,
+            "native_batch_final": 392100,
+            "native_batch_r5panels": 369700
+          },
+          "sha": [
+            "6195b4b86393245322cea2d2cd3e27a03a2d5d12112c07caa38bdc72920f35e2",
+            "d9ceed56bd4887d15cc7c2d437383b26d9caeb82ef224b47d76bc0ceaf12a0df",
+            "dc32f2419826246b99638279f130dd008c38c2af5c016b50249d71b92da6ed7b"
+          ]
+        },
+        {
+          "seed": 601413,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 333900,
+            "qk12_pe_cv": 307700,
+            "native_batch_final": 364400
+          },
+          "sha": [
+            "6195b4b86393245322cea2d2cd3e27a03a2d5d12112c07caa38bdc72920f35e2",
+            "d9ceed56bd4887d15cc7c2d437383b26d9caeb82ef224b47d76bc0ceaf12a0df",
+            "dc32f2419826246b99638279f130dd008c38c2af5c016b50249d71b92da6ed7b"
+          ]
+        }
+      ],
+      "warmups": [
+        {
+          "seed": 601410,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 2724400,
+            "native_batch_r5panels": 550800,
+            "native_batch_final": 603200
+          },
+          "sha": [
+            "7daf8482d165691eac0805cc1e6104c9a6fb6d776a84e43a6c170577835fcbed",
+            "a685f835fa762f0747324fa378457df6d5581612ee6ca4f6fcd701654d9a9d7f",
+            "9792b95e850a292464d7fad56c4cfdc7810c9dcdcbe79e8995f1e059d231678f"
+          ]
+        },
+        {
+          "seed": 601410,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 563900,
+            "native_batch_final": 533100,
+            "native_batch_r5panels": 513100
+          },
+          "sha": [
+            "7daf8482d165691eac0805cc1e6104c9a6fb6d776a84e43a6c170577835fcbed",
+            "a685f835fa762f0747324fa378457df6d5581612ee6ca4f6fcd701654d9a9d7f",
+            "9792b95e850a292464d7fad56c4cfdc7810c9dcdcbe79e8995f1e059d231678f"
+          ]
+        },
+        {
+          "seed": 601410,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 580100,
+            "qk12_pe_cv": 478800,
+            "native_batch_final": 448200
+          },
+          "sha": [
+            "7daf8482d165691eac0805cc1e6104c9a6fb6d776a84e43a6c170577835fcbed",
+            "a685f835fa762f0747324fa378457df6d5581612ee6ca4f6fcd701654d9a9d7f",
+            "9792b95e850a292464d7fad56c4cfdc7810c9dcdcbe79e8995f1e059d231678f"
+          ]
+        },
+        {
+          "seed": 601410,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 406700,
+            "native_batch_final": 369200,
+            "qk12_pe_cv": 381500
+          },
+          "sha": [
+            "7daf8482d165691eac0805cc1e6104c9a6fb6d776a84e43a6c170577835fcbed",
+            "a685f835fa762f0747324fa378457df6d5581612ee6ca4f6fcd701654d9a9d7f",
+            "9792b95e850a292464d7fad56c4cfdc7810c9dcdcbe79e8995f1e059d231678f"
+          ]
+        },
+        {
+          "seed": 601410,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 468500,
+            "qk12_pe_cv": 328200,
+            "native_batch_r5panels": 498400
+          },
+          "sha": [
+            "7daf8482d165691eac0805cc1e6104c9a6fb6d776a84e43a6c170577835fcbed",
+            "a685f835fa762f0747324fa378457df6d5581612ee6ca4f6fcd701654d9a9d7f",
+            "9792b95e850a292464d7fad56c4cfdc7810c9dcdcbe79e8995f1e059d231678f"
+          ]
+        },
+        {
+          "seed": 601410,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 369600,
+            "native_batch_r5panels": 377100,
+            "qk12_pe_cv": 289900
+          },
+          "sha": [
+            "7daf8482d165691eac0805cc1e6104c9a6fb6d776a84e43a6c170577835fcbed",
+            "a685f835fa762f0747324fa378457df6d5581612ee6ca4f6fcd701654d9a9d7f",
+            "9792b95e850a292464d7fad56c4cfdc7810c9dcdcbe79e8995f1e059d231678f"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "heads_4x8",
+      "batch": 0,
+      "ms": {
+        "qk12_pe_cv": 0.12155,
+        "native_batch_r5panels": 0.12395,
+        "native_batch_final": 0.1189
+      },
+      "wins": {
+        "qk12_pe_cv": 11,
+        "native_batch_r5panels": 10
+      },
+      "trials": [
+        {
+          "seed": 601421,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 175900,
+            "native_batch_final": 127100,
+            "native_batch_r5panels": 123600
+          },
+          "sha": [
+            "2fc5776cf229c43fa1c0fb911237e7a12d90a72c9a85e3ebca317feb4f01b475",
+            "509e9dd87af8de27254461878dcd3641292754d3c1a79b63276c5327cbf3b230",
+            "d6636270ecdd222e026f0f614e64a5c4b8a2c96afbebd203bad862a696af86c5"
+          ]
+        },
+        {
+          "seed": 601421,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 126400,
+            "qk12_pe_cv": 128200,
+            "native_batch_final": 119100
+          },
+          "sha": [
+            "2fc5776cf229c43fa1c0fb911237e7a12d90a72c9a85e3ebca317feb4f01b475",
+            "509e9dd87af8de27254461878dcd3641292754d3c1a79b63276c5327cbf3b230",
+            "d6636270ecdd222e026f0f614e64a5c4b8a2c96afbebd203bad862a696af86c5"
+          ]
+        },
+        {
+          "seed": 601421,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 114700,
+            "native_batch_final": 126600,
+            "qk12_pe_cv": 123300
+          },
+          "sha": [
+            "2fc5776cf229c43fa1c0fb911237e7a12d90a72c9a85e3ebca317feb4f01b475",
+            "509e9dd87af8de27254461878dcd3641292754d3c1a79b63276c5327cbf3b230",
+            "d6636270ecdd222e026f0f614e64a5c4b8a2c96afbebd203bad862a696af86c5"
+          ]
+        },
+        {
+          "seed": 601421,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 129200,
+            "qk12_pe_cv": 119900,
+            "native_batch_r5panels": 135600
+          },
+          "sha": [
+            "2fc5776cf229c43fa1c0fb911237e7a12d90a72c9a85e3ebca317feb4f01b475",
+            "509e9dd87af8de27254461878dcd3641292754d3c1a79b63276c5327cbf3b230",
+            "d6636270ecdd222e026f0f614e64a5c4b8a2c96afbebd203bad862a696af86c5"
+          ]
+        },
+        {
+          "seed": 601421,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 123200,
+            "native_batch_r5panels": 130400,
+            "qk12_pe_cv": 119900
+          },
+          "sha": [
+            "2fc5776cf229c43fa1c0fb911237e7a12d90a72c9a85e3ebca317feb4f01b475",
+            "509e9dd87af8de27254461878dcd3641292754d3c1a79b63276c5327cbf3b230",
+            "d6636270ecdd222e026f0f614e64a5c4b8a2c96afbebd203bad862a696af86c5"
+          ]
+        },
+        {
+          "seed": 601421,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 119300,
+            "native_batch_r5panels": 118800,
+            "native_batch_final": 111400
+          },
+          "sha": [
+            "2fc5776cf229c43fa1c0fb911237e7a12d90a72c9a85e3ebca317feb4f01b475",
+            "509e9dd87af8de27254461878dcd3641292754d3c1a79b63276c5327cbf3b230",
+            "d6636270ecdd222e026f0f614e64a5c4b8a2c96afbebd203bad862a696af86c5"
+          ]
+        },
+        {
+          "seed": 601422,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 133300,
+            "qk12_pe_cv": 122200,
+            "native_batch_final": 114400
+          },
+          "sha": [
+            "bed2657c33381c66e37da6b94a44bee11a1c37b41e20ebca217640880128a5cf",
+            "9a4ac6433f612c0a111bf16c4c5f126dd20778591fbd7884e32f659dca36bff8",
+            "1150fb1ff9e154104560be02dfb7ba2a03fd50dbe81cb72386aa2a283e8c4896"
+          ]
+        },
+        {
+          "seed": 601422,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 119000,
+            "native_batch_final": 110300,
+            "qk12_pe_cv": 120000
+          },
+          "sha": [
+            "bed2657c33381c66e37da6b94a44bee11a1c37b41e20ebca217640880128a5cf",
+            "9a4ac6433f612c0a111bf16c4c5f126dd20778591fbd7884e32f659dca36bff8",
+            "1150fb1ff9e154104560be02dfb7ba2a03fd50dbe81cb72386aa2a283e8c4896"
+          ]
+        },
+        {
+          "seed": 601422,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 111400,
+            "qk12_pe_cv": 146800,
+            "native_batch_r5panels": 150700
+          },
+          "sha": [
+            "bed2657c33381c66e37da6b94a44bee11a1c37b41e20ebca217640880128a5cf",
+            "9a4ac6433f612c0a111bf16c4c5f126dd20778591fbd7884e32f659dca36bff8",
+            "1150fb1ff9e154104560be02dfb7ba2a03fd50dbe81cb72386aa2a283e8c4896"
+          ]
+        },
+        {
+          "seed": 601422,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 117800,
+            "native_batch_r5panels": 114800,
+            "qk12_pe_cv": 130900
+          },
+          "sha": [
+            "bed2657c33381c66e37da6b94a44bee11a1c37b41e20ebca217640880128a5cf",
+            "9a4ac6433f612c0a111bf16c4c5f126dd20778591fbd7884e32f659dca36bff8",
+            "1150fb1ff9e154104560be02dfb7ba2a03fd50dbe81cb72386aa2a283e8c4896"
+          ]
+        },
+        {
+          "seed": 601422,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 143300,
+            "native_batch_r5panels": 130200,
+            "native_batch_final": 118700
+          },
+          "sha": [
+            "bed2657c33381c66e37da6b94a44bee11a1c37b41e20ebca217640880128a5cf",
+            "9a4ac6433f612c0a111bf16c4c5f126dd20778591fbd7884e32f659dca36bff8",
+            "1150fb1ff9e154104560be02dfb7ba2a03fd50dbe81cb72386aa2a283e8c4896"
+          ]
+        },
+        {
+          "seed": 601422,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 115900,
+            "native_batch_final": 138300,
+            "native_batch_r5panels": 114700
+          },
+          "sha": [
+            "bed2657c33381c66e37da6b94a44bee11a1c37b41e20ebca217640880128a5cf",
+            "9a4ac6433f612c0a111bf16c4c5f126dd20778591fbd7884e32f659dca36bff8",
+            "1150fb1ff9e154104560be02dfb7ba2a03fd50dbe81cb72386aa2a283e8c4896"
+          ]
+        },
+        {
+          "seed": 601423,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 113200,
+            "native_batch_final": 134700,
+            "qk12_pe_cv": 126100
+          },
+          "sha": [
+            "e86a7fc1064591991282ce50d4566d205ba8d66b721b87d8991a41362928e734",
+            "1f09c12db944dcd9902083757ec4f24fd730bc9e77395f28000f4dd298149a8e",
+            "be2da7cf6e4f9fc09a2820b2110a8503ce27702497d6b59800335b78d4c2147d"
+          ]
+        },
+        {
+          "seed": 601423,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 135000,
+            "qk12_pe_cv": 120900,
+            "native_batch_r5panels": 124100
+          },
+          "sha": [
+            "e86a7fc1064591991282ce50d4566d205ba8d66b721b87d8991a41362928e734",
+            "1f09c12db944dcd9902083757ec4f24fd730bc9e77395f28000f4dd298149a8e",
+            "be2da7cf6e4f9fc09a2820b2110a8503ce27702497d6b59800335b78d4c2147d"
+          ]
+        },
+        {
+          "seed": 601423,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 116900,
+            "native_batch_r5panels": 123800,
+            "qk12_pe_cv": 120200
+          },
+          "sha": [
+            "e86a7fc1064591991282ce50d4566d205ba8d66b721b87d8991a41362928e734",
+            "1f09c12db944dcd9902083757ec4f24fd730bc9e77395f28000f4dd298149a8e",
+            "be2da7cf6e4f9fc09a2820b2110a8503ce27702497d6b59800335b78d4c2147d"
+          ]
+        },
+        {
+          "seed": 601423,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 120000,
+            "native_batch_r5panels": 114000,
+            "native_batch_final": 116900
+          },
+          "sha": [
+            "e86a7fc1064591991282ce50d4566d205ba8d66b721b87d8991a41362928e734",
+            "1f09c12db944dcd9902083757ec4f24fd730bc9e77395f28000f4dd298149a8e",
+            "be2da7cf6e4f9fc09a2820b2110a8503ce27702497d6b59800335b78d4c2147d"
+          ]
+        },
+        {
+          "seed": 601423,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 148800,
+            "native_batch_final": 162200,
+            "native_batch_r5panels": 154200
+          },
+          "sha": [
+            "e86a7fc1064591991282ce50d4566d205ba8d66b721b87d8991a41362928e734",
+            "1f09c12db944dcd9902083757ec4f24fd730bc9e77395f28000f4dd298149a8e",
+            "be2da7cf6e4f9fc09a2820b2110a8503ce27702497d6b59800335b78d4c2147d"
+          ]
+        },
+        {
+          "seed": 601423,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 191600,
+            "qk12_pe_cv": 119800,
+            "native_batch_final": 114200
+          },
+          "sha": [
+            "e86a7fc1064591991282ce50d4566d205ba8d66b721b87d8991a41362928e734",
+            "1f09c12db944dcd9902083757ec4f24fd730bc9e77395f28000f4dd298149a8e",
+            "be2da7cf6e4f9fc09a2820b2110a8503ce27702497d6b59800335b78d4c2147d"
+          ]
+        }
+      ],
+      "warmups": [
+        {
+          "seed": 601420,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 149000,
+            "native_batch_r5panels": 139500,
+            "native_batch_final": 157500
+          },
+          "sha": [
+            "14f418027d67d8fa2bbe8aff299bf61cc863f625537bb4c184f695a3c939b30b",
+            "0adc3cdcb946854f75f9dbf87685fee2e1821d6e893811d2091648097bf54671",
+            "f572d0d91c99056ee77b6d724f0fe20f0755cfbfdb14c105e767464a73006412"
+          ]
+        },
+        {
+          "seed": 601420,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 127900,
+            "native_batch_final": 119600,
+            "native_batch_r5panels": 119400
+          },
+          "sha": [
+            "14f418027d67d8fa2bbe8aff299bf61cc863f625537bb4c184f695a3c939b30b",
+            "0adc3cdcb946854f75f9dbf87685fee2e1821d6e893811d2091648097bf54671",
+            "f572d0d91c99056ee77b6d724f0fe20f0755cfbfdb14c105e767464a73006412"
+          ]
+        },
+        {
+          "seed": 601420,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 113100,
+            "qk12_pe_cv": 134000,
+            "native_batch_final": 124500
+          },
+          "sha": [
+            "14f418027d67d8fa2bbe8aff299bf61cc863f625537bb4c184f695a3c939b30b",
+            "0adc3cdcb946854f75f9dbf87685fee2e1821d6e893811d2091648097bf54671",
+            "f572d0d91c99056ee77b6d724f0fe20f0755cfbfdb14c105e767464a73006412"
+          ]
+        },
+        {
+          "seed": 601420,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 126600,
+            "native_batch_final": 125600,
+            "qk12_pe_cv": 122700
+          },
+          "sha": [
+            "14f418027d67d8fa2bbe8aff299bf61cc863f625537bb4c184f695a3c939b30b",
+            "0adc3cdcb946854f75f9dbf87685fee2e1821d6e893811d2091648097bf54671",
+            "f572d0d91c99056ee77b6d724f0fe20f0755cfbfdb14c105e767464a73006412"
+          ]
+        },
+        {
+          "seed": 601420,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 114400,
+            "qk12_pe_cv": 117500,
+            "native_batch_r5panels": 120400
+          },
+          "sha": [
+            "14f418027d67d8fa2bbe8aff299bf61cc863f625537bb4c184f695a3c939b30b",
+            "0adc3cdcb946854f75f9dbf87685fee2e1821d6e893811d2091648097bf54671",
+            "f572d0d91c99056ee77b6d724f0fe20f0755cfbfdb14c105e767464a73006412"
+          ]
+        },
+        {
+          "seed": 601420,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 116100,
+            "native_batch_r5panels": 114100,
+            "qk12_pe_cv": 127300
+          },
+          "sha": [
+            "14f418027d67d8fa2bbe8aff299bf61cc863f625537bb4c184f695a3c939b30b",
+            "0adc3cdcb946854f75f9dbf87685fee2e1821d6e893811d2091648097bf54671",
+            "f572d0d91c99056ee77b6d724f0fe20f0755cfbfdb14c105e767464a73006412"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shape_head1",
+      "batch": 1,
+      "ms": {
+        "qk12_pe_cv": 0.3643,
+        "native_batch_r5panels": 0.4097,
+        "native_batch_final": 0.30505
+      },
+      "wins": {
+        "qk12_pe_cv": 18,
+        "native_batch_r5panels": 18
+      },
+      "trials": [
+        {
+          "seed": 611071,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 429600,
+            "qk12_pe_cv": 372100,
+            "native_batch_final": 303700
+          },
+          "sha": [
+            "588ee33718133d4ad3d5f3ce7c4faa06d8bed34119ae8b7a6f0879d927a95a9e",
+            "e63b2d2e0a8e8f96661dea430171fdb5adef70bf4888fd80594f634331cabfe5",
+            "2b4ef03cfe9686e8b88ceaf0c41085fc4dd390114b3aac9555a578da3b291d4c"
+          ]
+        },
+        {
+          "seed": 611071,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 347000,
+            "native_batch_final": 317700,
+            "qk12_pe_cv": 364400
+          },
+          "sha": [
+            "588ee33718133d4ad3d5f3ce7c4faa06d8bed34119ae8b7a6f0879d927a95a9e",
+            "e63b2d2e0a8e8f96661dea430171fdb5adef70bf4888fd80594f634331cabfe5",
+            "2b4ef03cfe9686e8b88ceaf0c41085fc4dd390114b3aac9555a578da3b291d4c"
+          ]
+        },
+        {
+          "seed": 611071,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 299700,
+            "qk12_pe_cv": 357600,
+            "native_batch_r5panels": 321500
+          },
+          "sha": [
+            "588ee33718133d4ad3d5f3ce7c4faa06d8bed34119ae8b7a6f0879d927a95a9e",
+            "e63b2d2e0a8e8f96661dea430171fdb5adef70bf4888fd80594f634331cabfe5",
+            "2b4ef03cfe9686e8b88ceaf0c41085fc4dd390114b3aac9555a578da3b291d4c"
+          ]
+        },
+        {
+          "seed": 611071,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 305700,
+            "native_batch_r5panels": 497500,
+            "qk12_pe_cv": 380400
+          },
+          "sha": [
+            "588ee33718133d4ad3d5f3ce7c4faa06d8bed34119ae8b7a6f0879d927a95a9e",
+            "e63b2d2e0a8e8f96661dea430171fdb5adef70bf4888fd80594f634331cabfe5",
+            "2b4ef03cfe9686e8b88ceaf0c41085fc4dd390114b3aac9555a578da3b291d4c"
+          ]
+        },
+        {
+          "seed": 611071,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 401800,
+            "native_batch_r5panels": 315200,
+            "native_batch_final": 310700
+          },
+          "sha": [
+            "588ee33718133d4ad3d5f3ce7c4faa06d8bed34119ae8b7a6f0879d927a95a9e",
+            "e63b2d2e0a8e8f96661dea430171fdb5adef70bf4888fd80594f634331cabfe5",
+            "2b4ef03cfe9686e8b88ceaf0c41085fc4dd390114b3aac9555a578da3b291d4c"
+          ]
+        },
+        {
+          "seed": 611071,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 382800,
+            "native_batch_final": 314400,
+            "native_batch_r5panels": 349300
+          },
+          "sha": [
+            "588ee33718133d4ad3d5f3ce7c4faa06d8bed34119ae8b7a6f0879d927a95a9e",
+            "e63b2d2e0a8e8f96661dea430171fdb5adef70bf4888fd80594f634331cabfe5",
+            "2b4ef03cfe9686e8b88ceaf0c41085fc4dd390114b3aac9555a578da3b291d4c"
+          ]
+        },
+        {
+          "seed": 611072,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 362900,
+            "native_batch_final": 309100,
+            "qk12_pe_cv": 364200
+          },
+          "sha": [
+            "60f1f17f7bbe04844d0bdf5321593339db2c771765307979411f9f4307b12503",
+            "68944306a805abaaa3c8d7311458f196954cbdf4c7072a80a1284e925d64b461",
+            "135dfe7612fa5918107236746c0b055a379f631b42437660807e8744f14fe9cb"
+          ]
+        },
+        {
+          "seed": 611072,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 301400,
+            "qk12_pe_cv": 353700,
+            "native_batch_r5panels": 569900
+          },
+          "sha": [
+            "60f1f17f7bbe04844d0bdf5321593339db2c771765307979411f9f4307b12503",
+            "68944306a805abaaa3c8d7311458f196954cbdf4c7072a80a1284e925d64b461",
+            "135dfe7612fa5918107236746c0b055a379f631b42437660807e8744f14fe9cb"
+          ]
+        },
+        {
+          "seed": 611072,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 304400,
+            "native_batch_r5panels": 528400,
+            "qk12_pe_cv": 361800
+          },
+          "sha": [
+            "60f1f17f7bbe04844d0bdf5321593339db2c771765307979411f9f4307b12503",
+            "68944306a805abaaa3c8d7311458f196954cbdf4c7072a80a1284e925d64b461",
+            "135dfe7612fa5918107236746c0b055a379f631b42437660807e8744f14fe9cb"
+          ]
+        },
+        {
+          "seed": 611072,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 349900,
+            "native_batch_r5panels": 617700,
+            "native_batch_final": 303700
+          },
+          "sha": [
+            "60f1f17f7bbe04844d0bdf5321593339db2c771765307979411f9f4307b12503",
+            "68944306a805abaaa3c8d7311458f196954cbdf4c7072a80a1284e925d64b461",
+            "135dfe7612fa5918107236746c0b055a379f631b42437660807e8744f14fe9cb"
+          ]
+        },
+        {
+          "seed": 611072,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 355700,
+            "native_batch_final": 302900,
+            "native_batch_r5panels": 359500
+          },
+          "sha": [
+            "60f1f17f7bbe04844d0bdf5321593339db2c771765307979411f9f4307b12503",
+            "68944306a805abaaa3c8d7311458f196954cbdf4c7072a80a1284e925d64b461",
+            "135dfe7612fa5918107236746c0b055a379f631b42437660807e8744f14fe9cb"
+          ]
+        },
+        {
+          "seed": 611072,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 421000,
+            "qk12_pe_cv": 356100,
+            "native_batch_final": 300700
+          },
+          "sha": [
+            "60f1f17f7bbe04844d0bdf5321593339db2c771765307979411f9f4307b12503",
+            "68944306a805abaaa3c8d7311458f196954cbdf4c7072a80a1284e925d64b461",
+            "135dfe7612fa5918107236746c0b055a379f631b42437660807e8744f14fe9cb"
+          ]
+        },
+        {
+          "seed": 611073,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 342900,
+            "qk12_pe_cv": 388400,
+            "native_batch_r5panels": 346500
+          },
+          "sha": [
+            "0c61d1522c212be3a291284ea97bf4b7ec6e6c24c68cda05953418428c5c16ab",
+            "8038a172a3e9a671bf891f60fa7f4f0d9b06ed4322bfd81517083e3d2404a985",
+            "46e859f07354d13e4e2986d95eb980c20e05795f6930f7a82bc6d37a6af5f192"
+          ]
+        },
+        {
+          "seed": 611073,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 335000,
+            "native_batch_r5panels": 575500,
+            "qk12_pe_cv": 369500
+          },
+          "sha": [
+            "0c61d1522c212be3a291284ea97bf4b7ec6e6c24c68cda05953418428c5c16ab",
+            "8038a172a3e9a671bf891f60fa7f4f0d9b06ed4322bfd81517083e3d2404a985",
+            "46e859f07354d13e4e2986d95eb980c20e05795f6930f7a82bc6d37a6af5f192"
+          ]
+        },
+        {
+          "seed": 611073,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 359100,
+            "native_batch_r5panels": 457200,
+            "native_batch_final": 306400
+          },
+          "sha": [
+            "0c61d1522c212be3a291284ea97bf4b7ec6e6c24c68cda05953418428c5c16ab",
+            "8038a172a3e9a671bf891f60fa7f4f0d9b06ed4322bfd81517083e3d2404a985",
+            "46e859f07354d13e4e2986d95eb980c20e05795f6930f7a82bc6d37a6af5f192"
+          ]
+        },
+        {
+          "seed": 611073,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 365700,
+            "native_batch_final": 330400,
+            "native_batch_r5panels": 509900
+          },
+          "sha": [
+            "0c61d1522c212be3a291284ea97bf4b7ec6e6c24c68cda05953418428c5c16ab",
+            "8038a172a3e9a671bf891f60fa7f4f0d9b06ed4322bfd81517083e3d2404a985",
+            "46e859f07354d13e4e2986d95eb980c20e05795f6930f7a82bc6d37a6af5f192"
+          ]
+        },
+        {
+          "seed": 611073,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 398400,
+            "qk12_pe_cv": 370400,
+            "native_batch_final": 302500
+          },
+          "sha": [
+            "0c61d1522c212be3a291284ea97bf4b7ec6e6c24c68cda05953418428c5c16ab",
+            "8038a172a3e9a671bf891f60fa7f4f0d9b06ed4322bfd81517083e3d2404a985",
+            "46e859f07354d13e4e2986d95eb980c20e05795f6930f7a82bc6d37a6af5f192"
+          ]
+        },
+        {
+          "seed": 611073,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 361700,
+            "native_batch_final": 303200,
+            "qk12_pe_cv": 362400
+          },
+          "sha": [
+            "0c61d1522c212be3a291284ea97bf4b7ec6e6c24c68cda05953418428c5c16ab",
+            "8038a172a3e9a671bf891f60fa7f4f0d9b06ed4322bfd81517083e3d2404a985",
+            "46e859f07354d13e4e2986d95eb980c20e05795f6930f7a82bc6d37a6af5f192"
+          ]
+        }
+      ],
+      "warmups": [
+        {
+          "seed": 611070,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 513300,
+            "native_batch_final": 426000,
+            "native_batch_r5panels": 359700
+          },
+          "sha": [
+            "a3a48520fc8ecb1774c03c3c35439b6a2beeffac61dd1afab120ebb22c6bc605",
+            "d8e5e2ed6a72f9d38d0d1a2df8325f61411281c68c40b9858eefd00db3c67ff8",
+            "5d5fc7dc3481ca254e43b682286762c6d88023cd4cd7634f2e2abd44e0af160f"
+          ]
+        },
+        {
+          "seed": 611070,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 352800,
+            "qk12_pe_cv": 379800,
+            "native_batch_final": 303200
+          },
+          "sha": [
+            "a3a48520fc8ecb1774c03c3c35439b6a2beeffac61dd1afab120ebb22c6bc605",
+            "d8e5e2ed6a72f9d38d0d1a2df8325f61411281c68c40b9858eefd00db3c67ff8",
+            "5d5fc7dc3481ca254e43b682286762c6d88023cd4cd7634f2e2abd44e0af160f"
+          ]
+        },
+        {
+          "seed": 611070,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 319500,
+            "native_batch_final": 302800,
+            "qk12_pe_cv": 368400
+          },
+          "sha": [
+            "a3a48520fc8ecb1774c03c3c35439b6a2beeffac61dd1afab120ebb22c6bc605",
+            "d8e5e2ed6a72f9d38d0d1a2df8325f61411281c68c40b9858eefd00db3c67ff8",
+            "5d5fc7dc3481ca254e43b682286762c6d88023cd4cd7634f2e2abd44e0af160f"
+          ]
+        },
+        {
+          "seed": 611070,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 299000,
+            "qk12_pe_cv": 359100,
+            "native_batch_r5panels": 484600
+          },
+          "sha": [
+            "a3a48520fc8ecb1774c03c3c35439b6a2beeffac61dd1afab120ebb22c6bc605",
+            "d8e5e2ed6a72f9d38d0d1a2df8325f61411281c68c40b9858eefd00db3c67ff8",
+            "5d5fc7dc3481ca254e43b682286762c6d88023cd4cd7634f2e2abd44e0af160f"
+          ]
+        },
+        {
+          "seed": 611070,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 305500,
+            "native_batch_r5panels": 473300,
+            "qk12_pe_cv": 408100
+          },
+          "sha": [
+            "a3a48520fc8ecb1774c03c3c35439b6a2beeffac61dd1afab120ebb22c6bc605",
+            "d8e5e2ed6a72f9d38d0d1a2df8325f61411281c68c40b9858eefd00db3c67ff8",
+            "5d5fc7dc3481ca254e43b682286762c6d88023cd4cd7634f2e2abd44e0af160f"
+          ]
+        },
+        {
+          "seed": 611070,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 372000,
+            "native_batch_r5panels": 339700,
+            "native_batch_final": 301300
+          },
+          "sha": [
+            "a3a48520fc8ecb1774c03c3c35439b6a2beeffac61dd1afab120ebb22c6bc605",
+            "d8e5e2ed6a72f9d38d0d1a2df8325f61411281c68c40b9858eefd00db3c67ff8",
+            "5d5fc7dc3481ca254e43b682286762c6d88023cd4cd7634f2e2abd44e0af160f"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "decode",
+      "batch": 1,
+      "ms": {
+        "qk12_pe_cv": 0.55155,
+        "native_batch_r5panels": 0.5246,
+        "native_batch_final": 0.5662
+      },
+      "wins": {
+        "qk12_pe_cv": 9,
+        "native_batch_r5panels": 11
+      },
+      "trials": [
+        {
+          "seed": 611411,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 860000,
+            "qk12_pe_cv": 653400,
+            "native_batch_final": 579200
+          },
+          "sha": [
+            "594f09dfdca98ab4af7cf9a9465818d541d4f113d8a896d66061bf6e446b9dd6",
+            "b3bcc67b0b1b2127f95c6c9ca92931f3d0ffe0fa4d108d3902ff59e10283ae66",
+            "0d76beb4a7449b53b626cf7350c29fcf01260b13ca56c4454ac793613fee55b5"
+          ]
+        },
+        {
+          "seed": 611411,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 592300,
+            "native_batch_final": 553200,
+            "qk12_pe_cv": 509400
+          },
+          "sha": [
+            "594f09dfdca98ab4af7cf9a9465818d541d4f113d8a896d66061bf6e446b9dd6",
+            "b3bcc67b0b1b2127f95c6c9ca92931f3d0ffe0fa4d108d3902ff59e10283ae66",
+            "0d76beb4a7449b53b626cf7350c29fcf01260b13ca56c4454ac793613fee55b5"
+          ]
+        },
+        {
+          "seed": 611411,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 665900,
+            "qk12_pe_cv": 493500,
+            "native_batch_r5panels": 692400
+          },
+          "sha": [
+            "594f09dfdca98ab4af7cf9a9465818d541d4f113d8a896d66061bf6e446b9dd6",
+            "b3bcc67b0b1b2127f95c6c9ca92931f3d0ffe0fa4d108d3902ff59e10283ae66",
+            "0d76beb4a7449b53b626cf7350c29fcf01260b13ca56c4454ac793613fee55b5"
+          ]
+        },
+        {
+          "seed": 611411,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 670400,
+            "native_batch_r5panels": 640600,
+            "qk12_pe_cv": 705800
+          },
+          "sha": [
+            "594f09dfdca98ab4af7cf9a9465818d541d4f113d8a896d66061bf6e446b9dd6",
+            "b3bcc67b0b1b2127f95c6c9ca92931f3d0ffe0fa4d108d3902ff59e10283ae66",
+            "0d76beb4a7449b53b626cf7350c29fcf01260b13ca56c4454ac793613fee55b5"
+          ]
+        },
+        {
+          "seed": 611411,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 669700,
+            "native_batch_r5panels": 646700,
+            "native_batch_final": 673300
+          },
+          "sha": [
+            "594f09dfdca98ab4af7cf9a9465818d541d4f113d8a896d66061bf6e446b9dd6",
+            "b3bcc67b0b1b2127f95c6c9ca92931f3d0ffe0fa4d108d3902ff59e10283ae66",
+            "0d76beb4a7449b53b626cf7350c29fcf01260b13ca56c4454ac793613fee55b5"
+          ]
+        },
+        {
+          "seed": 611411,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 629400,
+            "native_batch_final": 618700,
+            "native_batch_r5panels": 476400
+          },
+          "sha": [
+            "594f09dfdca98ab4af7cf9a9465818d541d4f113d8a896d66061bf6e446b9dd6",
+            "b3bcc67b0b1b2127f95c6c9ca92931f3d0ffe0fa4d108d3902ff59e10283ae66",
+            "0d76beb4a7449b53b626cf7350c29fcf01260b13ca56c4454ac793613fee55b5"
+          ]
+        },
+        {
+          "seed": 611412,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 700300,
+            "native_batch_final": 693300,
+            "qk12_pe_cv": 567000
+          },
+          "sha": [
+            "ce9fa118f2a440c28407c17fefdb02e8f53c92f5fa0efb12eae188b525b843bf",
+            "27cf116e08926b8fa97bfee507ae6f8f6cd89374b82db497c78a7b9e53dab78a",
+            "a23011051a61dd28025b42d00e2764d28a1c8e41b7329b3e0ab827801b55f680"
+          ]
+        },
+        {
+          "seed": 611412,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 546600,
+            "qk12_pe_cv": 714800,
+            "native_batch_r5panels": 684300
+          },
+          "sha": [
+            "ce9fa118f2a440c28407c17fefdb02e8f53c92f5fa0efb12eae188b525b843bf",
+            "27cf116e08926b8fa97bfee507ae6f8f6cd89374b82db497c78a7b9e53dab78a",
+            "a23011051a61dd28025b42d00e2764d28a1c8e41b7329b3e0ab827801b55f680"
+          ]
+        },
+        {
+          "seed": 611412,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 625300,
+            "native_batch_r5panels": 544600,
+            "qk12_pe_cv": 492300
+          },
+          "sha": [
+            "ce9fa118f2a440c28407c17fefdb02e8f53c92f5fa0efb12eae188b525b843bf",
+            "27cf116e08926b8fa97bfee507ae6f8f6cd89374b82db497c78a7b9e53dab78a",
+            "a23011051a61dd28025b42d00e2764d28a1c8e41b7329b3e0ab827801b55f680"
+          ]
+        },
+        {
+          "seed": 611412,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 778500,
+            "native_batch_r5panels": 395000,
+            "native_batch_final": 310900
+          },
+          "sha": [
+            "ce9fa118f2a440c28407c17fefdb02e8f53c92f5fa0efb12eae188b525b843bf",
+            "27cf116e08926b8fa97bfee507ae6f8f6cd89374b82db497c78a7b9e53dab78a",
+            "a23011051a61dd28025b42d00e2764d28a1c8e41b7329b3e0ab827801b55f680"
+          ]
+        },
+        {
+          "seed": 611412,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 536100,
+            "native_batch_final": 394200,
+            "native_batch_r5panels": 389300
+          },
+          "sha": [
+            "ce9fa118f2a440c28407c17fefdb02e8f53c92f5fa0efb12eae188b525b843bf",
+            "27cf116e08926b8fa97bfee507ae6f8f6cd89374b82db497c78a7b9e53dab78a",
+            "a23011051a61dd28025b42d00e2764d28a1c8e41b7329b3e0ab827801b55f680"
+          ]
+        },
+        {
+          "seed": 611412,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 325000,
+            "qk12_pe_cv": 305000,
+            "native_batch_final": 314100
+          },
+          "sha": [
+            "ce9fa118f2a440c28407c17fefdb02e8f53c92f5fa0efb12eae188b525b843bf",
+            "27cf116e08926b8fa97bfee507ae6f8f6cd89374b82db497c78a7b9e53dab78a",
+            "a23011051a61dd28025b42d00e2764d28a1c8e41b7329b3e0ab827801b55f680"
+          ]
+        },
+        {
+          "seed": 611413,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 847500,
+            "qk12_pe_cv": 650600,
+            "native_batch_r5panels": 519600
+          },
+          "sha": [
+            "99c0216da55dccad1134acb897b621304cfe177dc1d27d55d22a9ee6fc688e18",
+            "d39281f78c65c838c65d27c542795f46be2fd575c10a8af2375a16439795cfcb",
+            "706cd9ad18c5c4a5721f5f0abff62d54c660160868f1dee7ea2e3e1cce77f836"
+          ]
+        },
+        {
+          "seed": 611413,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 607100,
+            "native_batch_r5panels": 521200,
+            "qk12_pe_cv": 512800
+          },
+          "sha": [
+            "99c0216da55dccad1134acb897b621304cfe177dc1d27d55d22a9ee6fc688e18",
+            "d39281f78c65c838c65d27c542795f46be2fd575c10a8af2375a16439795cfcb",
+            "706cd9ad18c5c4a5721f5f0abff62d54c660160868f1dee7ea2e3e1cce77f836"
+          ]
+        },
+        {
+          "seed": 611413,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 576400,
+            "native_batch_r5panels": 528000,
+            "native_batch_final": 471900
+          },
+          "sha": [
+            "99c0216da55dccad1134acb897b621304cfe177dc1d27d55d22a9ee6fc688e18",
+            "d39281f78c65c838c65d27c542795f46be2fd575c10a8af2375a16439795cfcb",
+            "706cd9ad18c5c4a5721f5f0abff62d54c660160868f1dee7ea2e3e1cce77f836"
+          ]
+        },
+        {
+          "seed": 611413,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 343400,
+            "native_batch_final": 317400,
+            "native_batch_r5panels": 413200
+          },
+          "sha": [
+            "99c0216da55dccad1134acb897b621304cfe177dc1d27d55d22a9ee6fc688e18",
+            "d39281f78c65c838c65d27c542795f46be2fd575c10a8af2375a16439795cfcb",
+            "706cd9ad18c5c4a5721f5f0abff62d54c660160868f1dee7ea2e3e1cce77f836"
+          ]
+        },
+        {
+          "seed": 611413,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 390000,
+            "qk12_pe_cv": 380900,
+            "native_batch_final": 333600
+          },
+          "sha": [
+            "99c0216da55dccad1134acb897b621304cfe177dc1d27d55d22a9ee6fc688e18",
+            "d39281f78c65c838c65d27c542795f46be2fd575c10a8af2375a16439795cfcb",
+            "706cd9ad18c5c4a5721f5f0abff62d54c660160868f1dee7ea2e3e1cce77f836"
+          ]
+        },
+        {
+          "seed": 611413,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 518300,
+            "native_batch_final": 392800,
+            "qk12_pe_cv": 344900
+          },
+          "sha": [
+            "99c0216da55dccad1134acb897b621304cfe177dc1d27d55d22a9ee6fc688e18",
+            "d39281f78c65c838c65d27c542795f46be2fd575c10a8af2375a16439795cfcb",
+            "706cd9ad18c5c4a5721f5f0abff62d54c660160868f1dee7ea2e3e1cce77f836"
+          ]
+        }
+      ],
+      "warmups": [
+        {
+          "seed": 611410,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 736600,
+            "native_batch_final": 695100,
+            "native_batch_r5panels": 624900
+          },
+          "sha": [
+            "95ac66e261d94c8bd0573d487efb0f5acd87cd4aea8c4a8b94e149b26135bb68",
+            "76b334847945914d8325aa0c25bd3818954bd8f7c63e066091884cb42db75069",
+            "42eae35442618ea98bdc3fc16930f65acb2ce08f9ebe79531422cae0c1918249"
+          ]
+        },
+        {
+          "seed": 611410,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 786900,
+            "qk12_pe_cv": 733700,
+            "native_batch_final": 578700
+          },
+          "sha": [
+            "95ac66e261d94c8bd0573d487efb0f5acd87cd4aea8c4a8b94e149b26135bb68",
+            "76b334847945914d8325aa0c25bd3818954bd8f7c63e066091884cb42db75069",
+            "42eae35442618ea98bdc3fc16930f65acb2ce08f9ebe79531422cae0c1918249"
+          ]
+        },
+        {
+          "seed": 611410,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 509700,
+            "native_batch_final": 515000,
+            "qk12_pe_cv": 476800
+          },
+          "sha": [
+            "95ac66e261d94c8bd0573d487efb0f5acd87cd4aea8c4a8b94e149b26135bb68",
+            "76b334847945914d8325aa0c25bd3818954bd8f7c63e066091884cb42db75069",
+            "42eae35442618ea98bdc3fc16930f65acb2ce08f9ebe79531422cae0c1918249"
+          ]
+        },
+        {
+          "seed": 611410,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 411800,
+            "qk12_pe_cv": 406500,
+            "native_batch_r5panels": 332600
+          },
+          "sha": [
+            "95ac66e261d94c8bd0573d487efb0f5acd87cd4aea8c4a8b94e149b26135bb68",
+            "76b334847945914d8325aa0c25bd3818954bd8f7c63e066091884cb42db75069",
+            "42eae35442618ea98bdc3fc16930f65acb2ce08f9ebe79531422cae0c1918249"
+          ]
+        },
+        {
+          "seed": 611410,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 557300,
+            "native_batch_r5panels": 363700,
+            "qk12_pe_cv": 328000
+          },
+          "sha": [
+            "95ac66e261d94c8bd0573d487efb0f5acd87cd4aea8c4a8b94e149b26135bb68",
+            "76b334847945914d8325aa0c25bd3818954bd8f7c63e066091884cb42db75069",
+            "42eae35442618ea98bdc3fc16930f65acb2ce08f9ebe79531422cae0c1918249"
+          ]
+        },
+        {
+          "seed": 611410,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 363800,
+            "native_batch_r5panels": 550900,
+            "native_batch_final": 488300
+          },
+          "sha": [
+            "95ac66e261d94c8bd0573d487efb0f5acd87cd4aea8c4a8b94e149b26135bb68",
+            "76b334847945914d8325aa0c25bd3818954bd8f7c63e066091884cb42db75069",
+            "42eae35442618ea98bdc3fc16930f65acb2ce08f9ebe79531422cae0c1918249"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "heads_4x8",
+      "batch": 1,
+      "ms": {
+        "qk12_pe_cv": 0.1174,
+        "native_batch_r5panels": 0.10955,
+        "native_batch_final": 0.1119
+      },
+      "wins": {
+        "qk12_pe_cv": 9,
+        "native_batch_r5panels": 8
+      },
+      "trials": [
+        {
+          "seed": 611421,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 109000,
+            "qk12_pe_cv": 134600,
+            "native_batch_final": 146500
+          },
+          "sha": [
+            "e55fccd1c2d28f428faff60e642669a0428bc9f497b9ae0a124f38095a872f81",
+            "13bf49328fa3c10f758d50fc3704a1bf9f6d5a00c5d3de5af42d18345941fcb8",
+            "4d09a7f53eae0515e3f4e4e2e5a011d9f1d765ae495c9f65ef4ede7f8916b64d"
+          ]
+        },
+        {
+          "seed": 611421,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 96300,
+            "native_batch_final": 129600,
+            "qk12_pe_cv": 129300
+          },
+          "sha": [
+            "e55fccd1c2d28f428faff60e642669a0428bc9f497b9ae0a124f38095a872f81",
+            "13bf49328fa3c10f758d50fc3704a1bf9f6d5a00c5d3de5af42d18345941fcb8",
+            "4d09a7f53eae0515e3f4e4e2e5a011d9f1d765ae495c9f65ef4ede7f8916b64d"
+          ]
+        },
+        {
+          "seed": 611421,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 129100,
+            "qk12_pe_cv": 117900,
+            "native_batch_r5panels": 133000
+          },
+          "sha": [
+            "e55fccd1c2d28f428faff60e642669a0428bc9f497b9ae0a124f38095a872f81",
+            "13bf49328fa3c10f758d50fc3704a1bf9f6d5a00c5d3de5af42d18345941fcb8",
+            "4d09a7f53eae0515e3f4e4e2e5a011d9f1d765ae495c9f65ef4ede7f8916b64d"
+          ]
+        },
+        {
+          "seed": 611421,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 88300,
+            "native_batch_r5panels": 141100,
+            "qk12_pe_cv": 115900
+          },
+          "sha": [
+            "e55fccd1c2d28f428faff60e642669a0428bc9f497b9ae0a124f38095a872f81",
+            "13bf49328fa3c10f758d50fc3704a1bf9f6d5a00c5d3de5af42d18345941fcb8",
+            "4d09a7f53eae0515e3f4e4e2e5a011d9f1d765ae495c9f65ef4ede7f8916b64d"
+          ]
+        },
+        {
+          "seed": 611421,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 135200,
+            "native_batch_r5panels": 90700,
+            "native_batch_final": 121800
+          },
+          "sha": [
+            "e55fccd1c2d28f428faff60e642669a0428bc9f497b9ae0a124f38095a872f81",
+            "13bf49328fa3c10f758d50fc3704a1bf9f6d5a00c5d3de5af42d18345941fcb8",
+            "4d09a7f53eae0515e3f4e4e2e5a011d9f1d765ae495c9f65ef4ede7f8916b64d"
+          ]
+        },
+        {
+          "seed": 611421,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 115900,
+            "native_batch_final": 128700,
+            "native_batch_r5panels": 118100
+          },
+          "sha": [
+            "e55fccd1c2d28f428faff60e642669a0428bc9f497b9ae0a124f38095a872f81",
+            "13bf49328fa3c10f758d50fc3704a1bf9f6d5a00c5d3de5af42d18345941fcb8",
+            "4d09a7f53eae0515e3f4e4e2e5a011d9f1d765ae495c9f65ef4ede7f8916b64d"
+          ]
+        },
+        {
+          "seed": 611422,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 139400,
+            "native_batch_final": 97300,
+            "qk12_pe_cv": 177800
+          },
+          "sha": [
+            "2659a778fa5f3d38d0d8e05c95d8019fcaf826925792f7e1395c1201f0e79b29",
+            "f4e91b6f914f936c17d1765bad9a9ebeab54c2f98276fdfecedd6a2c216b90be",
+            "fa2a8e45a1b76bd385fedbb5e14f7972a3db38aca8d4649f9e7c4cce140cee0b"
+          ]
+        },
+        {
+          "seed": 611422,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 210900,
+            "qk12_pe_cv": 129000,
+            "native_batch_r5panels": 96100
+          },
+          "sha": [
+            "2659a778fa5f3d38d0d8e05c95d8019fcaf826925792f7e1395c1201f0e79b29",
+            "f4e91b6f914f936c17d1765bad9a9ebeab54c2f98276fdfecedd6a2c216b90be",
+            "fa2a8e45a1b76bd385fedbb5e14f7972a3db38aca8d4649f9e7c4cce140cee0b"
+          ]
+        },
+        {
+          "seed": 611422,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 95700,
+            "native_batch_r5panels": 119900,
+            "qk12_pe_cv": 124600
+          },
+          "sha": [
+            "2659a778fa5f3d38d0d8e05c95d8019fcaf826925792f7e1395c1201f0e79b29",
+            "f4e91b6f914f936c17d1765bad9a9ebeab54c2f98276fdfecedd6a2c216b90be",
+            "fa2a8e45a1b76bd385fedbb5e14f7972a3db38aca8d4649f9e7c4cce140cee0b"
+          ]
+        },
+        {
+          "seed": 611422,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 112500,
+            "native_batch_r5panels": 91600,
+            "native_batch_final": 88500
+          },
+          "sha": [
+            "2659a778fa5f3d38d0d8e05c95d8019fcaf826925792f7e1395c1201f0e79b29",
+            "f4e91b6f914f936c17d1765bad9a9ebeab54c2f98276fdfecedd6a2c216b90be",
+            "fa2a8e45a1b76bd385fedbb5e14f7972a3db38aca8d4649f9e7c4cce140cee0b"
+          ]
+        },
+        {
+          "seed": 611422,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 111700,
+            "native_batch_final": 109800,
+            "native_batch_r5panels": 109900
+          },
+          "sha": [
+            "2659a778fa5f3d38d0d8e05c95d8019fcaf826925792f7e1395c1201f0e79b29",
+            "f4e91b6f914f936c17d1765bad9a9ebeab54c2f98276fdfecedd6a2c216b90be",
+            "fa2a8e45a1b76bd385fedbb5e14f7972a3db38aca8d4649f9e7c4cce140cee0b"
+          ]
+        },
+        {
+          "seed": 611422,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 83100,
+            "qk12_pe_cv": 89800,
+            "native_batch_final": 108400
+          },
+          "sha": [
+            "2659a778fa5f3d38d0d8e05c95d8019fcaf826925792f7e1395c1201f0e79b29",
+            "f4e91b6f914f936c17d1765bad9a9ebeab54c2f98276fdfecedd6a2c216b90be",
+            "fa2a8e45a1b76bd385fedbb5e14f7972a3db38aca8d4649f9e7c4cce140cee0b"
+          ]
+        },
+        {
+          "seed": 611423,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 186800,
+            "qk12_pe_cv": 139200,
+            "native_batch_r5panels": 119900
+          },
+          "sha": [
+            "5132443b05936586c80a2fa6fbfed7227e4eff248a92f645062f9e6e549db465",
+            "7a99ab2a43cefef600c7fb7f652e1362c030dc0e1edf2186aa3a2973844b631f",
+            "f41f24bb14ee2be5cf0453ee1cd16cd00945460d86fd05a6a323a0bf43bd3a94"
+          ]
+        },
+        {
+          "seed": 611423,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 103200,
+            "native_batch_r5panels": 128200,
+            "qk12_pe_cv": 136800
+          },
+          "sha": [
+            "5132443b05936586c80a2fa6fbfed7227e4eff248a92f645062f9e6e549db465",
+            "7a99ab2a43cefef600c7fb7f652e1362c030dc0e1edf2186aa3a2973844b631f",
+            "f41f24bb14ee2be5cf0453ee1cd16cd00945460d86fd05a6a323a0bf43bd3a94"
+          ]
+        },
+        {
+          "seed": 611423,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 114600,
+            "native_batch_r5panels": 90600,
+            "native_batch_final": 86800
+          },
+          "sha": [
+            "5132443b05936586c80a2fa6fbfed7227e4eff248a92f645062f9e6e549db465",
+            "7a99ab2a43cefef600c7fb7f652e1362c030dc0e1edf2186aa3a2973844b631f",
+            "f41f24bb14ee2be5cf0453ee1cd16cd00945460d86fd05a6a323a0bf43bd3a94"
+          ]
+        },
+        {
+          "seed": 611423,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 116900,
+            "native_batch_final": 114000,
+            "native_batch_r5panels": 112500
+          },
+          "sha": [
+            "5132443b05936586c80a2fa6fbfed7227e4eff248a92f645062f9e6e549db465",
+            "7a99ab2a43cefef600c7fb7f652e1362c030dc0e1edf2186aa3a2973844b631f",
+            "f41f24bb14ee2be5cf0453ee1cd16cd00945460d86fd05a6a323a0bf43bd3a94"
+          ]
+        },
+        {
+          "seed": 611423,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 88500,
+            "qk12_pe_cv": 88200,
+            "native_batch_final": 109700
+          },
+          "sha": [
+            "5132443b05936586c80a2fa6fbfed7227e4eff248a92f645062f9e6e549db465",
+            "7a99ab2a43cefef600c7fb7f652e1362c030dc0e1edf2186aa3a2973844b631f",
+            "f41f24bb14ee2be5cf0453ee1cd16cd00945460d86fd05a6a323a0bf43bd3a94"
+          ]
+        },
+        {
+          "seed": 611423,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 109200,
+            "native_batch_final": 116600,
+            "qk12_pe_cv": 86900
+          },
+          "sha": [
+            "5132443b05936586c80a2fa6fbfed7227e4eff248a92f645062f9e6e549db465",
+            "7a99ab2a43cefef600c7fb7f652e1362c030dc0e1edf2186aa3a2973844b631f",
+            "f41f24bb14ee2be5cf0453ee1cd16cd00945460d86fd05a6a323a0bf43bd3a94"
+          ]
+        }
+      ],
+      "warmups": [
+        {
+          "seed": 611420,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_final",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "qk12_pe_cv": 181000,
+            "native_batch_final": 118900,
+            "native_batch_r5panels": 96100
+          },
+          "sha": [
+            "7a1e1015c643fba50bfc488c6c38d4cf29d60bc731e33935ef7d6179e4b595e0",
+            "f7c9dbe72d38a46ccbbf4a5eafd10c6c1717960cf5799999f94d0824603fe6c0",
+            "abad85cdf32539711219beadfd030fa07ea188018139ed4cf161e99d6c73743e"
+          ]
+        },
+        {
+          "seed": 611420,
+          "order": [
+            "native_batch_r5panels",
+            "qk12_pe_cv",
+            "native_batch_final"
+          ],
+          "ns": {
+            "native_batch_r5panels": 121600,
+            "qk12_pe_cv": 128100,
+            "native_batch_final": 126200
+          },
+          "sha": [
+            "7a1e1015c643fba50bfc488c6c38d4cf29d60bc731e33935ef7d6179e4b595e0",
+            "f7c9dbe72d38a46ccbbf4a5eafd10c6c1717960cf5799999f94d0824603fe6c0",
+            "abad85cdf32539711219beadfd030fa07ea188018139ed4cf161e99d6c73743e"
+          ]
+        },
+        {
+          "seed": 611420,
+          "order": [
+            "native_batch_r5panels",
+            "native_batch_final",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_r5panels": 91800,
+            "native_batch_final": 88400,
+            "qk12_pe_cv": 133500
+          },
+          "sha": [
+            "7a1e1015c643fba50bfc488c6c38d4cf29d60bc731e33935ef7d6179e4b595e0",
+            "f7c9dbe72d38a46ccbbf4a5eafd10c6c1717960cf5799999f94d0824603fe6c0",
+            "abad85cdf32539711219beadfd030fa07ea188018139ed4cf161e99d6c73743e"
+          ]
+        },
+        {
+          "seed": 611420,
+          "order": [
+            "native_batch_final",
+            "qk12_pe_cv",
+            "native_batch_r5panels"
+          ],
+          "ns": {
+            "native_batch_final": 110300,
+            "qk12_pe_cv": 134700,
+            "native_batch_r5panels": 88300
+          },
+          "sha": [
+            "7a1e1015c643fba50bfc488c6c38d4cf29d60bc731e33935ef7d6179e4b595e0",
+            "f7c9dbe72d38a46ccbbf4a5eafd10c6c1717960cf5799999f94d0824603fe6c0",
+            "abad85cdf32539711219beadfd030fa07ea188018139ed4cf161e99d6c73743e"
+          ]
+        },
+        {
+          "seed": 611420,
+          "order": [
+            "native_batch_final",
+            "native_batch_r5panels",
+            "qk12_pe_cv"
+          ],
+          "ns": {
+            "native_batch_final": 94800,
+            "native_batch_r5panels": 145400,
+            "qk12_pe_cv": 137600
+          },
+          "sha": [
+            "7a1e1015c643fba50bfc488c6c38d4cf29d60bc731e33935ef7d6179e4b595e0",
+            "f7c9dbe72d38a46ccbbf4a5eafd10c6c1717960cf5799999f94d0824603fe6c0",
+            "abad85cdf32539711219beadfd030fa07ea188018139ed4cf161e99d6c73743e"
+          ]
+        },
+        {
+          "seed": 611420,
+          "order": [
+            "qk12_pe_cv",
+            "native_batch_r5panels",
+            "native_batch_final"
+          ],
+          "ns": {
+            "qk12_pe_cv": 112500,
+            "native_batch_r5panels": 87700,
+            "native_batch_final": 85200
+          },
+          "sha": [
+            "7a1e1015c643fba50bfc488c6c38d4cf29d60bc731e33935ef7d6179e4b595e0",
+            "f7c9dbe72d38a46ccbbf4a5eafd10c6c1717960cf5799999f94d0824603fe6c0",
+            "abad85cdf32539711219beadfd030fa07ea188018139ed4cf161e99d6c73743e"
+          ]
+        }
+      ]
+    }
+  ]
+}

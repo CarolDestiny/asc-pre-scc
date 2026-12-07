@@ -1,0 +1,28 @@
+{
+  "pid": 20008,
+  "exe": "D:\\python\\pythons\\cpython-3.12-windows-x86_64-none\\python.exe",
+  "cpu": 2,
+  "mask": 4,
+  "case": "panels",
+  "calls": 3000,
+  "shape": [
+    1,
+    4,
+    256,
+    64
+  ],
+  "seed": 1148,
+  "input_sha256": [
+    "d863c5b25b4a6596966642cbf45efc5e97bac4cac61b9190d9d150ebaebe58cd",
+    "a70699fea5378b426d069bb12463445b2222516a0d33a61aaa56d8b4827f2071",
+    "b1f7ddc0aab4aa1dfecda5c185260cee380f04861c08ea3159cfc380105f6493",
+    "60c8be02275f2d81e00190824c9cbfbdb5cefef66ebcfb751cdda6d28213ab09"
+  ],
+  "output_sha256": "149db4a2d4459c8459bf05a3e263a7a98c7f201348fddf282272ccc79f9acbfc",
+  "max_abs_error": 7.445658978255665e-09,
+  "numpy": "2.5.5",
+  "module_paths": {
+    "native_batch_final.dll": "C:\\Users\\23068\\AppData\\Local\\Temp\\tmpqqe0rqj9\\src\\native_batch_final.dll",
+    "native_batch_r5panels.dll": "C:\\Users\\23068\\AppData\\Local\\Temp\\tmpqqe0rqj9\\src\\native_batch_r5panels.dll"
+  }
+}

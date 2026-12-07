@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "C:\\Program Files (x86)\\Intel\\oneAPI\\vtune\\2026.6\\bin64\\vtune.exe",
+    "-collect-with",
+    "runsa",
+    "-knob",
+    "event-mode=user",
+    "-knob",
+    "event-config=CPU_CLK_UNHALTED.THREAD",
+    "-no-follow-child",
+    "-no-summary",
+    "-r",
+    "C:\\Users\\23068\\AppData\\Local\\Temp\\tmpqqe0rqj9\\probe",
+    "--",
+    "D:\\python\\pythons\\cpython-3.12-windows-x86_64-none\\python.exe",
+    "-I",
+    "-B",
+    "-c",
+    "import ctypes as c,time; k=c.windll.kernel32; assert k.SetProcessAffinityMask(c.c_void_p(-1),c.c_size_t(4)); end=time.perf_counter()+1;\nwhile time.perf_counter()<end: sum(range(256))"
+  ],
+  "returncode": 0
+}

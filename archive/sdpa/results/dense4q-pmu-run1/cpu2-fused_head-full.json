@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "C:\\Program Files (x86)\\Intel\\oneAPI\\vtune\\2026.6\\bin64\\vtune.exe",
+    "-collect-with",
+    "runsa",
+    "-knob",
+    "event-mode=user",
+    "-knob",
+    "event-config=CPU_CLK_UNHALTED.THREAD,INST_RETIRED.ANY,UOPS_DISPATCHED.PORT_0,UOPS_DISPATCHED.PORT_1,UOPS_DISPATCHED.PORT_2_3_10,UOPS_DISPATCHED.PORT_4_9,UOPS_DISPATCHED.PORT_5_11,UOPS_DISPATCHED.PORT_6,UOPS_DISPATCHED.PORT_7_8,FP_ARITH_INST_RETIRED.256B_PACKED_DOUBLE,FP_ARITH_INST_RETIRED.128B_PACKED_DOUBLE,FP_ARITH_INST_RETIRED.SCALAR_DOUBLE,FP_ARITH_DISPATCHED.PORT_0,FP_ARITH_DISPATCHED.PORT_1,FP_ARITH_DISPATCHED.PORT_5",
+    "-no-follow-child",
+    "-no-summary",
+    "-r",
+    "C:\\Users\\23068\\AppData\\Local\\Temp\\tmp3v_j1g71\\cpu2-fused_head-full",
+    "--",
+    "D:\\python\\cpython\\python.exe",
+    "-B",
+    "D:\\project\\26ASC选拔\\work\\archive\\sdpa\\experiments\\dense4q\\pmu.py",
+    "worker",
+    "C:\\Users\\23068\\AppData\\Local\\Temp\\tmp3v_j1g71",
+    "2",
+    "fused_head",
+    "C:\\Users\\23068\\AppData\\Local\\Temp\\tmp3v_j1g71\\cpu2-fused_head.json",
+    "80"
+  ],
+  "returncode": 1
+}

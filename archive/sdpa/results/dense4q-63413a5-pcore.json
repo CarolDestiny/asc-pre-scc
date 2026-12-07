@@ -1,0 +1,1726 @@
+{
+  "revision": "63413a5",
+  "cpu": "i9-14900HX",
+  "affinity_mask": 4,
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r1) 16.2.0",
+  "flags": [
+    "-std=c++17",
+    "-O3",
+    "-mavx2",
+    "-mfma",
+    "-mstackrealign",
+    "-shared",
+    "-Wl,--export-all-symbols",
+    "-static-libgcc",
+    "-static-libstdc++"
+  ],
+  "sha256": {
+    "baseline.py": "e0cb177b7add1053a5b02a3769d6c2548d3c20c8be3e83ca30956ee051183f04",
+    "candidate.py": "d0623e066311ef23ae108a740f25e80577d3dd821d70d833ebee7b261669bbc7",
+    "unit.cpp": "c97f29865e27b61350ed96223ebd5117325b9f5b61d2d835dd16491fc7325300",
+    "fused_avx2.dll": "d296693607e7df0b645c3c804f1482bddc67a60bf5abc04418ac705e30d6f220",
+    "dense.inc": "b2afa41e374cee717188c00bfc3854edd7e45848e3cadca699cc8356e5436083",
+    "bench.py": "b7d3723543aea33b1d74ea2715cbe7ea995efed46edb24e3952d730c6e8f8396"
+  },
+  "methods": [
+    "fused_head",
+    "dense2",
+    "dense4pair",
+    "dense4share"
+  ],
+  "checks": [
+    {
+      "seed": 11,
+      "order": [
+        "fused_head",
+        "dense2",
+        "dense4pair",
+        "dense4share"
+      ],
+      "ns": {
+        "fused_head": 121600,
+        "dense2": 148100,
+        "dense4pair": 40500,
+        "dense4share": 41000
+      },
+      "max_abs": {
+        "fused_head": 0.0,
+        "dense2": 0.0,
+        "dense4pair": 0.0,
+        "dense4share": 0.0
+      }
+    },
+    {
+      "seed": 11,
+      "order": [
+        "fused_head",
+        "dense2",
+        "dense4pair",
+        "dense4share"
+      ],
+      "ns": {
+        "fused_head": 62100,
+        "dense2": 45200,
+        "dense4pair": 45300,
+        "dense4share": 42200
+      },
+      "max_abs": {
+        "fused_head": 0.0,
+        "dense2": 0.0,
+        "dense4pair": 0.0,
+        "dense4share": 0.0
+      }
+    },
+    {
+      "seed": 11,
+      "order": [
+        "fused_head",
+        "dense2",
+        "dense4pair",
+        "dense4share"
+      ],
+      "ns": {
+        "fused_head": 36400,
+        "dense2": 32200,
+        "dense4pair": 31400,
+        "dense4share": 31100
+      },
+      "max_abs": {
+        "fused_head": 0.0,
+        "dense2": 0.0,
+        "dense4pair": 0.0,
+        "dense4share": 0.0
+      }
+    }
+  ],
+  "cases": [
+    {
+      "n": 256,
+      "warmups": 2,
+      "median_ms": {
+        "fused_head": 0.3912,
+        "dense2": 0.3815,
+        "dense4pair": 0.3749,
+        "dense4share": 0.358
+      },
+      "paired": {
+        "fused_head/dense2": {
+          "speedup": 1.0240587914593111,
+          "wins": 15
+        },
+        "fused_head/dense4pair": {
+          "speedup": 1.0363139630558988,
+          "wins": 17
+        },
+        "fused_head/dense4share": {
+          "speedup": 1.079570776380863,
+          "wins": 18
+        },
+        "dense2/dense4pair": {
+          "speedup": 1.0099917925940232,
+          "wins": 15
+        },
+        "dense2/dense4share": {
+          "speedup": 1.0633946432921377,
+          "wins": 18
+        },
+        "dense4pair/dense4share": {
+          "speedup": 1.0686163984067911,
+          "wins": 17
+        }
+      },
+      "trials": [
+        {
+          "seed": 9256,
+          "order": [
+            "dense4share",
+            "dense2",
+            "dense4pair",
+            "fused_head"
+          ],
+          "ns": {
+            "dense4share": 441300,
+            "dense2": 381900,
+            "dense4pair": 355500,
+            "fused_head": 363400
+          },
+          "max_abs": {
+            "dense4share": 0.0,
+            "dense2": 0.0,
+            "dense4pair": 0.0,
+            "fused_head": 0.0
+          }
+        },
+        {
+          "seed": 9257,
+          "order": [
+            "dense4share",
+            "fused_head",
+            "dense2",
+            "dense4pair"
+          ],
+          "ns": {
+            "dense4share": 388500,
+            "fused_head": 393800,
+            "dense2": 383400,
+            "dense4pair": 367500
+          },
+          "max_abs": {
+            "dense4share": 0.0,
+            "fused_head": 0.0,
+            "dense2": 0.0,
+            "dense4pair": 0.0
+          }
+        },
+        {
+          "seed": 9258,
+          "order": [
+            "dense4share",
+            "dense4pair",
+            "fused_head",
+            "dense2"
+          ],
+          "ns": {
+            "dense4share": 455600,
+            "dense4pair": 397200,
+            "fused_head": 395000,
+            "dense2": 384000
+          },
+          "max_abs": {
+            "dense4share": 0.0,
+            "dense4pair": 0.0,
+            "fused_head": 0.0,
+            "dense2": 0.0
+          }
+        },
+        {
+          "seed": 9259,
+          "order": [
+            "dense2",
+            "dense4share",
+            "dense4pair",
+            "fused_head"
+          ],
+          "ns": {
+            "dense2": 460100,
+            "dense4share": 361800,
+            "dense4pair": 349100,
+            "fused_head": 360700
+          },
+          "max_abs": {
+            "dense2": 0.0,
+            "dense4share": 0.0,
+            "dense4pair": 0.0,
+            "fused_head": 0.0
+          }
+        },
+        {
+          "seed": 9260,
+          "order": [
+            "fused_head",
+            "dense4pair",
+            "dense4share",
+            "dense2"
+          ],
+          "ns": {
+            "fused_head": 424000,
+            "dense4pair": 371800,
+            "dense4share": 345600,
+            "dense2": 384100
+          },
+          "max_abs": {
+            "fused_head": 0.0,
+            "dense4pair": 0.0,
+            "dense4share": 0.0,
+            "dense2": 0.0
+          }
+        },
+        {
+          "seed": 9261,
+          "order": [
+            "fused_head",
+            "dense4pair",
+            "dense2",
+            "dense4share"
+          ],
+          "ns": {
+            "fused_head": 423700,
+            "dense4pair": 359200,
+            "dense2": 369600,
+            "dense4share": 327900
+          },
+          "max_abs": {
+            "fused_head": 0.0,
+            "dense4pair": 0.0,
+            "dense2": 0.0,
+            "dense4share": 0.0
+          }
+        },
+        {
+          "seed": 9262,
+          "order": [
+            "dense4pair",
+            "dense2",
+            "fused_head",
+            "dense4share"
+          ],
+          "ns": {
+            "dense4pair": 419300,
+            "dense2": 361000,
+            "fused_head": 356600,
+            "dense4share": 333300
+          },
+          "max_abs": {
+            "dense4pair": 0.0,
+            "dense2": 0.0,
+            "fused_head": 0.0,
+            "dense4share": 0.0
+          }
+        },
+        {
+          "seed": 9263,
+          "order": [
+            "dense2",
+            "dense4pair",
+            "dense4share",
+            "fused_head"
+          ],
+          "ns": {
+            "dense2": 421100,
+            "dense4pair": 354800,
+            "dense4share": 349500,
+            "fused_head": 394400
+          },
+          "max_abs": {
+            "dense2": 0.0,
+            "dense4pair": 0.0,
+            "dense4share": 0.0,
+            "fused_head": 0.0
+          }
+        },
+        {
+          "seed": 9264,
+          "order": [
+            "dense2",
+            "fused_head",
+            "dense4pair",
+            "dense4share"
+          ],
+          "ns": {
+            "dense2": 421900,
+            "fused_head": 359100,
+            "dense4pair": 354700,
+            "dense4share": 325300
+          },
+          "max_abs": {
+            "dense2": 0.0,
+            "fused_head": 0.0,
+            "dense4pair": 0.0,
+            "dense4share": 0.0
+          }
+        },
+        {
+          "seed": 9265,
+          "order": [
+            "dense2",
+            "dense4pair",
+            "fused_head",
+            "dense4share"
+          ],
+          "ns": {
+            "dense2": 427600,
+            "dense4pair": 373100,
+            "fused_head": 387800,
+            "dense4share": 341000
+          },
+          "max_abs": {
+            "dense2": 0.0,
+            "dense4pair": 0.0,
+            "fused_head": 0.0,
+            "dense4share": 0.0
+          }
+        },
+        {
+          "seed": 9266,
+          "order": [
+            "fused_head",
+            "dense4share",
+            "dense4pair",
+            "dense2"
+          ],
+          "ns": {
+            "fused_head": 472400,
+            "dense4share": 347700,
+            "dense4pair": 365600,
+            "dense2": 366400
+          },
+          "max_abs": {
+            "fused_head": 0.0,
+            "dense4share": 0.0,
+            "dense4pair": 0.0,
+            "dense2": 0.0
+          }
+        },
+        {
+          "seed": 9267,
+          "order": [
+            "dense4pair",
+            "fused_head",
+            "dense4share",
+            "dense2"
+          ],
+          "ns": {
+            "dense4pair": 424700,
+            "fused_head": 380300,
+            "dense4share": 351900,
+            "dense2": 369000
+          },
+          "max_abs": {
+            "dense4pair": 0.0,
+            "fused_head": 0.0,
+            "dense4share": 0.0,
+            "dense2": 0.0
+          }
+        },
+        {
+          "seed": 9268,
+          "order": [
+            "dense4pair",
+            "fused_head",
+            "dense2",
+            "dense4share"
+          ],
+          "ns": {
+            "dense4pair": 438500,
+            "fused_head": 390200,
+            "dense2": 367400,
+            "dense4share": 352300
+          },
+          "max_abs": {
+            "dense4pair": 0.0,
+            "fused_head": 0.0,
+            "dense2": 0.0,
+            "dense4share": 0.0
+          }
+        },
+        {
+          "seed": 9269,
+          "order": [
+            "dense4pair",
+            "dense4share",
+            "fused_head",
+            "dense2"
+          ],
+          "ns": {
+            "dense4pair": 478700,
+            "dense4share": 360100,
+            "fused_head": 380100,
+            "dense2": 372700
+          },
+          "max_abs": {
+            "dense4pair": 0.0,
+            "dense4share": 0.0,
+            "fused_head": 0.0,
+            "dense2": 0.0
+          }
+        },
+        {
+          "seed": 9270,
+          "order": [
+            "dense4share",
+            "fused_head",
+            "dense4pair",
+            "dense2"
+          ],
+          "ns": {
+            "dense4share": 457900,
+            "fused_head": 405600,
+            "dense4pair": 387300,
+            "dense2": 376500
+          },
+          "max_abs": {
+            "dense4share": 0.0,
+            "fused_head": 0.0,
+            "dense4pair": 0.0,
+            "dense2": 0.0
+          }
+        },
+        {
+          "seed": 9271,
+          "order": [
+            "dense4pair",
+            "dense2",
+            "dense4share",
+            "fused_head"
+          ],
+          "ns": {
+            "dense4pair": 456100,
+            "dense2": 381100,
+            "dense4share": 360800,
+            "fused_head": 389100
+          },
+          "max_abs": {
+            "dense4pair": 0.0,
+            "dense2": 0.0,
+            "dense4share": 0.0,
+            "fused_head": 0.0
+          }
+        },
+        {
+          "seed": 9272,
+          "order": [
+            "fused_head",
+            "dense2",
+            "dense4share",
+            "dense4pair"
+          ],
+          "ns": {
+            "fused_head": 467200,
+            "dense2": 380800,
+            "dense4share": 352300,
+            "dense4pair": 376600
+          },
+          "max_abs": {
+            "fused_head": 0.0,
+            "dense2": 0.0,
+            "dense4share": 0.0,
+            "dense4pair": 0.0
+          }
+        },
+        {
+          "seed": 9273,
+          "order": [
+            "dense2",
+            "dense4share",
+            "fused_head",
+            "dense4pair"
+          ],
+          "ns": {
+            "dense2": 473700,
+            "dense4share": 372200,
+            "fused_head": 393200,
+            "dense4pair": 386700
+          },
+          "max_abs": {
+            "dense2": 0.0,
+            "dense4share": 0.0,
+            "fused_head": 0.0,
+            "dense4pair": 0.0
+          }
+        },
+        {
+          "seed": 9274,
+          "order": [
+            "dense4pair",
+            "dense4share",
+            "dense2",
+            "fused_head"
+          ],
+          "ns": {
+            "dense4pair": 497600,
+            "dense4share": 363100,
+            "dense2": 373200,
+            "fused_head": 378500
+          },
+          "max_abs": {
+            "dense4pair": 0.0,
+            "dense4share": 0.0,
+            "dense2": 0.0,
+            "fused_head": 0.0
+          }
+        },
+        {
+          "seed": 9275,
+          "order": [
+            "fused_head",
+            "dense4share",
+            "dense2",
+            "dense4pair"
+          ],
+          "ns": {
+            "fused_head": 474100,
+            "dense4share": 355900,
+            "dense2": 381000,
+            "dense4pair": 383100
+          },
+          "max_abs": {
+            "fused_head": 0.0,
+            "dense4share": 0.0,
+            "dense2": 0.0,
+            "dense4pair": 0.0
+          }
+        },
+        {
+          "seed": 9276,
+          "order": [
+            "dense4share",
+            "dense2",
+            "fused_head",
+            "dense4pair"
+          ],
+          "ns": {
+            "dense4share": 434700,
+            "dense2": 383100,
+            "fused_head": 376100,
+            "dense4pair": 367400
+          },
+          "max_abs": {
+            "dense4share": 0.0,
+            "dense2": 0.0,
+            "fused_head": 0.0,
+            "dense4pair": 0.0
+          }
+        },
+        {
+          "seed": 9277,
+          "order": [
+            "dense2",
+            "fused_head",
+            "dense4share",
+            "dense4pair"
+          ],
+          "ns": {
+            "dense2": 446900,
+            "fused_head": 385400,
+            "dense4share": 347500,
+            "dense4pair": 370000
+          },
+          "max_abs": {
+            "dense2": 0.0,
+            "fused_head": 0.0,
+            "dense4share": 0.0,
+            "dense4pair": 0.0
+          }
+        },
+        {
+          "seed": 9278,
+          "order": [
+            "dense4share",
+            "dense4pair",
+            "dense2",
+            "fused_head"
+          ],
+          "ns": {
+            "dense4share": 412100,
+            "dense4pair": 373200,
+            "dense2": 376200,
+            "fused_head": 392200
+          },
+          "max_abs": {
+            "dense4share": 0.0,
+            "dense4pair": 0.0,
+            "dense2": 0.0,
+            "fused_head": 0.0
+          }
+        },
+        {
+          "seed": 9279,
+          "order": [
+            "fused_head",
+            "dense2",
+            "dense4pair",
+            "dense4share"
+          ],
+          "ns": {
+            "fused_head": 454700,
+            "dense2": 388400,
+            "dense4pair": 385000,
+            "dense4share": 360400
+          },
+          "max_abs": {
+            "fused_head": 0.0,
+            "dense2": 0.0,
+            "dense4pair": 0.0,
+            "dense4share": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "n": 1024,
+      "warmups": 2,
+      "median_ms": {
+        "fused_head": 5.6675,
+        "dense2": 5.57795,
+        "dense4pair": 5.5935,
+        "dense4share": 5.1957
+      },
+      "paired": {
+        "fused_head/dense2": {
+          "speedup": 1.0169568924239027,
+          "wins": 15
+        },
+        "fused_head/dense4pair": {
+          "speedup": 1.0129215194288768,
+          "wins": 15
+        },
+        "fused_head/dense4share": {
+          "speedup": 1.1005675004202407,
+          "wins": 23
+        },
+        "dense2/dense4pair": {
+          "speedup": 1.0115617453171144,
+          "wins": 13
+        },
+        "dense2/dense4share": {
+          "speedup": 1.0786432356724833,
+          "wins": 22
+        },
+        "dense4pair/dense4share": {
+          "speedup": 1.0688857769945486,
+          "wins": 21
+        }
+      },
+      "trials": [
+        {
+          "seed": 10024,
+          "order": [
+            "dense4pair",
+            "dense4share",
+            "fused_head",
+            "dense2"
+          ],
+          "ns": {
+            "dense4pair": 5506000,
+            "dense4share": 5215700,
+            "fused_head": 5850900,
+            "dense2": 5718100
+          },
+          "max_abs": {
+            "dense4pair": 0.0,
+            "dense4share": 0.0,
+            "fused_head": 0.0,
+            "dense2": 0.0
+          }
+        },
+        {
+          "seed": 10025,
+          "order": [
+            "dense4share",
+            "dense4pair",
+            "dense2",
+            "fused_head"
+          ],
+          "ns": {
+            "dense4share": 5933800,
+            "dense4pair": 5624600,
+            "dense2": 5789400,
+            "fused_head": 6023700
+          },
+          "max_abs": {
+            "dense4share": 0.0,
+            "dense4pair": 0.0,
+            "dense2": 0.0,
+            "fused_head": 0.0
+          }
+        },
+        {
+          "seed": 10026,
+          "order": [
+            "dense2",
+            "dense4pair",
+            "fused_head",
+            "dense4share"
+          ],
+          "ns": {
+            "dense2": 5348400,
+            "dense4pair": 5583600,
+            "fused_head": 5636900,
+            "dense4share": 5136900
+          },
+          "max_abs": {
+            "dense2": 0.0,
+            "dense4pair": 0.0,
+            "fused_head": 0.0,
+            "dense4share": 0.0
+          }
+        },
+        {
+          "seed": 10027,
+          "order": [
+            "fused_head",
+            "dense4share",
+            "dense2",
+            "dense4pair"
+          ],
+          "ns": {
+            "fused_head": 5588000,
+            "dense4share": 5068600,
+            "dense2": 5528900,
+            "dense4pair": 5668300
+          },
+          "max_abs": {
+            "fused_head": 0.0,
+            "dense4share": 0.0,
+            "dense2": 0.0,
+            "dense4pair": 0.0
+          }
+        },
+        {
+          "seed": 10028,
+          "order": [
+            "dense4share",
+            "fused_head",
+            "dense2",
+            "dense4pair"
+          ],
+          "ns": {
+            "dense4share": 4929400,
+            "fused_head": 5738000,
+            "dense2": 5536500,
+            "dense4pair": 5743900
+          },
+          "max_abs": {
+            "dense4share": 0.0,
+            "fused_head": 0.0,
+            "dense2": 0.0,
+            "dense4pair": 0.0
+          }
+        },
+        {
+          "seed": 10029,
+          "order": [
+            "dense4pair",
+            "dense2",
+            "fused_head",
+            "dense4share"
+          ],
+          "ns": {
+            "dense4pair": 5884800,
+            "dense2": 5536500,
+            "fused_head": 5824900,
+            "dense4share": 5134000
+          },
+          "max_abs": {
+            "dense4pair": 0.0,
+            "dense2": 0.0,
+            "fused_head": 0.0,
+            "dense4share": 0.0
+          }
+        },
+        {
+          "seed": 10030,
+          "order": [
+            "fused_head",
+            "dense4pair",
+            "dense2",
+            "dense4share"
+          ],
+          "ns": {
+            "fused_head": 5566600,
+            "dense4pair": 5453400,
+            "dense2": 5616700,
+            "dense4share": 5176900
+          },
+          "max_abs": {
+            "fused_head": 0.0,
+            "dense4pair": 0.0,
+            "dense2": 0.0,
+            "dense4share": 0.0
+          }
+        },
+        {
+          "seed": 10031,
+          "order": [
+            "dense4pair",
+            "dense2",
+            "dense4share",
+            "fused_head"
+          ],
+          "ns": {
+            "dense4pair": 5372800,
+            "dense2": 5555000,
+            "dense4share": 5211200,
+            "fused_head": 5914700
+          },
+          "max_abs": {
+            "dense4pair": 0.0,
+            "dense2": 0.0,
+            "dense4share": 0.0,
+            "fused_head": 0.0
+          }
+        },
+        {
+          "seed": 10032,
+          "order": [
+            "dense2",
+            "fused_head",
+            "dense4share",
+            "dense4pair"
+          ],
+          "ns": {
+            "dense2": 5462500,
+            "fused_head": 6558700,
+            "dense4share": 5459300,
+            "dense4pair": 5795500
+          },
+          "max_abs": {
+            "dense2": 0.0,
+            "fused_head": 0.0,
+            "dense4share": 0.0,
+            "dense4pair": 0.0
+          }
+        },
+        {
+          "seed": 10033,
+          "order": [
+            "dense2",
+            "dense4pair",
+            "dense4share",
+            "fused_head"
+          ],
+          "ns": {
+            "dense2": 5539300,
+            "dense4pair": 5502600,
+            "dense4share": 5205100,
+            "fused_head": 5682100
+          },
+          "max_abs": {
+            "dense2": 0.0,
+            "dense4pair": 0.0,
+            "dense4share": 0.0,
+            "fused_head": 0.0
+          }
+        },
+        {
+          "seed": 10034,
+          "order": [
+            "dense4share",
+            "fused_head",
+            "dense4pair",
+            "dense2"
+          ],
+          "ns": {
+            "dense4share": 5033400,
+            "fused_head": 5530000,
+            "dense4pair": 5543100,
+            "dense2": 5524800
+          },
+          "max_abs": {
+            "dense4share": 0.0,
+            "fused_head": 0.0,
+            "dense4pair": 0.0,
+            "dense2": 0.0
+          }
+        },
+        {
+          "seed": 10035,
+          "order": [
+            "dense4pair",
+            "fused_head",
+            "dense2",
+            "dense4share"
+          ],
+          "ns": {
+            "dense4pair": 5905800,
+            "fused_head": 5453600,
+            "dense2": 5701100,
+            "dense4share": 5487700
+          },
+          "max_abs": {
+            "dense4pair": 0.0,
+            "fused_head": 0.0,
+            "dense2": 0.0,
+            "dense4share": 0.0
+          }
+        },
+        {
+          "seed": 10036,
+          "order": [
+            "fused_head",
+            "dense4share",
+            "dense4pair",
+            "dense2"
+          ],
+          "ns": {
+            "fused_head": 5456900,
+            "dense4share": 5192200,
+            "dense4pair": 5507600,
+            "dense2": 5601800
+          },
+          "max_abs": {
+            "fused_head": 0.0,
+            "dense4share": 0.0,
+            "dense4pair": 0.0,
+            "dense2": 0.0
+          }
+        },
+        {
+          "seed": 10037,
+          "order": [
+            "dense2",
+            "dense4share",
+            "fused_head",
+            "dense4pair"
+          ],
+          "ns": {
+            "dense2": 5640100,
+            "dense4share": 5281900,
+            "fused_head": 5697900,
+            "dense4pair": 5501900
+          },
+          "max_abs": {
+            "dense2": 0.0,
+            "dense4share": 0.0,
+            "fused_head": 0.0,
+            "dense4pair": 0.0
+          }
+        },
+        {
+          "seed": 10038,
+          "order": [
+            "dense2",
+            "dense4share",
+            "dense4pair",
+            "fused_head"
+          ],
+          "ns": {
+            "dense2": 5421900,
+            "dense4share": 5318000,
+            "dense4pair": 5884400,
+            "fused_head": 7184600
+          },
+          "max_abs": {
+            "dense2": 0.0,
+            "dense4share": 0.0,
+            "dense4pair": 0.0,
+            "fused_head": 0.0
+          }
+        },
+        {
+          "seed": 10039,
+          "order": [
+            "dense4pair",
+            "dense4share",
+            "dense2",
+            "fused_head"
+          ],
+          "ns": {
+            "dense4pair": 5587500,
+            "dense4share": 5050100,
+            "dense2": 6203300,
+            "fused_head": 5658600
+          },
+          "max_abs": {
+            "dense4pair": 0.0,
+            "dense4share": 0.0,
+            "dense2": 0.0,
+            "fused_head": 0.0
+          }
+        },
+        {
+          "seed": 10040,
+          "order": [
+            "dense4share",
+            "dense4pair",
+            "fused_head",
+            "dense2"
+          ],
+          "ns": {
+            "dense4share": 5038900,
+            "dense4pair": 5658300,
+            "fused_head": 5685200,
+            "dense2": 5539700
+          },
+          "max_abs": {
+            "dense4share": 0.0,
+            "dense4pair": 0.0,
+            "fused_head": 0.0,
+            "dense2": 0.0
+          }
+        },
+        {
+          "seed": 10041,
+          "order": [
+            "dense4pair",
+            "fused_head",
+            "dense4share",
+            "dense2"
+          ],
+          "ns": {
+            "dense4pair": 5436700,
+            "fused_head": 5511200,
+            "dense4share": 5354900,
+            "dense2": 5753200
+          },
+          "max_abs": {
+            "dense4pair": 0.0,
+            "fused_head": 0.0,
+            "dense4share": 0.0,
+            "dense2": 0.0
+          }
+        },
+        {
+          "seed": 10042,
+          "order": [
+            "dense2",
+            "fused_head",
+            "dense4pair",
+            "dense4share"
+          ],
+          "ns": {
+            "dense2": 5430800,
+            "fused_head": 5598600,
+            "dense4pair": 5513900,
+            "dense4share": 5579400
+          },
+          "max_abs": {
+            "dense2": 0.0,
+            "fused_head": 0.0,
+            "dense4pair": 0.0,
+            "dense4share": 0.0
+          }
+        },
+        {
+          "seed": 10043,
+          "order": [
+            "fused_head",
+            "dense4pair",
+            "dense4share",
+            "dense2"
+          ],
+          "ns": {
+            "fused_head": 5413500,
+            "dense4pair": 5475900,
+            "dense4share": 5199200,
+            "dense2": 5566000
+          },
+          "max_abs": {
+            "fused_head": 0.0,
+            "dense4pair": 0.0,
+            "dense4share": 0.0,
+            "dense2": 0.0
+          }
+        },
+        {
+          "seed": 10044,
+          "order": [
+            "dense4share",
+            "dense2",
+            "fused_head",
+            "dense4pair"
+          ],
+          "ns": {
+            "dense4share": 5121600,
+            "dense2": 5840200,
+            "fused_head": 5599800,
+            "dense4pair": 5673700
+          },
+          "max_abs": {
+            "dense4share": 0.0,
+            "dense2": 0.0,
+            "fused_head": 0.0,
+            "dense4pair": 0.0
+          }
+        },
+        {
+          "seed": 10045,
+          "order": [
+            "dense4share",
+            "dense2",
+            "dense4pair",
+            "fused_head"
+          ],
+          "ns": {
+            "dense4share": 5683500,
+            "dense2": 6432500,
+            "dense4pair": 5671100,
+            "fused_head": 7181200
+          },
+          "max_abs": {
+            "dense4share": 0.0,
+            "dense2": 0.0,
+            "dense4pair": 0.0,
+            "fused_head": 0.0
+          }
+        },
+        {
+          "seed": 10046,
+          "order": [
+            "fused_head",
+            "dense2",
+            "dense4share",
+            "dense4pair"
+          ],
+          "ns": {
+            "fused_head": 5561800,
+            "dense2": 5589900,
+            "dense4share": 4992400,
+            "dense4pair": 5599500
+          },
+          "max_abs": {
+            "fused_head": 0.0,
+            "dense2": 0.0,
+            "dense4share": 0.0,
+            "dense4pair": 0.0
+          }
+        },
+        {
+          "seed": 10047,
+          "order": [
+            "fused_head",
+            "dense2",
+            "dense4pair",
+            "dense4share"
+          ],
+          "ns": {
+            "fused_head": 5676400,
+            "dense2": 6071200,
+            "dense4pair": 5602900,
+            "dense4share": 5142400
+          },
+          "max_abs": {
+            "fused_head": 0.0,
+            "dense2": 0.0,
+            "dense4pair": 0.0,
+            "dense4share": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "n": 2048,
+      "warmups": 2,
+      "median_ms": {
+        "fused_head": 23.75675,
+        "dense2": 23.25655,
+        "dense4pair": 23.05665,
+        "dense4share": 21.4167
+      },
+      "paired": {
+        "fused_head/dense2": {
+          "speedup": 1.0280008047650853,
+          "wins": 17
+        },
+        "fused_head/dense4pair": {
+          "speedup": 1.0278774484815676,
+          "wins": 19
+        },
+        "fused_head/dense4share": {
+          "speedup": 1.113361631902087,
+          "wins": 24
+        },
+        "dense2/dense4pair": {
+          "speedup": 0.9910458655042684,
+          "wins": 10
+        },
+        "dense2/dense4share": {
+          "speedup": 1.0996985237629908,
+          "wins": 22
+        },
+        "dense4pair/dense4share": {
+          "speedup": 1.0785760284252723,
+          "wins": 23
+        }
+      },
+      "trials": [
+        {
+          "seed": 11048,
+          "order": [
+            "dense4pair",
+            "dense4share",
+            "dense2",
+            "fused_head"
+          ],
+          "ns": {
+            "dense4pair": 23584900,
+            "dense4share": 21414700,
+            "dense2": 23967700,
+            "fused_head": 24197800
+          },
+          "max_abs": {
+            "dense4pair": 0.0,
+            "dense4share": 0.0,
+            "dense2": 0.0,
+            "fused_head": 0.0
+          }
+        },
+        {
+          "seed": 11049,
+          "order": [
+            "fused_head",
+            "dense2",
+            "dense4share",
+            "dense4pair"
+          ],
+          "ns": {
+            "fused_head": 23273300,
+            "dense2": 21714900,
+            "dense4share": 21910900,
+            "dense4pair": 22612800
+          },
+          "max_abs": {
+            "fused_head": 0.0,
+            "dense2": 0.0,
+            "dense4share": 0.0,
+            "dense4pair": 0.0
+          }
+        },
+        {
+          "seed": 11050,
+          "order": [
+            "dense2",
+            "fused_head",
+            "dense4pair",
+            "dense4share"
+          ],
+          "ns": {
+            "dense2": 24656500,
+            "fused_head": 23606000,
+            "dense4pair": 22666500,
+            "dense4share": 20477000
+          },
+          "max_abs": {
+            "dense2": 0.0,
+            "fused_head": 0.0,
+            "dense4pair": 0.0,
+            "dense4share": 0.0
+          }
+        },
+        {
+          "seed": 11051,
+          "order": [
+            "dense2",
+            "dense4pair",
+            "dense4share",
+            "fused_head"
+          ],
+          "ns": {
+            "dense2": 23781300,
+            "dense4pair": 24883300,
+            "dense4share": 20674600,
+            "fused_head": 22344200
+          },
+          "max_abs": {
+            "dense2": 0.0,
+            "dense4pair": 0.0,
+            "dense4share": 0.0,
+            "fused_head": 0.0
+          }
+        },
+        {
+          "seed": 11052,
+          "order": [
+            "dense2",
+            "dense4share",
+            "fused_head",
+            "dense4pair"
+          ],
+          "ns": {
+            "dense2": 24010100,
+            "dense4share": 21364700,
+            "fused_head": 28630000,
+            "dense4pair": 26482700
+          },
+          "max_abs": {
+            "dense2": 0.0,
+            "dense4share": 0.0,
+            "fused_head": 0.0,
+            "dense4pair": 0.0
+          }
+        },
+        {
+          "seed": 11053,
+          "order": [
+            "dense4share",
+            "fused_head",
+            "dense4pair",
+            "dense2"
+          ],
+          "ns": {
+            "dense4share": 22137300,
+            "fused_head": 24942300,
+            "dense4pair": 23630300,
+            "dense2": 21832100
+          },
+          "max_abs": {
+            "dense4share": 0.0,
+            "fused_head": 0.0,
+            "dense4pair": 0.0,
+            "dense2": 0.0
+          }
+        },
+        {
+          "seed": 11054,
+          "order": [
+            "dense4share",
+            "dense2",
+            "fused_head",
+            "dense4pair"
+          ],
+          "ns": {
+            "dense4share": 20778000,
+            "dense2": 22767800,
+            "fused_head": 22665100,
+            "dense4pair": 23058900
+          },
+          "max_abs": {
+            "dense4share": 0.0,
+            "dense2": 0.0,
+            "fused_head": 0.0,
+            "dense4pair": 0.0
+          }
+        },
+        {
+          "seed": 11055,
+          "order": [
+            "dense4share",
+            "dense4pair",
+            "fused_head",
+            "dense2"
+          ],
+          "ns": {
+            "dense4share": 21826300,
+            "dense4pair": 23423500,
+            "fused_head": 23797600,
+            "dense2": 22150500
+          },
+          "max_abs": {
+            "dense4share": 0.0,
+            "dense4pair": 0.0,
+            "fused_head": 0.0,
+            "dense2": 0.0
+          }
+        },
+        {
+          "seed": 11056,
+          "order": [
+            "dense2",
+            "dense4pair",
+            "fused_head",
+            "dense4share"
+          ],
+          "ns": {
+            "dense2": 24053400,
+            "dense4pair": 23834300,
+            "fused_head": 24467000,
+            "dense4share": 21335900
+          },
+          "max_abs": {
+            "dense2": 0.0,
+            "dense4pair": 0.0,
+            "fused_head": 0.0,
+            "dense4share": 0.0
+          }
+        },
+        {
+          "seed": 11057,
+          "order": [
+            "fused_head",
+            "dense4pair",
+            "dense4share",
+            "dense2"
+          ],
+          "ns": {
+            "fused_head": 24645100,
+            "dense4pair": 22868500,
+            "dense4share": 21478800,
+            "dense2": 25471200
+          },
+          "max_abs": {
+            "fused_head": 0.0,
+            "dense4pair": 0.0,
+            "dense4share": 0.0,
+            "dense2": 0.0
+          }
+        },
+        {
+          "seed": 11058,
+          "order": [
+            "fused_head",
+            "dense4pair",
+            "dense2",
+            "dense4share"
+          ],
+          "ns": {
+            "fused_head": 26531600,
+            "dense4pair": 24996200,
+            "dense2": 23712000,
+            "dense4share": 21295100
+          },
+          "max_abs": {
+            "fused_head": 0.0,
+            "dense4pair": 1.7763568394002505e-15,
+            "dense2": 0.0,
+            "dense4share": 1.7763568394002505e-15
+          }
+        },
+        {
+          "seed": 11059,
+          "order": [
+            "dense4pair",
+            "dense4share",
+            "fused_head",
+            "dense2"
+          ],
+          "ns": {
+            "dense4pair": 22798100,
+            "dense4share": 20728400,
+            "fused_head": 23214000,
+            "dense2": 22371200
+          },
+          "max_abs": {
+            "dense4pair": 0.0,
+            "dense4share": 0.0,
+            "fused_head": 0.0,
+            "dense2": 0.0
+          }
+        },
+        {
+          "seed": 11060,
+          "order": [
+            "dense4pair",
+            "fused_head",
+            "dense4share",
+            "dense2"
+          ],
+          "ns": {
+            "dense4pair": 22232900,
+            "fused_head": 23700000,
+            "dense4share": 21099600,
+            "dense2": 23286200
+          },
+          "max_abs": {
+            "dense4pair": 0.0,
+            "fused_head": 0.0,
+            "dense4share": 0.0,
+            "dense2": 0.0
+          }
+        },
+        {
+          "seed": 11061,
+          "order": [
+            "dense4pair",
+            "dense2",
+            "fused_head",
+            "dense4share"
+          ],
+          "ns": {
+            "dense4pair": 22994100,
+            "dense2": 23674900,
+            "fused_head": 24345700,
+            "dense4share": 21773600
+          },
+          "max_abs": {
+            "dense4pair": 0.0,
+            "dense2": 0.0,
+            "fused_head": 0.0,
+            "dense4share": 0.0
+          }
+        },
+        {
+          "seed": 11062,
+          "order": [
+            "dense4share",
+            "dense4pair",
+            "dense2",
+            "fused_head"
+          ],
+          "ns": {
+            "dense4share": 20631400,
+            "dense4pair": 22174700,
+            "dense2": 22000300,
+            "fused_head": 22609000
+          },
+          "max_abs": {
+            "dense4share": 0.0,
+            "dense4pair": 0.0,
+            "dense2": 0.0,
+            "fused_head": 0.0
+          }
+        },
+        {
+          "seed": 11063,
+          "order": [
+            "fused_head",
+            "dense4share",
+            "dense4pair",
+            "dense2"
+          ],
+          "ns": {
+            "fused_head": 24084700,
+            "dense4share": 21902500,
+            "dense4pair": 22538900,
+            "dense2": 26016300
+          },
+          "max_abs": {
+            "fused_head": 0.0,
+            "dense4share": 0.0,
+            "dense4pair": 0.0,
+            "dense2": 0.0
+          }
+        },
+        {
+          "seed": 11064,
+          "order": [
+            "dense4pair",
+            "dense2",
+            "dense4share",
+            "fused_head"
+          ],
+          "ns": {
+            "dense4pair": 23752100,
+            "dense2": 26970100,
+            "dense4share": 22378000,
+            "fused_head": 23807500
+          },
+          "max_abs": {
+            "dense4pair": 0.0,
+            "dense2": 0.0,
+            "dense4share": 0.0,
+            "fused_head": 0.0
+          }
+        },
+        {
+          "seed": 11065,
+          "order": [
+            "dense4share",
+            "fused_head",
+            "dense2",
+            "dense4pair"
+          ],
+          "ns": {
+            "dense4share": 22284700,
+            "fused_head": 23672400,
+            "dense2": 22364800,
+            "dense4pair": 22055400
+          },
+          "max_abs": {
+            "dense4share": 0.0,
+            "fused_head": 0.0,
+            "dense2": 0.0,
+            "dense4pair": 0.0
+          }
+        },
+        {
+          "seed": 11066,
+          "order": [
+            "dense2",
+            "dense4share",
+            "dense4pair",
+            "fused_head"
+          ],
+          "ns": {
+            "dense2": 23055000,
+            "dense4share": 20234000,
+            "dense4pair": 24038700,
+            "fused_head": 23715900
+          },
+          "max_abs": {
+            "dense2": 2.842170943040401e-14,
+            "dense4share": 2.842170943040401e-14,
+            "dense4pair": 2.842170943040401e-14,
+            "fused_head": 2.842170943040401e-14
+          }
+        },
+        {
+          "seed": 11067,
+          "order": [
+            "dense4pair",
+            "fused_head",
+            "dense2",
+            "dense4share"
+          ],
+          "ns": {
+            "dense4pair": 23182500,
+            "fused_head": 23477000,
+            "dense2": 22401200,
+            "dense4share": 21418700
+          },
+          "max_abs": {
+            "dense4pair": 0.0,
+            "fused_head": 0.0,
+            "dense2": 0.0,
+            "dense4share": 0.0
+          }
+        },
+        {
+          "seed": 11068,
+          "order": [
+            "dense4share",
+            "dense2",
+            "dense4pair",
+            "fused_head"
+          ],
+          "ns": {
+            "dense4share": 20585800,
+            "dense2": 22897800,
+            "dense4pair": 23054400,
+            "fused_head": 22400700
+          },
+          "max_abs": {
+            "dense4share": 0.0,
+            "dense2": 0.0,
+            "dense4pair": 0.0,
+            "fused_head": 0.0
+          }
+        },
+        {
+          "seed": 11069,
+          "order": [
+            "dense2",
+            "fused_head",
+            "dense4share",
+            "dense4pair"
+          ],
+          "ns": {
+            "dense2": 23240600,
+            "fused_head": 24788900,
+            "dense4share": 21421900,
+            "dense4pair": 23569200
+          },
+          "max_abs": {
+            "dense2": 0.0,
+            "fused_head": 0.0,
+            "dense4share": 0.0,
+            "dense4pair": 0.0
+          }
+        },
+        {
+          "seed": 11070,
+          "order": [
+            "fused_head",
+            "dense2",
+            "dense4pair",
+            "dense4share"
+          ],
+          "ns": {
+            "fused_head": 22719500,
+            "dense2": 22601500,
+            "dense4pair": 22830800,
+            "dense4share": 21572600
+          },
+          "max_abs": {
+            "fused_head": 0.0,
+            "dense2": 0.0,
+            "dense4pair": 0.0,
+            "dense4share": 0.0
+          }
+        },
+        {
+          "seed": 11071,
+          "order": [
+            "fused_head",
+            "dense4share",
+            "dense2",
+            "dense4pair"
+          ],
+          "ns": {
+            "fused_head": 24056600,
+            "dense4share": 21700100,
+            "dense2": 23272500,
+            "dense4pair": 22294700
+          },
+          "max_abs": {
+            "fused_head": 0.0,
+            "dense4share": 0.0,
+            "dense2": 0.0,
+            "dense4pair": 0.0
+          }
+        }
+      ]
+    }
+  ]
+}

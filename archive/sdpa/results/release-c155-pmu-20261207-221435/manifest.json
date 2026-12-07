@@ -1,0 +1,68 @@
+{
+  "is_admin": true,
+  "version": "Intel(R) VTune(TM) Profiler 2026.6.0 (build 633341) Command Line Tool\r\nCopyright (C) 2009 Intel Corporation. All rights reserved.\r\n",
+  "python": "3.12.14 (main, Aug 14 2026, 15:40:22) [MSC v.1944 64 bit (AMD64)]",
+  "interpreter": "D:\\python\\pythons\\cpython-3.12-windows-x86_64-none\\python.exe",
+  "site": "D:\\project\\26ASC选拔\\work\\.venv\\Lib\\site-packages",
+  "efficiency_class_by_cpu": {
+    "0": 1,
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0,
+    "15": 0,
+    "16": 0,
+    "17": 0,
+    "18": 0,
+    "19": 0,
+    "20": 0,
+    "21": 0,
+    "22": 0,
+    "23": 0
+  },
+  "sha256": {
+    "native_batch_final.dll": "c1556486c63ef872485b23f29d618c3e6f14baf49c9729570a357b1d07c02de7",
+    "native_batch_r5panels.dll": "5fac51b8c64f57a701a52fad7f5358646927ff3ce1f13b30eccd23ae88a84004",
+    "native_batch_r5windows.dll": "b7b0aa9e80f91647e59fc9ccbd855e4a90db18f9f176ce5bbaadc72be56fc284",
+    "fused_tiles.dll": "c4e322d00e7b66f3c240da235fa734c7ac7f2bcf3f4867135e17dae43eab8a3e",
+    "candidate.py": "856d81a12d41c8a9250d837d352f830b2c95dac1545b15f0eed587e5dd2bc9d5",
+    "_native_batch.py": "4b6d7ecf216c3b1c63888d5a9e1a5fca60a40192809d9d01997a60028a3bff59",
+    "_numpy_sdpa.py": "8eee40819241669446756274689f3160cdf41c76afa5ce0e2c72e3033b789c43",
+    "_sleef_exp.py": "8ce37e632ecabbb850bd9868bd6ca3a70a02aa60bb53672892f0e77e4e2f6c40",
+    "_streaming_mask.py": "92e83270348be3f233c85785e4674405d216007198ccd6b699a26e21e3e6c772"
+  },
+  "collector_sha256": "dd378d6d72c825d675b46b9d8018867ad05cc4c097579e8cd911475689200471",
+  "events": {
+    "2": [
+      "CPU_CLK_UNHALTED.THREAD",
+      "INST_RETIRED.ANY",
+      "UOPS_DISPATCHED.PORT_0",
+      "UOPS_DISPATCHED.PORT_1",
+      "UOPS_DISPATCHED.PORT_2_3_10",
+      "UOPS_DISPATCHED.PORT_4_9",
+      "UOPS_DISPATCHED.PORT_5_11",
+      "UOPS_DISPATCHED.PORT_6",
+      "UOPS_DISPATCHED.PORT_7_8",
+      "FP_ARITH_DISPATCHED.PORT_0",
+      "FP_ARITH_DISPATCHED.PORT_1",
+      "FP_ARITH_DISPATCHED.PORT_5"
+    ],
+    "8": [
+      "CPU_CLK_UNHALTED.THREAD",
+      "INST_RETIRED.ANY",
+      "UOPS_RETIRED.ALL",
+      "UOPS_RETIRED.FPDIV",
+      "ARITH.FPDIV_ACTIVE"
+    ]
+  }
+}

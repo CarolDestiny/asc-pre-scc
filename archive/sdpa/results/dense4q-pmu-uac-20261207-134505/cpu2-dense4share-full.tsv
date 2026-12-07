@@ -1,0 +1,20 @@
+Process	Module	Hardware Event Count:INST_RETIRED.ANY	Hardware Event Count:CPU_CLK_UNHALTED.THREAD	Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC	Hardware Event Count:UOPS_DISPATCHED.PORT_0	Hardware Event Count:UOPS_DISPATCHED.PORT_1	Hardware Event Count:UOPS_DISPATCHED.PORT_2_3_10	Hardware Event Count:UOPS_DISPATCHED.PORT_4_9	Hardware Event Count:UOPS_DISPATCHED.PORT_5_11	Hardware Event Count:UOPS_DISPATCHED.PORT_6	Hardware Event Count:UOPS_DISPATCHED.PORT_7_8	Hardware Event Count:FP_ARITH_INST_RETIRED.256B_PACKED_DOUBLE	Hardware Event Count:FP_ARITH_INST_RETIRED.128B_PACKED_DOUBLE	Hardware Event Count:FP_ARITH_INST_RETIRED.SCALAR_DOUBLE	Hardware Event Count:FP_ARITH_DISPATCHED.PORT_0	Hardware Event Count:FP_ARITH_DISPATCHED.PORT_1	Hardware Event Count:FP_ARITH_DISPATCHED.PORT_5	Module Path	PID
+python.exe	fused_avx2.dll	29024043536	8048012072	3874005811	7272010908	7266010899	9702014553	1266001899	1938002907	1548002322	1254001881	24743842293	0	104403132	6330009495	6384009576	354000531	c:\users\23068\appdata\local\temp\tmpr6dzxxva\fused_avx2.dll	18796
+python.exe	python312.dll	1460002190	714001071	326000489	192000288	132000198	522000783	246000369	222000333	276000414	240000360	0	0	0	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\python312.dll	18796
+python.exe	ntdll.dll	74000111	58000087	34000051	0	12000018	36000054	12000018	36000054	36000054	0	0	0	0	0	0	0	c:\windows\system32\ntdll.dll	18796
+python.exe	ucrtbase.dll	72000108	26000039	8000012	0	0	18000027	0	12000018	18000027	24000036	0	0	0	0	0	0	c:\windows\system32\ucrtbase.dll	18796
+python.exe	vcruntime140.dll	40000060	10000015	12000018	6000009	12000018	24000036	0	12000018	6000009	0	0	0	0	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\vcruntime140.dll	18796
+python.exe	libcrypto-3-x64.dll	18000027	8000012	8000012	0	0	18000027	18000027	6000009	0	0	0	0	0	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\dlls\libcrypto-3-x64.dll	18796
+python.exe	ntdll.dll	12000018	8000012	6000009	0	0	6000009	0	6000009	6000009	0	0	0	0	0	0	0	c:\windows\system32\ntdll.dll	11552
+python.exe	_pcg64.cp312-win_amd64.pyd	10000015	4000006	2000003	0	6000009	6000009	6000009	12000018	0	0	0	0	0	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\_pcg64.cp312-win_amd64.pyd"	18796
+python.exe	_generator.cp312-win_amd64.pyd	8000012	4000006	0	6000009	0	12000018	0	0	6000009	0	0	0	0	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\_generator.cp312-win_amd64.pyd"	18796
+python.exe	_multiarray_umath.cp312-win_amd64.pyd	6000009	4000006	2000003	0	0	6000009	6000009	6000009	0	6000009	0	0	0	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\_core\_multiarray_umath.cp312-win_amd64.pyd"	18796
+python.exe	kernelbase.dll	4000006	2000003	2000003	0	0	0	6000009	0	0	0	0	0	0	0	0	0	c:\windows\system32\kernelbase.dll	18796
+python.exe	libffi-8.dll	4000006	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\dlls\libffi-8.dll	18796
+python.exe	apphelp.dll	2000003	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	c:\windows\system32\apphelp.dll	11552
+python.exe	ntoskrnl.exe	2000003	4000006	2000003	0	0	0	0	0	6000009	0	0	0	0	0	0	0	c:\windows\system32\ntoskrnl.exe	18796
+python.exe	apphelp.dll	2000003	0	0	6000009	0	6000009	0	0	0	0	0	0	0	0	0	0	c:\windows\system32\apphelp.dll	18796
+python.exe	_common.cp312-win_amd64.pyd	2000003	0	0	0	0	0	0	0	6000009	0	0	0	0	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\_common.cp312-win_amd64.pyd"	18796
+python.exe	ntoskrnl.exe	0	0	4000006	0	0	0	0	0	0	0	0	0	0	0	0	0	c:\windows\system32\ntoskrnl.exe	11552
+python.exe	kernel32.dll	0	2000003	0	0	0	0	0	0	0	0	0	0	0	0	0	0	c:\windows\system32\kernel32.dll	18796
+python.exe	msvcp_win.dll	0	2000003	0	0	0	0	0	0	0	0	0	0	0	0	0	0	c:\windows\system32\msvcp_win.dll	18796

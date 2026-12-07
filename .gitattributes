@@ -1,3 +1,9 @@
 1/baseline.py -text
 1/bench_sdpa.py -text
 1/candidate.py -text
+# Preserve measured byte fingerprints across Windows autocrlf checkouts.
+1/_native_batch.py -text
+1/_numpy_sdpa.py -text
+1/_sleef_exp.py -text
+1/_streaming_mask.py -text
+1/*.dll binary

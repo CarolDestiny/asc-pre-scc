@@ -220,21 +220,36 @@ _QUERY_BLOCK = 128
 _KEY_BLOCK = 256
 
 
+def _stream_blocks(lq, lk, d, dv, masked, causal):
+    # Large dense QK products benefit from a tall BLAS panel. Keep small,
+    # masked and causal heads on the existing fine-grained streaming path.
+    if masked or causal or min(lq, lk) < 4096 or d < 4096 or dv > 32:
+        return _QUERY_BLOCK, _KEY_BLOCK
+    key_block = 1024
+    # Separate per-head FP64 limits: 512 MiB for Q and 64 MiB for scores.
+    # These per-array limits exclude the existing shared FP64 K/V copies.
+    rows = min(lq, (512 << 20) // (8 * d), (64 << 20) // (8 * key_block))
+    if rows < _QUERY_BLOCK:
+        return _QUERY_BLOCK, _KEY_BLOCK
+    return rows, key_block
+
+
 def _stream_head(q, k, v, mask, causal, factor, output):
     lq = len(q)
     lk = min(lq, len(k)) if causal else len(k)
     # Reuse packed keys and values across all query blocks of this head.
     keys = np.ascontiguousarray(k[:lk], dtype=np.float64)
     values = np.ascontiguousarray(v[:lk], dtype=np.float64)
-    for start in range(0, lq, _QUERY_BLOCK):
-        end = min(start + _QUERY_BLOCK, lq)
+    query_block, key_block = _stream_blocks(lq, lk, q.shape[1], v.shape[1], mask is not None, causal)
+    for start in range(0, lq, query_block):
+        end = min(start + query_block, lq)
         query = np.ascontiguousarray(q[start:end], dtype=np.float64)
         maximum = np.full((end - start, 1), -np.inf)
         denominator = np.zeros_like(maximum)
         weighted = np.zeros((end - start, v.shape[1]), dtype=np.float64)
         limit = min(end, lk) if causal else lk
-        for left in range(0, limit, _KEY_BLOCK):
-            right = min(left + _KEY_BLOCK, limit)
+        for left in range(0, limit, key_block):
+            right = min(left + key_block, limit)
             tile = None if mask is None else mask[start:end, left:right]
             allowed = tile if tile is not None and tile.dtype == np.bool_ else None
             if causal and right > start + 1:
@@ -280,6 +295,12 @@ def sdpa(q, k, v, *, attn_mask=None, is_causal=False, scale=None):
     Inputs are not modified. Intermediates use float64 for numerical stability.
     """
     mode = os.environ.get("SDPA_KERNEL", "numpy")
+    if mode in ("native_batch_r4", "native_batch_r5", "native_batch_r5panels", "native_batch_r5windows", "native_batch_final", "native_batch_close"):
+        from _native_batch import sdpa as batch_sdpa
+        return batch_sdpa(q, k, v, attn_mask=attn_mask, is_causal=is_causal, scale=scale, _dll=mode+'.dll')
+    if mode == "native_batch":
+        from _native_batch import sdpa as batch_sdpa
+        return batch_sdpa(q, k, v, attn_mask=attn_mask, is_causal=is_causal, scale=scale)
     if mode == "numpy":
         return _numpy_sdpa(q, k, v, attn_mask=attn_mask, is_causal=is_causal, scale=scale)
 

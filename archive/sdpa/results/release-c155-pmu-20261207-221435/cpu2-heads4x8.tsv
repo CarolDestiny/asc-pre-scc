@@ -1,0 +1,22 @@
+Process	Module	Hardware Event Count:INST_RETIRED.ANY	Hardware Event Count:CPU_CLK_UNHALTED.THREAD	Hardware Event Count:CPU_CLK_UNHALTED.REF_TSC	Hardware Event Count:UOPS_DISPATCHED.PORT_0	Hardware Event Count:UOPS_DISPATCHED.PORT_1	Hardware Event Count:UOPS_DISPATCHED.PORT_2_3_10	Hardware Event Count:UOPS_DISPATCHED.PORT_4_9	Hardware Event Count:UOPS_DISPATCHED.PORT_5_11	Hardware Event Count:UOPS_DISPATCHED.PORT_6	Hardware Event Count:UOPS_DISPATCHED.PORT_7_8	Hardware Event Count:FP_ARITH_DISPATCHED.PORT_0	Hardware Event Count:FP_ARITH_DISPATCHED.PORT_1	Hardware Event Count:FP_ARITH_DISPATCHED.PORT_5	Module Path	PID
+python.exe	native_batch_final.dll	14888022332	5380008070	2874004311	4400006600	4452006678	5044007566	700001050	2244003366	1236001854	656000984	2444003666	2432003648	196000294	c:\users\23068\appdata\local\temp\tmp_ryv4vm3\src\native_batch_final.dll	30256
+python.exe	python312.dll	3570005355	1738002607	896001344	372000558	300000450	1268001902	576000864	544000816	740001110	556000834	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\python312.dll	30256
+python.exe	_ctypes.pyd	198000297	88000132	60000090	28000042	4000006	60000090	20000030	20000030	20000030	36000054	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\dlls\_ctypes.pyd	30256
+python.exe	_multiarray_umath.cp312-win_amd64.pyd	162000243	112000168	78000117	12000018	0	32000048	24000036	12000018	40000060	28000042	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\_core\_multiarray_umath.cp312-win_amd64.pyd"	30256
+python.exe	ucrtbase.dll	136000204	58000087	22000033	20000030	8000012	24000036	28000042	16000024	12000018	12000018	0	0	0	c:\windows\system32\ucrtbase.dll	30256
+python.exe	ntdll.dll	120000180	114000171	64000096	20000030	16000024	52000078	40000060	32000048	40000060	32000048	0	0	0	c:\windows\system32\ntdll.dll	30256
+python.exe	vcruntime140.dll	60000090	48000072	18000027	12000018	4000006	20000030	4000006	8000012	24000036	20000030	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\vcruntime140.dll	30256
+python.exe	libcrypto-3-x64.dll	20000030	12000018	4000006	0	8000012	4000006	0	8000012	0	0	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\dlls\libcrypto-3-x64.dll	30256
+python.exe	_pcg64.cp312-win_amd64.pyd	16000024	2000003	2000003	0	4000006	4000006	4000006	4000006	4000006	0	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\_pcg64.cp312-win_amd64.pyd"	30256
+python.exe	kernel32.dll	8000012	6000009	2000003	0	0	0	0	0	0	0	0	0	0	c:\windows\system32\kernel32.dll	30256
+python.exe	kernelbase.dll	6000009	4000006	4000006	0	0	0	0	0	4000006	4000006	0	0	0	c:\windows\system32\kernelbase.dll	30256
+python.exe	libffi-8.dll	6000009	10000015	2000003	0	0	4000006	0	4000006	0	0	0	0	0	d:\python\pythons\cpython-3.12.14-windows-x86_64-none\dlls\libffi-8.dll	30256
+python.exe	libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll	4000006	2000003	0	0	0	0	0	0	0	0	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy.libs\libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll"	30256
+python.exe	ws2_32.dll	2000003	0	0	0	0	0	0	0	0	0	0	0	0	c:\windows\system32\ws2_32.dll	30256
+python.exe	_generator.cp312-win_amd64.pyd	2000003	2000003	2000003	0	0	0	0	0	0	0	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\_generator.cp312-win_amd64.pyd"	30256
+python.exe	ntoskrnl.exe	0	18000027	2000003	8000012	0	4000006	0	8000012	12000018	0	0	0	0	c:\windows\system32\ntoskrnl.exe	30256
+python.exe	msvcrt.dll	0	0	2000003	0	0	0	0	0	0	0	0	0	0	c:\windows\system32\msvcrt.dll	30256
+python.exe	combase.dll	0	4000006	4000006	0	0	0	0	0	4000006	0	0	0	0	c:\windows\system32\combase.dll	30256
+python.exe	bit_generator.cp312-win_amd64.pyd	0	0	2000003	0	0	0	0	0	0	0	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\bit_generator.cp312-win_amd64.pyd"	30256
+python.exe	_common.cp312-win_amd64.pyd	0	0	0	4000006	0	4000006	0	4000006	0	0	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\_common.cp312-win_amd64.pyd"	30256
+python.exe	mtrand.cp312-win_amd64.pyd	0	0	0	0	0	0	0	0	0	4000006	0	0	0	"d:\project\26asc	ô\work\.venv\lib\site-packages\numpy\random\mtrand.cp312-win_amd64.pyd"	30256

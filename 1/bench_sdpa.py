@@ -14,7 +14,6 @@ import statistics
 import subprocess
 import sys
 import warnings
-from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter_ns
 
@@ -74,13 +73,14 @@ def score_bytes(shape):
     return 8 * math.prod(shape[:4])
 
 
-def memory_estimate(case):
+def memory_estimate(case, *, stride=1):
     """Planning estimate, not measured RSS: dense arrays, I/O, and workspace."""
     _, shape, _, _, _ = case
     b, h, lq, lk, d, dv = shape
     input_elements = b * h * (lq * d + lk * (d + dv))
     output_elements = b * h * lq * dv
-    return 4 * score_bytes(shape) + 32 * (input_elements + output_elements) + 64 * lq * lk + 256 * (1 << 20)
+    input_bytes = 32 * input_elements + 12 * (stride - 1) * input_elements
+    return 4 * score_bytes(shape) + input_bytes + 32 * output_elements + 64 * lq * lk + 256 * (1 << 20)
 
 
 def available_memory():
@@ -184,16 +184,19 @@ def generate_inputs(np, seed, shape, zero_fraction=0, stride=1):
 
 
 def generate_mask(np, lq, lk, kind, seed):
-    i, j = np.arange(lq)[:, None], np.arange(lk)[None, :]
     if kind == "none":
         return None
-    if kind == "block":
-        return i // 32 == j // 32
     if kind == "random":
-        indices = np.random.default_rng(seed).random((lq, lk)).argpartition(31, axis=-1)[:, :32]
+        kept = min(32, lk)
+        if kept == lk:
+            return np.ones((lq, lk), dtype=bool)
+        indices = np.random.default_rng(seed).random((lq, lk)).argpartition(kept - 1, axis=-1)[:, :kept]
         mask = np.zeros((lq, lk), dtype=bool)
         np.put_along_axis(mask, indices, True, axis=-1)
         return mask
+    i, j = np.arange(lq)[:, None], np.arange(lk)[None, :]
+    if kind == "block":
+        return i // 32 == j // 32
     allow = (i + j) % 3 != 0
     allow[0] = False  # Exercise the fully masked path in both explicit mask types.
     if kind == "boolean":
@@ -286,7 +289,7 @@ def check_small_inputs(np, fn):
     return len(cases)
 
 
-def performance_reference(np, q, k, v, mask, allowed):
+def performance_reference(np, q, k, v, mask, allowed, *, scale=None):
     """Untimed float64 check, using independent per-head dot contractions."""
     lq, d = q.shape[-2:]
     # Bound each reference score tile to 8 MiB; never build a full batched score tensor.
@@ -298,7 +301,10 @@ def performance_reference(np, q, k, v, mask, allowed):
         for start in range(0, lq, block):
             rows = slice(start, start + block)
             scores = np.dot(q[b, h, rows].astype(np.float64), key_t)
-            scores /= math.sqrt(d)
+            if scale is None:
+                scores /= math.sqrt(d)
+            else:
+                scores *= scale
             if mask is not None and mask.dtype != np.bool_:
                 scores += mask[rows]
             np.copyto(scores, -np.inf, where=~allowed[rows])
@@ -311,9 +317,12 @@ def performance_reference(np, q, k, v, mask, allowed):
     return output
 
 
-def run_case(np, case, implementations, seeds, mask_seed, warmups):
+def run_case(np, case, implementations, seeds, mask_seed, warmups, *, scale=None, stride=None):
     name, shape, kind, causal, zero_fraction = case
     mask = generate_mask(np, *shape[2:4], kind, mask_seed)
+    call_options = {"attn_mask": mask, "is_causal": causal}
+    if scale is not None:
+        call_options["scale"] = scale
     allowed = allowed_positions(np, shape, mask, causal)
     zero_rows = np.flatnonzero(~allowed.any(axis=-1))
     orders = tuple(permutations(implementations))
@@ -332,7 +341,8 @@ def run_case(np, case, implementations, seeds, mask_seed, warmups):
         elif name == "_native_stream_head" and mode != "qk12_repeat":
             paths.add(mode)
 
-    stride = 2 if name == "stress_strided128" else 1
+    if stride is None:
+        stride = 2 if name == "stress_strided128" else 1
     for index, seed in enumerate(seeds):
         arrays = generate_inputs(np, seed, shape, zero_fraction, stride)
         supplied = (*arrays, mask) if mask is not None else arrays
@@ -344,21 +354,21 @@ def run_case(np, case, implementations, seeds, mask_seed, warmups):
             fn = implementations[key][0]
             if measured:
                 start = perf_counter_ns()
-                result = fn(*arrays, attn_mask=mask, is_causal=causal)
+                result = fn(*arrays, **call_options)
                 times[key] = perf_counter_ns() - start
             elif index == 0 and key == "candidate" and fn.__module__ == "candidate":
                 old_profiler = sys.getprofile()
                 try:
                     sys.setprofile(record_dispatch)
-                    result = fn(*arrays, attn_mask=mask, is_causal=causal)
+                    result = fn(*arrays, **call_options)
                 finally:
                     sys.setprofile(old_profiler)
             else:
-                result = fn(*arrays, attn_mask=mask, is_causal=causal)
+                result = fn(*arrays, **call_options)
             outputs[key] = result
         for actual, original in zip(supplied, saved):
             np.testing.assert_array_equal(actual, original, err_msg=f"{name}: input was modified")
-        expected = performance_reference(np, *saved[:3], mask, allowed)
+        expected = performance_reference(np, *saved[:3], mask, allowed, scale=scale)
         for key, result in outputs.items():
             try:
                 check_output(np, result, expected, zero_rows)
@@ -373,131 +383,118 @@ def run_case(np, case, implementations, seeds, mask_seed, warmups):
     medians = {key: statistics.median(t["latency_ns"][key] for t in trials) for key in implementations}
     speedup = medians["baseline"] / medians["candidate"] if "candidate" in medians else None
     return {
-        "case": name, "shape": dict(zip(DIMENSIONS, shape)), "dtype": "float32", "scale": None,
+        "case": name, "shape": dict(zip(DIMENSIONS, shape)), "dtype": "float32", "scale": scale,
         "explicit_mask": kind, "is_causal": causal, "mask_seed": mask_seed if kind == "random" else None,
         "allowed_pair_fraction": float(allowed.mean()), "fully_masked_query_indices": zero_rows.tolist(),
         "qkv_zero_probability": zero_fraction, "qkv_feature_stride": stride,
-        "baseline_score_bytes": score_bytes(shape), "estimated_working_bytes": memory_estimate(case),
+        "baseline_score_bytes": score_bytes(shape), "estimated_working_bytes": memory_estimate(case, stride=stride),
         "checked_every_output": True, "candidate_paths_first_warmup": sorted(paths),
         "warmup_seeds": seeds[:warmups], "trials": trials, "median_ns": medians, "speedup": speedup,
     }
 
 
+class ChineseHelp(argparse.HelpFormatter):
+    def add_usage(self, usage, actions, groups, prefix=None):
+        super().add_usage(usage, actions, groups, prefix or "用法：")
+
+
+def chinese_parser(**kwargs):
+    parser = argparse.ArgumentParser(add_help=False, formatter_class=ChineseHelp, **kwargs)
+    parser._positionals.title = "位置参数"
+    parser._optionals.title = "选项"
+    parser.add_argument("-h", "--help", action="help", help="显示帮助并退出")
+    return parser
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--implementation", help="optional candidate as module:function; omit for baseline-only")
-    parser.add_argument("--previous", help="also time a previous module:function on each candidate input")
-    parser.add_argument("--output", type=Path, help="write JSON to a new file")
-    parser.add_argument("--suite", choices=("core", "stress", "all"), help="select a suite; default core unless --case is used")
-    parser.add_argument("--case", action="append", metavar="NAME", help="select an exact case name; repeat to select multiple")
-    parser.add_argument("--list-cases", action="store_true", help="list matching cases without running them")
-    parser.add_argument("--memory-budget-gib", type=float, help="additional cap on the estimated per-case memory")
-    parser.add_argument("--threads", type=int, default=20)
-    parser.add_argument("--warmups", type=int, default=2)
-    parser.add_argument("--repeats", type=int, default=7)
-    parser.add_argument("--seed", type=int, default=20261204)
-    parser.add_argument("--device-label")
-    parser.add_argument("--environment", choices=("native", "vm", "container", "wsl"))
-    parser.add_argument("--resource-notes", help="CPU/RAM allocation for VM, container or WSL")
-    parser.add_argument("--power-mode", help="manual power-mode declaration in addition to detected active plan")
-    parser.add_argument("--power-source", choices=("ac", "battery"))
+    parser = chinese_parser(
+        prog="bench.cmd",
+        description=("用相同输入比较 v00 基线与当前候选版的 SDPA 整调用耗时。"
+                     "默认跑 mask_none，使用 1 个 BLAS 线程，每版预热 2 次、计时 7 次。"
+                     "结果直接显示在终端，加速比为基线中位耗时除以候选版中位耗时。"),
+        epilog="示例：bench.cmd --shape 1 2 64 96 32 16 --mask additive --causal",
+    )
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--case", action="append", metavar="用例", help="选择预设用例，可重复指定")
+    selection.add_argument("--shape", nargs=6, type=int, metavar=DIMENSIONS, help="指定自定义用例的六个正整数维度")
+    parser.add_argument("--list-cases", action="store_true", help="列出预设或预览自定义用例，不计时")
+    parser.add_argument("--threads", type=int, default=1, metavar="线程数", help="设置两版的 BLAS 线程数（默认 1）")
+    mask_names = {"none": "无", "boolean": "布尔", "additive": "加性", "block": "块状布尔", "random": "随机布尔"}
+    custom = parser.add_argument_group("自定义用例选项（与 --shape 一起使用）")
+    custom.add_argument("--mask", choices=tuple(mask_names), help="无、布尔、加性、块状或随机布尔（默认 none）")
+    custom.add_argument("--causal", action="store_true", help="叠加因果条件 j ≤ i")
+    custom.add_argument("--scale", type=float, metavar="缩放", help="指定 [-10, 10] 内的缩放（默认 1/√D）")
+    custom.add_argument("--zero-fraction", type=float, metavar="概率", help="Q/K/V 元素置零概率 [0, 1]（默认 0）")
+    custom.add_argument("--strided", action="store_true", help="让 Q/K/V 的末维步长为 2 个元素")
     args = parser.parse_args()
-    suite = args.suite or ("all" if args.case else "core")
-    pool = {"core": CASES, "stress": STRESS_CASES, "all": CASES + STRESS_CASES}[suite]
-    by_name = {case[0]: case for case in pool}
-    if args.case:
-        unknown = set(args.case) - by_name.keys()
-        if unknown:
-            parser.error(f"unknown case(s) in {suite}: {', '.join(sorted(unknown))}; use --list-cases")
-        selected = [by_name[name] for name in dict.fromkeys(args.case)]
+
+    stride = None
+    if args.shape is not None:
+        if any(size < 1 for size in args.shape):
+            parser.error("--shape 的六个维度必须是正整数")
+        if args.scale is not None and not -10 <= args.scale <= 10:
+            parser.error("--scale 必须在 [-10, 10] 内")
+        if args.zero_fraction is not None and not 0 <= args.zero_fraction <= 1:
+            parser.error("--zero-fraction 必须在 [0, 1] 内")
+        stride = 2 if args.strided else 1
+        selected = [("custom", tuple(args.shape), args.mask or "none", args.causal, args.zero_fraction or 0)]
     else:
-        selected = pool
+        if args.mask is not None or args.causal or args.scale is not None or args.zero_fraction is not None or args.strided:
+            parser.error("自定义用例选项需要 --shape")
+        by_name = {case[0]: case for case in CASES + STRESS_CASES}
+        default_cases = list(by_name) if args.list_cases else ["mask_none"]
+        names = dict.fromkeys(args.case or default_cases)
+        unknown = names.keys() - by_name.keys()
+        if unknown:
+            parser.error(f"未知用例：{', '.join(sorted(unknown))}；可用 --list-cases 查看")
+        selected = [by_name[name] for name in names]
     if args.list_cases:
-        print(f"{'case':<32} {'B,H,Lq,Lk,D,Dv':<27} {'mask':<17} {'score MiB':>10} {'est. GiB':>9}")
+        print("用例 | B,H,Lq,Lk,D,Dv | 掩码 | 估计内存 (GiB)")
         for case in selected:
             name, shape, mask, causal, _ = case
-            masking = ("causal" if mask == "none" else f"{mask}+causal") if causal else mask
-            print(f"{name:<32} {','.join(map(str, shape)):<27} {masking:<17} {score_bytes(shape)/2**20:10.0f} {memory_estimate(case)/2**30:9.2f}")
+            masking = mask_names[mask]
+            if causal:
+                masking = "因果" if mask == "none" else f"{masking}+因果"
+            estimate = memory_estimate(case, stride=stride or (2 if name == "stress_strided128" else 1))
+            print(f"{name} | {','.join(map(str, shape))} | {masking} | {estimate/2**30:.2f}")
         return
-    if args.output is None or not args.device_label or not args.environment:
-        parser.error("--output, --device-label and --environment are required for timing")
-    if args.memory_budget_gib is not None and not (math.isfinite(args.memory_budget_gib) and args.memory_budget_gib > 0):
-        parser.error("--memory-budget-gib must be positive and finite")
-    if args.threads < 1 or args.warmups < 2 or args.repeats < 5 or args.seed < 0:
-        parser.error("require threads >= 1, warmups >= 2, repeats >= 5 and seed >= 0")
-    if args.environment != "native" and not args.resource_notes:
-        parser.error("specify --resource-notes for the CPU and RAM allocation")
-    if args.output.exists():
-        parser.error(f"choose a new output file: {args.output}")
+    if args.threads < 1:
+        parser.error("线程数至少为 1")
+    if args.shape is not None:
+        print(f"自定义形状：{','.join(map(str, args.shape))}；掩码：{mask_names[args.mask or 'none']}；"
+              f"因果：{'是' if args.causal else '否'}；缩放：{args.scale if args.scale is not None else '1/√D'}；"
+              f"置零概率：{args.zero_fraction or 0:g}；末维步长：{stride}。", flush=True)
 
     for name in THREAD_VARS:
         os.environ[name] = str(args.threads)
     import numpy as np
+    import baseline
+    import candidate
 
     blas_threads = openblas_thread_limit(np)
     if blas_threads is not None and blas_threads != args.threads:
-        parser.error(f"requested {args.threads} threads, OpenBLAS reports {blas_threads}")
-    targets = {"baseline": "baseline:sdpa"}
-    if args.previous:
-        if not args.implementation:
-            parser.error("--previous requires --implementation")
-        targets["previous"] = args.previous
-    if args.implementation:
-        targets["candidate"] = args.implementation
-    implementations = {key: load_implementation(target) for key, target in targets.items()}
-    seeds = [int(child.generate_state(1)[0]) for child in np.random.SeedSequence(args.seed).spawn(args.warmups + args.repeats)]
-    mask_seed = int(np.random.SeedSequence([args.seed, 1]).generate_state(1)[0])
-    print(f"Thread limit requested: {args.threads}; OpenBLAS reports: {blas_threads}", flush=True)
-    report = {
-        "schema_version": 3, "suite": suite, "selected_cases": [case[0] for case in selected],
-        "mode": "three-way" if args.previous else "paired" if args.implementation else "baseline-only",
-        "utc_started": datetime.now(timezone.utc).isoformat(), "device_label": args.device_label,
-        "environment": args.environment, "resource_notes": args.resource_notes,
-        "power_mode_declared": args.power_mode, "power_source_declared": args.power_source,
-        "os": platform.platform(), "architecture": platform.machine(), "visible_logical_cpus": os.cpu_count(),
-        "hardware": hardware_metadata(), "python": platform.python_version(), "numpy": np.__version__,
-        "blas": {k: v for k, v in np.show_config(mode="dicts").get("Build Dependencies", {}).get("blas", {}).items() if "directory" not in k},
-        "thread_limits": {name: os.environ[name] for name in THREAD_VARS}, "openblas_reported_threads": blas_threads,
-        "implementations": {key: record for key, (_, record) in implementations.items()},
-        "benchmark_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        "warmups_per_implementation": args.warmups, "measured_calls_per_implementation": args.repeats,
-        "root_seed": args.seed, "timer": "perf_counter_ns; full synchronous SDPA call only",
-        "speedup_definition": "same-run baseline median latency / candidate median latency",
-        "cases": [],
-    }
+        parser.error(f"请求 {args.threads} 个线程，OpenBLAS 实际报告 {blas_threads} 个")
+    warmups, repeats, root_seed = 2, 7, 20261204
+    seeds = [int(child.generate_state(1)[0]) for child in np.random.SeedSequence(root_seed).spawn(warmups + repeats)]
+    mask_seed = int(np.random.SeedSequence([root_seed, 1]).generate_state(1)[0])
+    implementations = {"baseline": (baseline.sdpa, {}), "candidate": (candidate.sdpa, {})}
+    print(f"BLAS 线程数：{args.threads}；每版预热 {warmups} 次，计时 {repeats} 次。", flush=True)
     with warnings.catch_warnings():
         warnings.simplefilter("error", RuntimeWarning)
-        counts = {key: check_small_inputs(np, fn) for key, (fn, _) in implementations.items()}
-        report["correctness_case_counts"] = counts
-        print(f"Local correctness checks: {counts}", flush=True)
+        baseline_checks = check_small_inputs(np, baseline.sdpa)
+        candidate_checks = check_small_inputs(np, candidate.sdpa)
+        print(f"正确性检查通过：v00 基线 {baseline_checks} 项，候选版 {candidate_checks} 项。", flush=True)
+        print("用例 | v00 中位耗时 (ms) | 候选版中位耗时 (ms) | 相对 v00 加速", flush=True)
         for case in selected:
             available = available_memory()
-            budget = int(min(available * 0.75, max(0, available - 2 * 2**30))) if available is not None else None
-            if args.memory_budget_gib is not None:
-                cap = int(args.memory_budget_gib * 2**30)
-                budget = cap if budget is None else min(budget, cap)
-            estimate = memory_estimate(case)
-            if (budget is None and estimate > 2**30) or (budget is not None and estimate > budget):
-                hint = "host memory unavailable; specify --memory-budget-gib" if budget is None else f"budget {budget/2**30:.2f} GiB; free RAM or choose a smaller case"
-                parser.error(f"{case[0]} estimates {estimate/2**30:.2f} GiB ({hint})")
-            print(f"Running {case[0]} (score {score_bytes(case[1])/2**20:.0f} MiB; estimate {estimate/2**30:.2f} GiB)", flush=True)
-            result = run_case(np, case, implementations, seeds, mask_seed, args.warmups)
-            if args.previous:
-                times = result["median_ns"]
-                result["previous_over_candidate"] = times["previous"] / times["candidate"]
-                result["baseline_over_previous"] = times["baseline"] / times["previous"]
-            result["available_physical_bytes_before_case"] = available
-            report["cases"].append(result)
-            if result["speedup"] is None:
-                print(f"{case[0]:<30} baseline {result['median_ns']['baseline'] / 1e6:8.3f} ms", flush=True)
-            else:
-                print(f"{case[0]:<30} {result['speedup']:8.3f}x vs baseline", flush=True)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with args.output.open("x", encoding="utf-8") as stream:
-        json.dump(report, stream, indent=2, ensure_ascii=False, allow_nan=False)
-        stream.write("\n")
-    print(f"Wrote {args.output}")
+            budget = min(available * 0.75, max(0, available - 2 * 2**30)) if available is not None else 2**30
+            estimate = memory_estimate(case, stride=stride or (2 if case[0] == "stress_strided128" else 1))
+            if estimate > budget:
+                parser.error(f"{case[0]} 预计需要 {estimate/2**30:.2f} GiB，预算 {budget/2**30:.2f} GiB，请选择较小的用例")
+            result = run_case(np, case, implementations, seeds, mask_seed, warmups, scale=args.scale, stride=stride)
+            times = result["median_ns"]
+            print(f"{case[0]} | {times['baseline']/1e6:.3f} | {times['candidate']/1e6:.3f} | {result['speedup']:.3f}×", flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
