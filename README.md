@@ -41,3 +41,11 @@
 - [最小目录、构建与复测](docs/freeze.md)
 - [从 Python 路由到 AVX2 和 20 核 P/E 的源码解析](docs/sdpa-source.md)
 - [实验与调优归档](archive/sdpa/README.md) · [手写优化记录](archive/sdpa/try.md) · [最终 CV 验收](archive/sdpa/results/pe20-cv-acceptance-final.md)
+
+## 第二题：UnifoLM-WMA 推理优化（选做）
+
+[q2-wma/](q2-wma/) 是 Unitree UnifoLM-WMA-0 Dual 的推理优化实验。剖析显示瓶颈在线性层而非注意力：时间 Transformer 里 `addmm` 加 `mm` 约占模块 CUDA 时间 80%，16 帧帧间注意力只有 12.5 ms。因此只把空间和时间 Transformer 前馈层的 66 个线性层改为 BF16 矩阵乘，权重副本单独保存，中间结果立即回到 FP32；其余运算、采样步数、模型输入和官方 launcher 均未改动。
+
+在 A100 PCIe 40GB 上对 G1 打包相机四例与 Z1 双臂堆箱一例做了原版/优化版对照：五例输出帧数完整，PSNR 均高于 25 dB 门槛，官方 launcher 的 `real` 合计从 4,541.458 秒降到 3,657.630 秒，降幅 **19.46%**（1.242×）。优化有质量代价，最低优化版 PSNR 为 27.359 dB，距门槛 2.36 dB；其余 15 例未测，不据此声称整套通过。
+
+[报告](q2-wma/report.md) · [脚本与证据说明](q2-wma/README.md)
