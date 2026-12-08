@@ -19,3 +19,5 @@ __pycache__/
 # fused_tiles.dll is a fingerprinted runtime sibling of the frozen release.
 /repro-results/
 /archive/sdpa/local-results/
+# 第二题证据归档约 560 MB，随报告外链提供，不入 Git。
+/q2-wma/evidence/
